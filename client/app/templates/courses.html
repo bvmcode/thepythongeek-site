@@ -1,0 +1,461 @@
+{% extends "base.html" %}
+{% block title %}Video courses | The Python Geek{% endblock %}
+{% block title_h1 %}Courses{% endblock %}
+{% block title_img %}{{ title_img }}{% endblock %}
+{% block content %}
+<style>
+    #page-header { display: none; }
+    main.py-4 { padding-top: 30px !important; }
+
+    .yc {
+        --yc-muted: color-mix(in srgb, var(--text-muted) 88%, var(--text));
+        max-width: 1080px;
+        margin: 0 auto 36px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 4px solid var(--accent);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        color: var(--text);
+        font-family: 'Roboto', system-ui, sans-serif;
+        line-height: 1.7;
+    }
+    .yc *, .yc *::before, .yc *::after { box-sizing: border-box; }
+    .yc :where(h1, h2, h3, p, ul) { margin: 0; }
+    .yc :where(h1, h2, h3) {
+        color: var(--primary-dark);
+        font-family: 'Chakra Petch', 'Roboto', sans-serif;
+        font-weight: 600;
+        text-wrap: balance;
+    }
+    .yc a { color: var(--primary); text-underline-offset: 0.18em; }
+    .yc a:hover { color: var(--primary-dark); }
+    .yc :where(a, button, summary):focus-visible {
+        outline: 3px solid var(--primary);
+        outline-offset: 3px;
+    }
+    .yc ::selection { background: var(--accent); color: var(--primary-dark); }
+
+    .yc-hero {
+        padding: 48px 56px 28px;
+        background:
+            radial-gradient(1200px 280px at 100% 0%, rgba(255, 232, 115, 0.28), transparent 55%),
+            linear-gradient(160deg, #f7fbff 0%, #ffffff 62%);
+    }
+    .yc-eyebrow {
+        color: var(--primary);
+        font: 600 0.72rem/1.5 'Chakra Petch', sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+    .yc-hero h1 {
+        font-size: clamp(2.2rem, 4vw, 3.35rem);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        max-width: 16ch;
+    }
+    .yc-deck {
+        max-width: 740px;
+        margin-top: 18px;
+        font-size: 1.12rem;
+        line-height: 1.7;
+    }
+    .yc-deck + .yc-deck { margin-top: 14px; color: var(--yc-muted); font-size: 1.02rem; }
+
+    .yc-pipeline {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        padding: 8px 56px 36px;
+    }
+    .yc-pipe {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 18px 16px;
+    }
+    .yc-pipe-kicker {
+        color: var(--primary);
+        font: 600 0.68rem/1.4 'Chakra Petch', sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+    .yc-pipe h2 { font-size: 1.15rem; line-height: 1.3; margin-bottom: 8px; }
+    .yc-pipe p { color: var(--yc-muted); font-size: 0.92rem; }
+
+    .yc-jump {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 0 56px 8px;
+    }
+    .yc-jump a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-decoration: none;
+        background: var(--primary-dark);
+        color: #f4f8fc;
+        border-radius: var(--radius);
+        padding: 14px 16px;
+    }
+    .yc-jump a:hover { color: var(--accent); }
+    .yc-jump strong {
+        font-family: 'Chakra Petch', sans-serif;
+        font-weight: 600;
+        font-size: 0.98rem;
+    }
+    .yc-jump span { color: rgba(255, 255, 255, 0.72); font-size: 0.78rem; }
+    .yc-jump a:hover span { color: var(--accent); }
+
+    .yc-course {
+        margin: 28px 56px 0;
+        padding-top: 36px;
+        border-top: 1px solid var(--border);
+        scroll-margin-top: 84px;
+    }
+    .yc-course-kicker {
+        color: var(--primary);
+        font: 600 0.72rem/1.4 'Chakra Petch', sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+    }
+    .yc-course h2 {
+        font-size: clamp(1.7rem, 3vw, 2.25rem);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+    .yc-audience { margin-top: 8px; color: var(--yc-muted); font-size: 0.95rem; }
+    .yc-tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+        padding: 0;
+        margin-top: 16px;
+    }
+    .yc-tools li {
+        background: rgba(48, 105, 152, 0.08);
+        color: var(--primary-dark);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font: 500 0.78rem/1.4 'Chakra Petch', sans-serif;
+    }
+    .yc-summary { margin-top: 18px; max-width: 760px; font-size: 1.05rem; }
+    .yc-outcomes {
+        margin-top: 16px;
+        padding-left: 1.15rem;
+        max-width: 760px;
+    }
+    .yc-outcomes li + li { margin-top: 6px; }
+
+    .yc-voice {
+        margin-top: 26px;
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        border-radius: var(--radius);
+        background: var(--surface-2);
+        padding: 18px 18px 8px;
+    }
+    .yc-voice h3 { color: var(--primary-dark); letter-spacing: 0; text-transform: none; font-size: 1.05rem; }
+    .yc-voice article + article { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .yc-voice h4 { font-family: 'Chakra Petch', sans-serif; font-size: 0.95rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .yc-voice p { color: var(--yc-muted); font-size: 0.92rem; }
+
+    .yc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .yc-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-family: 'Chakra Petch', sans-serif;
+        font-weight: 600;
+        font-size: 0.92rem;
+    }
+    .yc a.yc-btn-primary { background: var(--primary); color: #fff; }
+    .yc a.yc-btn-primary:hover { background: var(--primary-dark); color: var(--accent); }
+    .yc a.yc-btn-ghost { background: transparent; color: var(--primary-dark); border: 1px solid var(--border); }
+    .yc a.yc-btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+    .yc-player {
+        margin-top: 22px;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--primary-dark);
+        box-shadow: var(--shadow-md);
+    }
+    .yc-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .yc-curriculum { margin-top: 28px; }
+    .yc-curriculum-bar {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+    .yc-curriculum-bar h3 { font-size: 1.25rem; }
+    .yc-toggle {
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--primary-dark);
+        cursor: pointer;
+        font: 600 0.78rem/1 'Chakra Petch', sans-serif;
+        letter-spacing: 0.04em;
+        padding: 8px 12px;
+    }
+    .yc-toggle:hover { border-color: var(--primary); color: var(--primary); }
+
+    .yc-part {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        margin-top: 10px;
+        overflow: hidden;
+    }
+    .yc-part > summary,
+    .yc-ep > summary {
+        cursor: pointer;
+        list-style: none;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+    }
+    .yc-part > summary::-webkit-details-marker,
+    .yc-ep > summary::-webkit-details-marker { display: none; }
+    .yc-part > summary { padding: 14px 16px; background: var(--surface-2); }
+    .yc-part[open] > summary { border-bottom: 1px solid var(--border); }
+    .yc-part > summary:hover,
+    .yc-ep > summary:hover { background: rgba(48, 105, 152, 0.05); }
+    .yc-chevron {
+        width: 1.6rem;
+        height: 1.6rem;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        color: var(--primary);
+        border: 1px solid var(--border);
+        transition: transform 0.2s ease;
+    }
+    .yc-part[open] > summary .yc-chevron,
+    .yc-ep[open] > summary .yc-chevron { transform: rotate(180deg); }
+    .yc-part-title { font-family: 'Chakra Petch', sans-serif; font-weight: 600; color: var(--primary-dark); }
+    .yc-part-summary { display: block; color: var(--yc-muted); font-size: 0.88rem; font-weight: 400; margin-top: 2px; }
+    .yc-count {
+        color: var(--yc-muted);
+        font: 500 0.75rem/1.3 'Chakra Petch', sans-serif;
+        letter-spacing: 0.04em;
+        white-space: nowrap;
+    }
+    .yc-episodes { padding: 4px 8px 8px; }
+    .yc-ep { border-bottom: 1px solid var(--border); }
+    .yc-ep:last-child { border-bottom: 0; }
+    .yc-ep > summary { padding: 11px 8px; grid-template-columns: auto auto minmax(0, 1fr) auto; }
+    .yc-ep .yc-chevron { width: 1.35rem; height: 1.35rem; font-size: 0.65rem; }
+    .yc-num {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 0.72rem;
+        color: var(--primary);
+        width: 1.8rem;
+    }
+    .yc-ep-title { color: var(--text); font-weight: 500; }
+    .yc-duration { color: var(--yc-muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+    .yc-ep p { padding: 0 8px 14px 2.7rem; color: var(--yc-muted); font-size: 0.95rem; }
+
+    .yc-end {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: 36px;
+        padding: 22px 56px 28px;
+        border-top: 1px solid var(--border);
+        color: var(--yc-muted);
+        font-size: 0.85rem;
+    }
+    .yc-end a { font-family: 'Chakra Petch', sans-serif; text-decoration: none; }
+
+    @media (max-width: 900px) {
+        .yc-hero, .yc-pipeline, .yc-jump { padding-left: 28px; padding-right: 28px; }
+        .yc-course { margin-left: 28px; margin-right: 28px; }
+        .yc-end { padding-left: 28px; padding-right: 28px; }
+        .yc-pipeline, .yc-jump { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+        main.py-4 { padding-top: 16px !important; }
+        .yc-hero { padding: 28px 20px 20px; }
+        .yc-pipeline, .yc-jump { padding-left: 20px; padding-right: 20px; }
+        .yc-course { margin-left: 20px; margin-right: 20px; }
+        .yc-end { padding: 20px; flex-direction: column; }
+        .yc-part > summary { grid-template-columns: auto minmax(0, 1fr); }
+        .yc-count { grid-column: 2; }
+        .yc-ep > summary { grid-template-columns: auto auto minmax(0, 1fr); }
+        .yc-ep-title { grid-column: 3; }
+        .yc-duration {
+            grid-column: 2 / -1;
+            grid-row: 2;
+            justify-self: start;
+        }
+        .yc-ep p { padding-left: 8px; }
+    }
+</style>
+
+<article class="yc">
+    <header class="yc-hero">
+        <p class="yc-eyebrow">Video courses on YouTube · made with Claude Code</p>
+        <h1>Two video courses, built with AI</h1>
+        <p class="yc-deck">
+            Two complete video courses, with the videos on YouTube and the code on GitHub. The first teaches Rust to people who already do data work in Python. The second explains the mathematics inside a large language model, from a single neuron to a small GPT written from scratch.
+        </p>
+        <p class="yc-deck">
+            They are also a demonstration of how far AI can carry a project like this. I directed the work in Claude Code with Fable 5.2: the scripts, the runnable examples, the animations, and the narration all came out of one pipeline. Where the narrator is a speaking language model, each sentence was checked against the script and generated again if it did not match. This page lists every episode and shows which model did which job.
+        </p>
+    </header>
+
+    <section class="yc-pipeline" aria-label="How the courses were produced">
+        <article class="yc-pipe">
+            <p class="yc-pipe-kicker">Writing and production</p>
+            <h2>Claude Code and Fable 5.2</h2>
+            <p>Both courses were written and assembled in Claude Code, using the Fable 5.2 model. The model drafted the lessons. I chose what to teach, checked the results, and decided when an episode was ready to publish.</p>
+        </article>
+        <article class="yc-pipe">
+            <p class="yc-pipe-kicker">Narration · a model that speaks</p>
+            <h2>gpt-audio-1.5, voice cedar</h2>
+            <p>OpenAI's audio-capable chat model, used through the Chat Completions API with audio output. It is a language model that speaks, not a traditional text-to-speech engine, so every sentence is checked against the script.</p>
+        </article>
+        <article class="yc-pipe">
+            <p class="yc-pipe-kicker">Narration · a model that runs locally</p>
+            <h2>Kokoro-82M, voice af_heart</h2>
+            <p>A text-to-speech model with 82 million parameters, released under the Apache-2.0 licence. It runs on your own machine, with no API key and no paid service. The voice plays at 0.90× speed, a slightly slower pace for teaching.</p>
+        </article>
+    </section>
+
+    <nav class="yc-jump" aria-label="Courses on this page">
+        {% for course in courses %}
+        <a href="#{{ course.slug }}">
+            <strong>{{ course.title }}</strong>
+            <span>{{ course.kicker }}</span>
+        </a>
+        {% endfor %}
+    </nav>
+
+    {% for course in courses %}
+    <section class="yc-course" id="{{ course.slug }}" aria-labelledby="{{ course.slug }}-title">
+        <p class="yc-course-kicker">{{ course.kicker }}</p>
+        <h2 id="{{ course.slug }}-title">{{ course.title }}</h2>
+        <p class="yc-audience">{{ course.audience }}</p>
+        <ul class="yc-tools" aria-label="Models and tools">
+            {% for tool in course.tools %}
+            <li>{{ tool }}</li>
+            {% endfor %}
+        </ul>
+        <p class="yc-summary">{{ course.summary }}</p>
+        <ul class="yc-outcomes">
+            {% for outcome in course.outcomes %}
+            <li>{{ outcome }}</li>
+            {% endfor %}
+        </ul>
+
+        <div class="yc-voice">
+            <h3>{{ course.voice_title }}</h3>
+            {% for heading, text in course.voice_points %}
+            <article>
+                <h4>{{ heading }}</h4>
+                <p>{{ text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+
+        <div class="yc-actions">
+            <a class="yc-btn yc-btn-primary" href="{{ course.playlist_url }}" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                Watch the playlist
+            </a>
+            <a class="yc-btn yc-btn-ghost" href="{{ course.repo_url }}" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                {{ course.repo_label }}
+            </a>
+        </div>
+
+        <div class="yc-player">
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/videoseries?list={{ course.playlist_id }}"
+                title="{{ course.title }} playlist"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                loading="lazy"></iframe>
+        </div>
+
+        <div class="yc-curriculum" data-curriculum>
+            <div class="yc-curriculum-bar">
+                <h3>Episodes</h3>
+                <button type="button" class="yc-toggle" data-curriculum-toggle aria-expanded="false">
+                    Expand all
+                </button>
+            </div>
+            {% for part in course.parts %}
+            <details class="yc-part">
+                <summary>
+                    <span class="yc-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                    <span>
+                        <span class="yc-part-title">{{ part.title }}</span>
+                        <span class="yc-part-summary">{{ part.summary }}</span>
+                    </span>
+                    <span class="yc-count">{{ part.episodes|length }} episode{% if part.episodes|length != 1 %}s{% endif %}</span>
+                </summary>
+                <div class="yc-episodes">
+                    {% for episode in part.episodes %}
+                    <details class="yc-ep">
+                        <summary>
+                            <span class="yc-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                            <span class="yc-num">{{ '%02d'|format(episode.number) }}</span>
+                            <span class="yc-ep-title">{{ episode.title }}</span>
+                            {% if episode.duration %}
+                            <span class="yc-duration">{{ episode.duration }}</span>
+                            {% else %}
+                            <span class="yc-duration"></span>
+                            {% endif %}
+                        </summary>
+                        <p>{{ episode.summary }}</p>
+                    </details>
+                    {% endfor %}
+                </div>
+            </details>
+            {% endfor %}
+        </div>
+    </section>
+    {% endfor %}
+
+    <footer class="yc-end">
+        <p>The code for both courses is public on GitHub, so you can run the examples alongside the videos.</p>
+        <a href="#{{ courses[0].slug }}">Back to the first course</a>
+    </footer>
+</article>
+<script>
+    document.querySelectorAll("[data-curriculum]").forEach(function (root) {
+        var button = root.querySelector("[data-curriculum-toggle]");
+        button.addEventListener("click", function () {
+            var items = root.querySelectorAll("details");
+            var open = Array.prototype.some.call(items, function (item) {
+                return !item.open;
+            });
+            Array.prototype.forEach.call(items, function (item) {
+                item.open = open;
+            });
+            button.setAttribute("aria-expanded", open ? "true" : "false");
+            button.textContent = open ? "Collapse all" : "Expand all";
+        });
+    });
+</script>
+{% endblock %}

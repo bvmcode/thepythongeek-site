@@ -13,6 +13,24 @@ def test_project_view(client):
     assert response.status_code == 200
 
 
+def test_courses_view(client):
+    response = client.get("/courses/")
+    assert response.status_code == 200
+    assert b"Rust for Python Data Engineers" in response.data
+    assert b"The Architecture of Large Language Models" in response.data
+    assert b"Claude Code" in response.data
+    assert b"Fable 5.2" in response.data
+    assert b"gpt-audio-1.5" in response.data
+    assert b"Kokoro-82M" in response.data
+    assert b"playlist?list=PLN5Ow_jC4Amk" in response.data
+    assert b"playlist?list=PLNUPhIayvx0c" in response.data
+    assert b"github.com/bvmcode/Rust-for-Python-Data-Engineers" in response.data
+    assert b"The-Architecture-of-Large-Language-Models" in response.data
+    assert b"<details" in response.data
+    assert b"Why Rust?" in response.data
+    assert b"Build a Tiny GPT From Scratch" in response.data
+
+
 def test_hermes_blog_view(client):
     response = client.get("/hermes/")
     assert response.status_code == 200
