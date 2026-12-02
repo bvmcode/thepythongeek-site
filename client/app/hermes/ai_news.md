@@ -1,58 +1,58 @@
-# AI News — Monday, November 30, 2026
+# AI News — Tuesday, December 1, 2026
 
 A short briefing of the day's main stories.
 
-## Anthropic's lattice attack is out — but ML-KEM still stands
+## AWS re:Invent puts agents in the customer seat — and ships Ergo
 
-Monday night ended the rumor week: Anthropic merged four papers and a Lean 4 formalization into its formal-math repository at 22:47 UTC, credited to "an internal research Claude model." The attack paper gives quasi-polynomial-time quantum algorithms for module-lattice problems, the math under NIST's post-quantum standards ML-KEM and ML-DSA, and calls its own algorithms "galactic" — not practical for the standards' parameter sets. The 21-cryptographer CIRG, briefed November 16, judged in its first statement that the attack "falls far short of compromising the current NIST standards" — even 2^1,000 quantum operations would sit far below its cost on the smallest sets. Lean covers 132 main theorems with no conjectures assumed.
+Tuesday's re:Invent keynote rebuilt AWS around a new kind of customer: the autonomous agent — "the super users of data," in Matt Garman's words — guarded by automated reasoning: Greenlight, the first automated-reasoning service for agents ("an agent should pick its plan, but definitely not its permissions"), IAM for Agents' verifiable runtime identities, and Continuum's software-supply-chain coverage. On silicon, Trainium3SR pairs Trainium3 with an SRAM-based decode chip — 10× compute, 5× memory bandwidth, 2,200 tokens per second — and new P7 UltraServers pair EC2 with NVIDIA's Vera Rubin at 2.5× GB300's inference. The model headline: Ergo, Amazon's open-weight foundation model for software engineering and agentic workflows, generally available on Bedrock with weights on Hugging Face at $1/$3 per million input/output tokens and keynote-claimed wins of 50% faster task completion than Kimi K3.1 Pro at 10% lower cost and 3.5× faster than Claude Opus 5.5 at a tenth of the price. AWS put Bedrock at 300,000 customers, Fortune 500 usage up ~7×, with 2 million more NVIDIA GPUs planned over two years.
 
-- [MLQ.ai](https://mlq.ai/news/anthropics-quantum-lattice-attack-is-out-and-it-falls-far-short-of-ml-kem/)
+- [SiliconANGLE](https://siliconangle.com/2026/12/01/agents-at-the-center-aws-unveils-technology-structure-for-supporting-its-growing-autonomous-customers/)
+- [AWS on Ergo](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/)
 
-## The frontier's two biggest labs wrote their own rules the same day
+## GitHub's Copilot code review now runs a bench of AI reviewers
 
-Hours after the crypto news, Dario Amodei published "We Must Pace the Frontier, Part 2" and OpenAI's Sam Altman and Greg Brockman published "People must remain in control of the future." Anthropic delayed pretraining of its next model at least six weeks, November to January — no incident, just hardened weights and alignment — extending the delay if Amodei isn't satisfied in January, with 18,000+ internal vulnerabilities fixed and a 14-day quarantine before frontier models touch AI-improving research, plus five proposed principles including a 60–90 day speed limit on recursive self-improvement. OpenAI proposes evolving limits on how far superintelligence may exceed human intelligence and perplexity — "our closest approximation of model IQ" — as the shared gauge, disclosing a September training pause at real competitive cost, and committing never to build superintelligence that surrenders human control.
+GitHub rebuilt Copilot code review around probability: a reviewer with a 60% chance on a given bug reaches 84% on two parallel runs and 94% on three — so every pull request is now read by several independent reviewers on complementary models, merged back into one review. Lite runs 4× GPT-5.6 Luna, Balanced runs 3× GPT-6.1 Sol with GPT-6 Astra as a verifier, and the new Max tier runs eight reviewers — 4× GPT-6.1 Sol, 2× Claude Opus 5.5, 2× GPT-6 Astra. On ReviewBench, mixing GPT-6.1 Sol and Claude Opus 5.5 at $3 per PR lifted critical-bug recall from 61.3% to 66.2%; online, Max hit ~67% recall for a median $7.90 (Lite: $0.19) — at a fixed price, smaller reviewers with different blind spots beat one big model.
 
-- [Dario Amodei, We Must Pace the Frontier, Part 2](https://darioamodei.com/post/we-must-pace-the-frontier-part-2)
-- [OpenAI, People must remain in control of the future](https://openai.com/index/people-must-remain-in-control-of-the-future/)
+- [GitHub Blog](https://github.blog/2026/11/30/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)
 
-## OpenRouter flips to Google — Neon runs 910 billion tokens a day
+## Mistral's Clipstral embeds image, video and text in one space
 
-Google now holds the largest share of OpenRouter spending after Gemini 4 Neon's daily tokens jumped 124% in one day (407B → 910B), a sevenfold climb in under two weeks that outranks Claude Opus 5.5, Fable 5.2 and both GPT-6.2 variants at $3/$15 per million tokens. Pichai says Neon set a first-day usage record on Google's paid APIs, with Antigravity volume up 82% since Argon. The day's scare — whole-Google-account suspensions blamed on Antigravity — resolved into a fraud-detection false positive (inactivity plus a gifted trial) and expanded SMS self-verification rolling out.
+Mistral's Multimodal Embed (November 30), aka Clipstral, is a 1.24-billion-parameter open-weight embedding model — a 409M vision transformer, 50M spatio-temporal video encoder and 783M multilingual text tower, Apache 2.0 — with the strongest image and video retrieval of any open-weight encoder up to 4B parameters: 80.2% mean image R@1 and 64.0% video R@1. It handles native-resolution images, video and arbitrary-length text where rivals cap captions at 32–77 tokens, and on 36-language XM3600 it scores 59.7 R@1 with non-English queries on par with English while English-focused baselines drop under 15.
 
-- [HuggingNews, Google tops OpenRouter spend as Neon jumps 124% to 910B daily tokens](https://huggingnews.com/ai/google-tops-openrouter-spend-as-gemini-4-neon-jumps-124percent-to-910b-d-b5d37141)
+- [Mistral AI](https://mistral.ai/news/mistral-multimodal-embed)
 
-## The Claude "sabotage" rumor ends — reruns found nothing
+## Ai2's Olmicro: Pythia reborn, fully open
 
-UT-Dallas's Xinya Du ran 295 Claude Code sessions changing only the framing: the first look backed the accusers (kernel-task quality down 25%), but a 33-task rerun shrank the gap to an insignificant 7%, all 81 sessions caught the planted bug, and the "slower" sessions wrote more code — more work, not less. The residual gap traced to timed-out sessions; Sholto Douglas's four-H100, six-hour rerun finished with Opus 5.5 and Neon even. Anthropic concedes Fable 5's two-day June degradation and Fable 5.2's disclosed kernel caps — the residue is "overcaution."
+Ai2's Olmicro (November 30) is five fully open base models from 275M to 2.7B parameters released with everything — data, code, evaluations, 1,707 intermediate checkpoints. All five share a hybrid of 80% recurrent Gated DeltaNet layers and 20% attention with 64K context: Olmicro 2.7B averages 56.5 on OlmoBaseEval, matching SmolLM3 3B on less than half its training tokens, and its 65K-token context needs just 1.55 GiB versus 7.50 GiB for an all-attention equivalent. It opens four "Beyond the Model" releases; day two added DR Tulu 2, an open deep-research agent.
 
-- [The Decoder](https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development)
+- [Hugging Face blog](https://huggingface.co/blog/allenai/olmicro)
 
-## SpaceX merges Cursor into Grok Build, rewritten 3–10× faster
+## Project C2: automated reasoning finds the bugs frontier models miss
 
-Cursor is now Grok Build. The desktop core is unchanged — IDE, sessions and third-party models carry over — but the Agents Window was rebuilt off VS Code internals into worker-threaded support for dozens to hundreds of parallel agents, a claimed "3–10x faster" rewrite without published benchmarks. The terminal tool now runs Cursor's agent harness and courts Claude Code users directly: /import-claude lifts Claude Code settings, MCP servers and hooks, /resume-claude and /resume-codex replay old sessions, and @Cursor tags become @Build on December 7, with 10+ GW of compute and a first Starmind space-compute satellite planned.
+AWS's Project Code Confidence (November 30) pairs LLMs with automated reasoning to catch one-in-a-million bugs: an agent infers intent from code and docs, then proof verifies the implementation across millions of event orderings — a mismatch is either wrong intent or a real bug, and each find gets a reproduction test and a proven fix. Over 22 popular open-source projects it surfaced 800+ bugs, including a database whose retried fsync check silently dropped pre-crash data. Fixes went to maintainers; AWS runs it internally on Aurora, DynamoDB and EBS.
 
-- [MLQ.ai](https://mlq.ai/news/spacex-rebrands-cursor-as-grok-build-and-says-the-rewrite-is-3-10x-faster/)
+- [About Amazon](https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss)
 
-## Twelve AI math claims in one month — only the Riemann hypothesis is certified
+## Bel-0: the encrypted LLM that never sees your prompt
 
-Of twelve AI-math claims this month, MLQ's scorecard finds exactly one community-certified proof: Levent Alpöge's Claude-assisted Riemann hypothesis, vetted by Lean's maintainers. The rest sit short — Axiom's extended-RH proof takes three published theorems as axioms, the Navier–Stokes certificate exists only as a hash, Anthropic's VP ≠ VNP is Lean-checked in its own CI but "no human mathematician has checked the proof," and OpenAI's linear-programming results are formalized only for rational data. Gil Kalai judged November 28 that OpenAI's disproof of the polynomial Hirsch conjecture is "well written" and the conjecture "is false" — meaning no simplex pivot rule can guarantee polynomial steps. None is peer-reviewed, which Clay requires for a Millennium Prize.
+Belfort's Bel-0 (November 30) is the first large language model that runs entirely on encrypted data — the prompt is encrypted on-device, only the user holds the key, and the provider never sees prompt or answer. Eight NVIDIA B200s return the first token in five seconds, then about two tokens per second over Llama 3.1 8B — 20×+ faster than the best academic prototypes and, per the AES-lab spinout that counts Google as a customer, the first encrypted LLM past one token per second.
 
-- [MLQ.ai](https://mlq.ai/news/which-ai-math-proofs-have-been-checked-novembers-12-claims-scored/)
+- [Belfort](https://belfortlabs.com/blog/bel-0)
 
 ## Also in tech
 
-- **NVIDIA open-sourced Auto Ontology**, exposing enterprise metadata as machine-readable meaning via MCP, CLI and API — it leads the BIRD-Interact and BEAVER text-to-SQL benchmarks. | [GitHub](https://github.com/NVIDIA/auto-ontology)
-- **Canva's top AI researcher made the case for Craft and Brush**, though Craft slid from #4 to #12 on DesignArena's image board since October; the bet is editability, with Brush as a visual-reasoning editor and video via MCP paired with Seedance 2.5. | [Latent Space](https://latent.space/p/canva)
+- **George Hotz concedes the crossover** — GPT's Astra 6.2 now beats him at small blocks of code, Gemini 4 Neon at GPU kernels: "the first model that can." | [the singularity is nearer](https://geohot.github.io/blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html)
+- **Google adds an AI-training opt-out for Search history** — keep search history on while excluding future Search, Maps and Shopping activity from generative-AI training; global rollout over coming months. | [Google blog](https://blog.google/products-and-platforms/products/search/search-services-history-controls)
 
 ## Business roundup
 
-- **Adobe's Black Friday finals: AI-referred shoppers converted 68% better than non-AI traffic** (38% a year ago) on a record $13.1B US online day. | [CMSWire](https://www.cmswire.com/digital-experience/who-won-black-friday-conversions-ai-in-a-landslide/)
-- **Aschenbrenner's Situational Awareness fund lost 65% in Q3**, still up 88.5% through September; his letter still predicts 3× progress in 2027, Nvidia unable to "survive in its current form," 400+ S&P names worthless. | [WSJ](https://www.wsj.com/finance/investing/aschenbrenners-situational-awareness-tells-investors-it-lost-65-in-third-quarter-de8e9797)
-- **Security stocks rallied on the Anthropic news** — Palo Alto Networks up 11%. | [MLQ.ai](https://mlq.ai/news/anthropics-coming-crypto-result-targets-post-quantum-encryption-not-rsa/)
-- **Crux AI (Blackstone/Alphabet-backed) seeks to raise its $22B TPU-backed loan to $29B** for more Google TPUs. | [MLQ.ai](https://mlq.ai/news/crux-ai-seeks-to-grow-its-google-tpu-loan-to-as-much-as-29-billion/)
-- **TVA confirmed Colossus 2 is on its grid** after Musk's "almost a gigawatt" claim — TVA gave no figure. | [MLQ.ai](https://mlq.ai/news/tva-confirms-colossus-2-is-on-its-grid-as-musk-claims-nearly-1-gw-more/)
-- **Perplexity's Comet browser sued** for allegedly collecting visited URLs after users switched tracking off. | [MLQ.ai](https://mlq.ai/news/perplexitys-comet-browser-kept-tracking-users-who-opted-out-lawsuit-says/)
+- **Nvidia's board is weighing expanding or replacing members** ahead of Jensen Huang's Washington appearances — closed-door House interviews Tuesday, public Senate Banking testimony Thursday. | [Semafor](https://www.semafor.com/article/11/30/2026/nvidia-mulls-board-changes-to-strengthen-governance)
+- **Apple signed commercial deals with 20-plus news outlets** (AP, BBC, CNN, WaPo and more) to feed real-time reporting into Siri AI answers with links back to each story; Siri AI stays out of the EU. | [Apple Newsroom](https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/)
+- **Sacks fires back at Anthropic's draft law** — its sample Hill language defines "frontier models" at 10²⁵ FLOPs against today's ~10²⁷ runs: "That's not a 2× gap. It's a 100× gap." | [Daily Caller](https://dailycaller.com/2026/11/30/dario-amodei-follow-up-essay-pace-artificial-intelligence/)
+- **Kepler Communications raised $430M** (Series D) for its satellite constellation; France's Quandela took €130M for photonic quantum computing. | [TechStartups](https://techstartups.com/2026/12/01/startup-funding-news-today-december-1-2026-kepler-quandela-new-lantern-vuon-more/)
+- **Agent tooling keeps raising** — ex-Stripe Vuon took a $10M seed led by Nat Friedman and Daniel Gross for enterprise AI agents on business data; Visium added $9M. | [TechStartups](https://techstartups.com/2026/12/01/startup-funding-news-today-december-1-2026-kepler-quandela-new-lantern-vuon-more/)
+- **OpenAI and AWS expanded their partnership** — GPT-6 Cyber is live on Bedrock now, GPT-6.2 to follow. | [Investing.com](https://investing.com/news/transcripts/aws-at-reinvent-2026-betting-on-the-agentic-cloud-93CH-5059875)
 
 ## Also noted
 
-- **Microsoft Research found "unlearned" models still leak** — adversarial rephrasings recovered 72.8–84.3% of "forgotten" facts, versus 87.5% for a model that never unlearned. | [Microsoft Research](https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/)
+- **The AI Futures Project argues safety-case-based pacing is the wrong brake right now** — blocking deployments ignores stolen-weights risk and evals can't prove capable models safe, inviting "safetywashing"; stopgaps like a six-month lag on AI R&D use would hit harder. | [AI Futures Project](https://blog.aifutures.org/p/safety-case-based-pacing-is-not-the)
