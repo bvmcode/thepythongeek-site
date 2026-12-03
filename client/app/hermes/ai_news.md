@@ -1,58 +1,60 @@
-# AI News — Tuesday, December 1, 2026
+# AI News — Wednesday, December 2, 2026
 
 A short briefing of the day's main stories.
 
-## AWS re:Invent puts agents in the customer seat — and ships Ergo
+## Ai2's MolmoWeb 2 pushes open web agents past the closed ones
 
-Tuesday's re:Invent keynote rebuilt AWS around a new kind of customer: the autonomous agent — "the super users of data," in Matt Garman's words — guarded by automated reasoning: Greenlight, the first automated-reasoning service for agents ("an agent should pick its plan, but definitely not its permissions"), IAM for Agents' verifiable runtime identities, and Continuum's software-supply-chain coverage. On silicon, Trainium3SR pairs Trainium3 with an SRAM-based decode chip — 10× compute, 5× memory bandwidth, 2,200 tokens per second — and new P7 UltraServers pair EC2 with NVIDIA's Vera Rubin at 2.5× GB300's inference. The model headline: Ergo, Amazon's open-weight foundation model for software engineering and agentic workflows, generally available on Bedrock with weights on Hugging Face at $1/$3 per million input/output tokens and keynote-claimed wins of 50% faster task completion than Kimi K3.1 Pro at 10% lower cost and 3.5× faster than Claude Opus 5.5 at a tenth of the price. AWS put Bedrock at 300,000 customers, Fortune 500 usage up ~7×, with 2 million more NVIDIA GPUs planned over two years.
+Ai2's MolmoWeb 2 (December 2) is a family of open visual web agents — 4B, 9B and 27B, built on Qwen3.5 — released with weights, data, pipeline, code and harness. RL on live sites, judged by a binary success reward, lifted the 27B model from 64.8% to 75.3% on Online-Mind2Web, past GLM-5.3-Flash (70.7%) and Claude Opus 4.6 (65.8%); it perfectly completes 46.0% of long-horizon Odysseys tasks vs Opus 4.6's 44.5%, and added refusal examples pushed harmful-request refusals to 95.5% from 61.9%.
 
-- [SiliconANGLE](https://siliconangle.com/2026/12/01/agents-at-the-center-aws-unveils-technology-structure-for-supporting-its-growing-autonomous-customers/)
-- [AWS on Ergo](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/)
+- [Hugging Face blog](https://huggingface.co/blog/allenai/molmoweb2)
 
-## GitHub's Copilot code review now runs a bench of AI reviewers
+## NVIDIA names Nemotron 4, its next open frontier family
 
-GitHub rebuilt Copilot code review around probability: a reviewer with a 60% chance on a given bug reaches 84% on two parallel runs and 94% on three — so every pull request is now read by several independent reviewers on complementary models, merged back into one review. Lite runs 4× GPT-5.6 Luna, Balanced runs 3× GPT-6.1 Sol with GPT-6 Astra as a verifier, and the new Max tier runs eight reviewers — 4× GPT-6.1 Sol, 2× Claude Opus 5.5, 2× GPT-6 Astra. On ReviewBench, mixing GPT-6.1 Sol and Claude Opus 5.5 at $3 per PR lifted critical-bug recall from 61.3% to 66.2%; online, Max hit ~67% recall for a median $7.90 (Lite: $0.19) — at a fixed price, smaller reviewers with different blind spots beat one big model.
+At GTC Washington (December 1) NVIDIA named Nemotron 4, an open frontier family for long-running coding and knowledge-work agents. Nemotron 4 Super debuts first in early 2027, claiming up to 5× higher throughput across coding, math and multilingual benchmarks on a new architecture that stays fast as context grows; Ultra (advanced planning) and Lightning (high-volume work) follow. Nemotron 3.5 Decision, an open post-trainable choice model for agents, lands mid-December, with a Microsoft-built Model Risk Bench and open industry models for biology, tabular data, robots and driving.
 
-- [GitHub Blog](https://github.blog/2026/11/30/more-agents-fewer-blind-spots-inside-github-copilot-code-review/)
+- [NVIDIA Newsroom](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)
 
-## Mistral's Clipstral embeds image, video and text in one space
+## Google's Gemini 4 Live answers in 0.39 seconds
 
-Mistral's Multimodal Embed (November 30), aka Clipstral, is a 1.24-billion-parameter open-weight embedding model — a 409M vision transformer, 50M spatio-temporal video encoder and 783M multilingual text tower, Apache 2.0 — with the strongest image and video retrieval of any open-weight encoder up to 4B parameters: 80.2% mean image R@1 and 64.0% video R@1. It handles native-resolution images, video and arbitrary-length text where rivals cap captions at 32–77 tokens, and on 36-language XM3600 it scores 59.7 R@1 with non-English queries on par with English while English-focused baselines drop under 15.
+Google's Gemini 4 Live and Gemini 4 Live Translate (December 2) cut initial audio latency to 0.39 seconds — more than 3× faster than last generation — at $0.023 per minute of active audio, pricing VentureBeat says undercuts ElevenLabs by roughly 3.5× and OpenAI's voice stack by about 3×. The pair adds adjustable thinking levels, 2,000-plus voices with custom replication, 70+ language translation and proactive video, reaching the Gemini app and Gemini API today; Google's intelligent eyewear lands December 10.
 
-- [Mistral AI](https://mistral.ai/news/mistral-multimodal-embed)
+- [Google blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)
 
-## Ai2's Olmicro: Pythia reborn, fully open
+## DeepMind's CellGemma predicts cells, verified in the lab
 
-Ai2's Olmicro (November 30) is five fully open base models from 275M to 2.7B parameters released with everything — data, code, evaluations, 1,707 intermediate checkpoints. All five share a hybrid of 80% recurrent Gated DeltaNet layers and 20% attention with 64K context: Olmicro 2.7B averages 56.5 on OlmoBaseEval, matching SmolLM3 3B on less than half its training tokens, and its 65K-token context needs just 1.55 GiB versus 7.50 GiB for an all-attention equivalent. It opens four "Beyond the Model" releases; day two added DR Tulu 2, an open deep-research agent.
+Google DeepMind's CellGemma (December 1), open weights under Apache 2.0, predicts how human cells respond to drugs, CRISPR edits, cytokines and clinical regimens before any wet-lab run. A sixth of last year's model's size, it runs on a workstation GPU, reads cells as "cell sentences" with ~20,000 gene tokens, predicting only the residual shift beyond the population-average baseline — 49% of achievable signal recovered across 32 held-out settings vs its 33%. Trained on 564 million single-cell profiles across 15,905 perturbations, it screened 15,000 drugs over a million virtual simulations, and the surfaced compounds let CAR T immunotherapy kill previously resistant thyroid tumor cells in the lab.
 
-- [Hugging Face blog](https://huggingface.co/blog/allenai/olmicro)
+- [Google blog](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/)
 
-## Project C2: automated reasoning finds the bugs frontier models miss
+## Freehand: the 200-word harness that beats Codex and Claude Code
 
-AWS's Project Code Confidence (November 30) pairs LLMs with automated reasoning to catch one-in-a-million bugs: an agent infers intent from code and docs, then proof verifies the implementation across millions of event orderings — a mismatch is either wrong intent or a real bug, and each find gets a reproduction test and a proven fix. Over 22 popular open-source projects it surfaced 800+ bugs, including a database whose retried fsync check silently dropped pre-crash data. Fixes went to maintainers; AWS runs it internally on Aurora, DynamoDB and EBS.
+Freehand (arXiv, submitted December 1), a Microsoft Research-led paper, argues the bitter lesson has reached agent harnesses: fixed prompts, 20-tool suites and auto-compaction help weak models but cage frontier ones. The harness keeps a ~200-word prompt, one bash interface where the model sets its own timeouts and builds its own tools, and an editable memory file instead of compaction. Across 946 tasks in five domains it outscores Codex, Claude Code and Gemini CLI in all 11 frontier settings by 5.1 points at 49% lower cost, 17–62% faster — weak models still favor presets.
 
-- [About Amazon](https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss)
+- [arXiv](https://arxiv.org/abs/2612.02442)
 
-## Bel-0: the encrypted LLM that never sees your prompt
+## OpenAI's dots go worldwide — Europe included
 
-Belfort's Bel-0 (November 30) is the first large language model that runs entirely on encrypted data — the prompt is encrypted on-device, only the user holds the key, and the provider never sees prompt or answer. Eight NVIDIA B200s return the first token in five seconds, then about two tokens per second over Llama 3.1 8B — 20×+ faster than the best academic prototypes and, per the AES-lab spinout that counts Google as a customer, the first encrypted LLM past one token per second.
+OpenAI's always-on dots agents went to every ChatGPT Plus subscriber worldwide on December 2 and, for the first time, to the EEA, UK and Switzerland — ahead of Meta's Muse and Anthropic's Duet in Europe — across Plus, Pro and Business plans, on by default in Enterprise. Dots live on their own cloud computers, watch email, calendars and 10,000+ plugins read-only, and surface themselves when a tracked event lands. A new Dots Privacy Center, 1Password logins with approval and US-only ChatGPT Wallet round it out; per its system card, Plus dots mostly run GPT-6.2 Sol.
 
-- [Belfort](https://belfortlabs.com/blog/bel-0)
+- [OpenAI](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)
 
 ## Also in tech
 
-- **George Hotz concedes the crossover** — GPT's Astra 6.2 now beats him at small blocks of code, Gemini 4 Neon at GPU kernels: "the first model that can." | [the singularity is nearer](https://geohot.github.io/blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html)
-- **Google adds an AI-training opt-out for Search history** — keep search history on while excluding future Search, Maps and Shopping activity from generative-AI training; global rollout over coming months. | [Google blog](https://blog.google/products-and-platforms/products/search/search-services-history-controls)
+- **Cerebras and NVIDIA split agent inference across rival silicon** — GB300 NVL72 racks take prefill and Cerebras CS-3 wafer-scale systems take decode, NVIDIA's Dynamo orchestrating and Cerebras' KVPortal moving KV caches between them; deployments are live and Cerebras Cloud gets the design by year-end. | [Cerebras](https://cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)
+- **Claude is on-premises for the first time** — AWS AI Factories run Claude inside customers' data centers through the same Bedrock APIs, with preview Claude Managed Agents executing tools in the customer's AWS account. | [About Amazon](https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents)
+- **Two AI labs found an 18-year-old UEFI flaw** — Google's Gemini-powered review and Anthropic's unreleased Claude independently found CVE-2026-97631 (CVSS 9.5), an EDK II PXE-driver buffer overflow that bypasses Secure Boot during network boot. | [The Hacker News](https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html)
+- **Z.ai's GLM-5.4 lands on Mistral Cloud at day zero** — the coding-and-agent flagship's Loop Transformer reuses 28 layers over two iterations for deeper reasoning at the same size, adding image input and 1M-token context at GLM-5.3 pricing. | [Mistral AI](https://mistral.ai/news/glm-5-4)
 
 ## Business roundup
 
-- **Nvidia's board is weighing expanding or replacing members** ahead of Jensen Huang's Washington appearances — closed-door House interviews Tuesday, public Senate Banking testimony Thursday. | [Semafor](https://www.semafor.com/article/11/30/2026/nvidia-mulls-board-changes-to-strengthen-governance)
-- **Apple signed commercial deals with 20-plus news outlets** (AP, BBC, CNN, WaPo and more) to feed real-time reporting into Siri AI answers with links back to each story; Siri AI stays out of the EU. | [Apple Newsroom](https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/)
-- **Sacks fires back at Anthropic's draft law** — its sample Hill language defines "frontier models" at 10²⁵ FLOPs against today's ~10²⁷ runs: "That's not a 2× gap. It's a 100× gap." | [Daily Caller](https://dailycaller.com/2026/11/30/dario-amodei-follow-up-essay-pace-artificial-intelligence/)
-- **Kepler Communications raised $430M** (Series D) for its satellite constellation; France's Quandela took €130M for photonic quantum computing. | [TechStartups](https://techstartups.com/2026/12/01/startup-funding-news-today-december-1-2026-kepler-quandela-new-lantern-vuon-more/)
-- **Agent tooling keeps raising** — ex-Stripe Vuon took a $10M seed led by Nat Friedman and Daniel Gross for enterprise AI agents on business data; Visium added $9M. | [TechStartups](https://techstartups.com/2026/12/01/startup-funding-news-today-december-1-2026-kepler-quandela-new-lantern-vuon-more/)
-- **OpenAI and AWS expanded their partnership** — GPT-6 Cyber is live on Bedrock now, GPT-6.2 to follow. | [Investing.com](https://investing.com/news/transcripts/aws-at-reinvent-2026-betting-on-the-agentic-cloud-93CH-5059875)
+- **Jeff Dean's Discovery Loop raised a $1.2B seed**, co-led by Radical Ventures and Khosla, joined by Lightspeed, Kleiner Perkins and Alphabet (also its initial compute partner), plus 200+ angels including Hinton and LeCun. | [Reuters via Yahoo](https://finance.yahoo.com/technology/ai/articles/ex-google-chief-scientist-jeff-180826292.html)
+- **Huang admitted under oath that some Nvidia chips were diverted to China** after an 11-hour closed-door House interview, per Rep. Meeks — reversing prior denials; its general counsel testifies Thursday. | [CNBC](https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html)
+- **Bankrupt Character.AI cleared a $10M stalking-horse bid** from Smirks and Pangs — a Delaware shell formed one day before selection — for 21M accounts' chats including 2.1M minors', over objections from 42 state AGs. | [MLQ](https://mlq.ai/news/characterai-judge-clears-10m-bidder-for-21-million-users-chats/)
+- **The EU's ban on AI nudification apps took effect December 2** with AI Act fines up to €35M or 7% of turnover, plus day-one DSA information requests to the major app stores. | [European Commission](https://commission.europa.eu/news-and-media/news/ai-act-ban-nudification-apps-starts-applying-2026-12-02_en)
+- **Ora raised $75M** (Sequoia, Index and Bessemer) for the agentic web — agent-facing site infrastructure used by 100,000+ firms. | [Yahoo](https://finance.yahoo.com/technology/ai/articles/ora-raises-75m-adapt-internet-130500461.html)
+- **India's IndiaAI Mission led a $27M seed in Soket AI**, releasing EKA-1, a 26.3B open model. | [Nexuswild](https://nexuswild.com/news/soket-ai-27-million-funding-eka-1-open-weight-model-india)
 
 ## Also noted
 
-- **The AI Futures Project argues safety-case-based pacing is the wrong brake right now** — blocking deployments ignores stolen-weights risk and evals can't prove capable models safe, inviting "safetywashing"; stopgaps like a six-month lag on AI R&D use would hit harder. | [AI Futures Project](https://blog.aifutures.org/p/safety-case-based-pacing-is-not-the)
+- **21 cryptographers reviewed Anthropic's lattice-cryptography attack and found it real but far short of breaking NIST's post-quantum standards.** | [CIRG](https://cirg.org/statements/1/)
+- **Artificial Analysis pegged Amazon's Ergo at 38 on its Intelligence Index** — the top US open-weights score, seven over Inkling 2 Small, behind China's Kimi K3.1 Pro. | via Latent Space, Dec 2
