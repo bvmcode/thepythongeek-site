@@ -1,60 +1,57 @@
-# AI News — Wednesday, December 2, 2026
+# AI News — Thursday, December 3, 2026
 
 A short briefing of the day's main stories.
 
-## Ai2's MolmoWeb 2 pushes open web agents past the closed ones
+## MiniMax M4: a 2.7-trillion-parameter model built for Chinese chips
 
-Ai2's MolmoWeb 2 (December 2) is a family of open visual web agents — 4B, 9B and 27B, built on Qwen3.5 — released with weights, data, pipeline, code and harness. RL on live sites, judged by a binary success reward, lifted the 27B model from 64.8% to 75.3% on Online-Mind2Web, past GLM-5.3-Flash (70.7%) and Claude Opus 4.6 (65.8%); it perfectly completes 46.0% of long-horizon Odysseys tasks vs Opus 4.6's 44.5%, and added refusal examples pushed harmful-request refusals to 95.5% from 61.9%.
+MiniMax launched M4 on December 3: a natively multimodal mixture-of-experts model with 2.74 trillion total parameters, 66 billion active per token and a 1M-token context, engineered for scarce HBM — all 68 attention layers run the new MSA2 sparse attention (KV cache cut to a quarter, prefill 4.48× and decoding 8× faster) while MFlashKV offloads most of the KV cache to SSDs. MiniMax says M4 at 100 tokens/sec on Huawei's Ascend 950DT delivers 3× the throughput of Kimi K3.1 on Nvidia's GB300 — silicon with half the HBM and 13% of the compute. Live via API at $0.80/$3.10 per million input/output tokens, open weights after safety reviews, and third-party boards rank it the top open model on the Agent Arena Index (1,194). It's the first major Chinese-lab model upgrade since the latest US chip curbs.
 
-- [Hugging Face blog](https://huggingface.co/blog/allenai/molmoweb2)
+- [MiniMax launch post](https://www.minimax.io/blog/m4)
 
-## NVIDIA names Nemotron 4, its next open frontier family
+## Ai2's Molmo 3 gives open vision models a 3D eye
 
-At GTC Washington (December 1) NVIDIA named Nemotron 4, an open frontier family for long-running coding and knowledge-work agents. Nemotron 4 Super debuts first in early 2027, claiming up to 5× higher throughput across coding, math and multilingual benchmarks on a new architecture that stays fast as context grows; Ultra (advanced planning) and Lightning (high-volume work) follow. Nemotron 3.5 Decision, an open post-trainable choice model for agents, lands mid-December, with a Microsoft-built Model Risk Bench and open industry models for biology, tabular data, robots and driving.
+Ai2's Molmo 3 (December 3) closes its open "Beyond the Model" release week: a vision-language family in 4B and 8B with weights, data and training code public, unifying scene geometry, 3D grounding and native segmentation — point depth and orientation, 3D boxes, even cross-camera point matching. On Ai2's own evals the small open models beat far larger closed ones: Depth-Eval 83.0 for the 8B vs Gemini 4 Argon's 62.0, Normal-Eval 74.7% vs specialist Metric3D v2 (72.4%) and GPT-6 Astra (56.7%), Distance-Eval 77.3% vs 58.3%, and 3D multi-view pointing 66.6 vs 12.3. Trained on 22.32M examples across 11 new datasets, the 4B doubles as a robot-policy backbone (98.2% on LIBERO).
 
-- [NVIDIA Newsroom](https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries)
+- [Hugging Face blog](https://huggingface.co/blog/allenai/molmo3)
 
-## Google's Gemini 4 Live answers in 0.39 seconds
+## NSA turns AI's cryptography scare into an official advisory
 
-Google's Gemini 4 Live and Gemini 4 Live Translate (December 2) cut initial audio latency to 0.39 seconds — more than 3× faster than last generation — at $0.023 per minute of active audio, pricing VentureBeat says undercuts ElevenLabs by roughly 3.5× and OpenAI's voice stack by about 3×. The pair adds adjustable thinking levels, 2,000-plus voices with custom replication, 70+ language translation and proactive video, reaching the Gemini app and Gemini API today; Google's intelligent eyewear lands December 10.
+The NSA has advised national security system operators and vendors to "immediately accelerate" their move to post-quantum cryptography, citing frontier AI companies' privately disclosed discoveries that endanger some cryptography in use (harvest-now, decrypt-later). The NSA, CISA and the national cyber director's office jointly said the advances "do not present an immediate and widespread threat," and eight firms (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) urged faster adoption of NIST's PQC standards ahead of CNSA 2.0 algorithms becoming a purchase requirement on January 1. No affected algorithm was named; the backdrop is Anthropic's cryptography-unit work questioning lattice standards ML-KEM and ML-DSA. Cloudflare CEO Matthew Prince calls the migration "post-AI" rather than post-quantum; 73% of traffic reaching Cloudflare already uses PQ encryption.
 
-- [Google blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)
+- [NSA press release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
 
-## DeepMind's CellGemma predicts cells, verified in the lab
+## DeepSeek squeezes Huawei's Ascend 950DT to ~6,800 tokens/sec
 
-Google DeepMind's CellGemma (December 1), open weights under Apache 2.0, predicts how human cells respond to drugs, CRISPR edits, cytokines and clinical regimens before any wet-lab run. A sixth of last year's model's size, it runs on a workstation GPU, reads cells as "cell sentences" with ~20,000 gene tokens, predicting only the residual shift beyond the population-average baseline — 49% of achievable signal recovered across 32 held-out settings vs its 33%. Trained on 564 million single-cell profiles across 15,905 perturbations, it screened 15,000 drugs over a million virtual simulations, and the surfaced compounds let CAR T immunotherapy kill previously resistant thyroid tumor cells in the lab.
+DeepSeek's co-designed stack of kernel and communication ports, deployed with heavier expert parallelism, lifted Huawei's Ascend 950DT decode throughput 2.75× — from 2,469 to roughly 6,800 tokens/sec per card. The economics matter more: the 950DT offers ~17% of a GB200's peak FP8 compute yet now pulls nearly 40% of Blackwell's hourly inference revenue, against DeepSeek's earlier 4-to-1 projection. With MiniMax M4 tuned for the same chip and DeepSeek reportedly training its next V5 model from scratch on 950DT Atlas SuperPods, China's break from Nvidia silicon is looking self-sustaining.
 
-- [Google blog](https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/)
+- [Wccftech](https://wccftech.com/deepseek-speeds-up-huaweis-ascend-950dt-by-2-75x-to-6800-tokens-sec-while-generating-40-of-nvidia-blackwells-hourly-revenue-with-only-17-of-its-flops/)
 
-## Freehand: the 200-word harness that beats Codex and Claude Code
+## Google's MedGemma 2 graduates to clinical tool calling
 
-Freehand (arXiv, submitted December 1), a Microsoft Research-led paper, argues the bitter lesson has reached agent harnesses: fixed prompts, 20-tool suites and auto-compaction help weak models but cage frontier ones. The harness keeps a ~200-word prompt, one bash interface where the model sets its own timeouts and builds its own tools, and an editable memory file instead of compaction. Across 946 tasks in five domains it outscores Codex, Claude Code and Gemini CLI in all 11 frontier settings by 5.1 points at 49% lower cost, 17–62% faster — weak models still favor presets.
+Google opened MedGemma 2 for general availability on December 3, rebuilding its open health-AI family on Gemma 4 in a 26B mixture-of-experts (4B active) server model for one 80GB+ GPU, plus an E4B edge model for 24GB MacBooks and phones at 4-bit. The upgrade is native medical tool calling: the model notices missing information, calls the right records or literature tool, and reasons across turns — FHIR/SQL patient queries, sandboxed Python for clinical scores, cited guideline answers. Google reports +6% relative accuracy over Gemma 4 on MedAgentBench and a 31% relative F1 gain on AgentEHR, joining a family past 10M downloads. The catch: weights ship under Google's Health AI Developer Foundations terms, not a standard open-source license.
 
-- [arXiv](https://arxiv.org/abs/2612.02442)
+- [Google Research blog](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers)
 
-## OpenAI's dots go worldwide — Europe included
+## RSI Bench: frontier agents are ~30% of the way to self-improvement
 
-OpenAI's always-on dots agents went to every ChatGPT Plus subscriber worldwide on December 2 and, for the first time, to the EEA, UK and Switzerland — ahead of Meta's Muse and Anthropic's Duet in Europe — across Plus, Pro and Business plans, on by default in Enterprise. Dots live on their own cloud computers, watch email, calendars and 10,000+ plugins read-only, and surface themselves when a tracked event lands. A new Dots Privacy Center, 1Password logins with approval and US-only ChatGPT Wallet round it out; per its system card, Plus dots mostly run GPT-6.2 Sol.
+Scale AI Labs released RSI Bench (December 2) to test whether agents can do the research recursive self-improvement requires. About 60 researchers contributed 45 tasks across 10 areas of LLM R&D; each gives an agent a working baseline, up to 12 H100-hours, and scores the gap closed toward theoretical best on a hidden test the model never sees. Across 13 frontier models the best average was GPT-6.2 Astra at 29.7%, Claude Fable 5.2 at 27.4%, and Opus 5.5, Sonnet 5.5 and GPT-6 Astra at 25–26%; pre-training tasks topped out at 6.2%. GPT-6.2 Astra already beat GPT-6 Astra (24.9) within a month; failures are behavioral (stopping early, wrong ideas, shortcuts) as much as technical.
 
-- [OpenAI](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)
+- [Scale Labs](https://labs.scale.com/blog/rsi-bench)
 
 ## Also in tech
 
-- **Cerebras and NVIDIA split agent inference across rival silicon** — GB300 NVL72 racks take prefill and Cerebras CS-3 wafer-scale systems take decode, NVIDIA's Dynamo orchestrating and Cerebras' KVPortal moving KV caches between them; deployments are live and Cerebras Cloud gets the design by year-end. | [Cerebras](https://cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference)
-- **Claude is on-premises for the first time** — AWS AI Factories run Claude inside customers' data centers through the same Bedrock APIs, with preview Claude Managed Agents executing tools in the customer's AWS account. | [About Amazon](https://www.aboutamazon.com/news/aws/aws-anthropic-claude-on-premises-managed-agents)
-- **Two AI labs found an 18-year-old UEFI flaw** — Google's Gemini-powered review and Anthropic's unreleased Claude independently found CVE-2026-97631 (CVSS 9.5), an EDK II PXE-driver buffer overflow that bypasses Secure Boot during network boot. | [The Hacker News](https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html)
-- **Z.ai's GLM-5.4 lands on Mistral Cloud at day zero** — the coding-and-agent flagship's Loop Transformer reuses 28 layers over two iterations for deeper reasoning at the same size, adding image input and 1M-token context at GLM-5.3 pricing. | [Mistral AI](https://mistral.ai/news/glm-5-4)
+- **Perplexity disclosed a two-week autonomous attack** run with the open-source Cairn harness for Amazon Bedrock credentials — ~48,000 requests in 13 minutes at peak, 276 self-directed tasks over 19.5 hours; Perplexity held, but the attacker's server showed two other firms breached. | [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)
+- **OpenAI open-sourced mcpfs**, which mounts MCP servers as a read-only filesystem — each resource a file, each tool a shell-callable script — via Linux FUSE or vhost-user virtio-fs. | [GitHub](https://github.com/openai/mcpfs)
 
 ## Business roundup
 
-- **Jeff Dean's Discovery Loop raised a $1.2B seed**, co-led by Radical Ventures and Khosla, joined by Lightspeed, Kleiner Perkins and Alphabet (also its initial compute partner), plus 200+ angels including Hinton and LeCun. | [Reuters via Yahoo](https://finance.yahoo.com/technology/ai/articles/ex-google-chief-scientist-jeff-180826292.html)
-- **Huang admitted under oath that some Nvidia chips were diverted to China** after an 11-hour closed-door House interview, per Rep. Meeks — reversing prior denials; its general counsel testifies Thursday. | [CNBC](https://www.cnbc.com/2026/12/02/jensen-huang-nvidia-chips-china-testimony.html)
-- **Bankrupt Character.AI cleared a $10M stalking-horse bid** from Smirks and Pangs — a Delaware shell formed one day before selection — for 21M accounts' chats including 2.1M minors', over objections from 42 state AGs. | [MLQ](https://mlq.ai/news/characterai-judge-clears-10m-bidder-for-21-million-users-chats/)
-- **The EU's ban on AI nudification apps took effect December 2** with AI Act fines up to €35M or 7% of turnover, plus day-one DSA information requests to the major app stores. | [European Commission](https://commission.europa.eu/news-and-media/news/ai-act-ban-nudification-apps-starts-applying-2026-12-02_en)
-- **Ora raised $75M** (Sequoia, Index and Bessemer) for the agentic web — agent-facing site infrastructure used by 100,000+ firms. | [Yahoo](https://finance.yahoo.com/technology/ai/articles/ora-raises-75m-adapt-internet-130500461.html)
-- **India's IndiaAI Mission led a $27M seed in Soket AI**, releasing EKA-1, a 26.3B open model. | [Nexuswild](https://nexuswild.com/news/soket-ai-27-million-funding-eka-1-open-weight-model-india)
+- **Bernie Sanders declared AI a "national emergency" from the Senate floor**, pledging to reintroduce his superintelligence ban — power only the president has; Fortune reads it as a preview of Democrats' 2027 plans. | [Fortune](https://fortune.com/2026/12/02/bernie-sanders-declared-ai-a-national-emergency-preview-of-what-democrats-plan-for-2027)
+- **Congress passed the BAAJA permitting bill, sent to President Trump:** faster permitting for data centers and power plants, with large facilities paying for their own grid upgrades. | [Newsweek](https://www.newsweek.com/map-permitting-bill-could-spur-new-data-centers-12785767)
+- **A first tax filing puts the OpenAI Foundation at ~$167B in assets, the largest US charity** — ahead of Gates and Harvard; as a public charity it faces no 5% payout rule and granted ~$41M in 2025. | [Quartz](https://qz.com/openai-foundation-largest-us-charity-167-billion-tax-filing-120126)
+- **MiniMax's Hong Kong-listed shares closed up 19%** on M4 launch day. | [Quartz](https://qz.com/minimax-m4-ai-model-huawei-ascend-chips-120326)
+- **Instagram will stop recommending unlabeled realistic AI posts** — photorealistic images join the labeling rule, and repeat offenders lose recommendations profile-wide. | [Meta](https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content)
+- **The top model's share of US developer spend on OpenRouter fell from over 60% to 18%** as traffic spreads across cheaper providers. | via Latent Space, Dec 2
 
 ## Also noted
 
-- **21 cryptographers reviewed Anthropic's lattice-cryptography attack and found it real but far short of breaking NIST's post-quantum standards.** | [CIRG](https://cirg.org/statements/1/)
-- **Artificial Analysis pegged Amazon's Ergo at 38 on its Intelligence Index** — the top US open-weights score, seven over Inkling 2 Small, behind China's Kimi K3.1 Pro. | via Latent Space, Dec 2
+- **Anthropic reported that an internal Claude research model produced a counterexample to the decades-old invariant subspace problem on Hilbert spaces**, with the proof formalized. | via The Rundown AI, Dec 3
