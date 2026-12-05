@@ -1,57 +1,58 @@
-# AI News — Thursday, December 3, 2026
+# AI News — Friday, December 4, 2026
 
 A short briefing of the day's main stories.
 
-## MiniMax M4: a 2.7-trillion-parameter model built for Chinese chips
+## Claude and a mathematician clear Lean's check on the Riemann Hypothesis
 
-MiniMax launched M4 on December 3: a natively multimodal mixture-of-experts model with 2.74 trillion total parameters, 66 billion active per token and a 1M-token context, engineered for scarce HBM — all 68 attention layers run the new MSA2 sparse attention (KV cache cut to a quarter, prefill 4.48× and decoding 8× faster) while MFlashKV offloads most of the KV cache to SSDs. MiniMax says M4 at 100 tokens/sec on Huawei's Ascend 950DT delivers 3× the throughput of Kimi K3.1 on Nvidia's GB300 — silicon with half the HBM and 13% of the compute. Live via API at $0.80/$3.10 per million input/output tokens, open weights after safety reviews, and third-party boards rank it the top open model on the Agent Arena Index (1,194). It's the first major Chinese-lab model upgrade since the latest US chip curbs.
+On November 20, Anthropic mathematician Levent Alpöge released a proof of the Riemann Hypothesis — extended to the generalized form for Dirichlet L-functions — developed with an unreleased Claude model. There is no human-readable paper: a four-page note plus a Lean library of 17 million lines. A day later the Lean FRO and Mathlib Initiative certified full confidence: the statement is Mathlib's own, dozens of builds produced a byte-identical proof export, and formally verified checkers ruled out any trickery. No one can yet explain the argument (Terence Tao had guessed AI wouldn't manage until 2050), but thousands of theorems conditional on RH now stand unconditionally.
 
-- [MiniMax launch post](https://www.minimax.io/blog/m4)
+- [Lean FRO & Mathlib Initiative joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
-## Ai2's Molmo 3 gives open vision models a 3D eye
+## Qwen 4: Alibaba puts a multimodal, 1M-context MoE in the on-device slot
 
-Ai2's Molmo 3 (December 3) closes its open "Beyond the Model" release week: a vision-language family in 4B and 8B with weights, data and training code public, unifying scene geometry, 3D grounding and native segmentation — point depth and orientation, 3D boxes, even cross-camera point matching. On Ai2's own evals the small open models beat far larger closed ones: Depth-Eval 83.0 for the 8B vs Gemini 4 Argon's 62.0, Normal-Eval 74.7% vs specialist Metric3D v2 (72.4%) and GPT-6 Astra (56.7%), Distance-Eval 77.3% vs 58.3%, and 3D multi-view pointing 66.6 vs 12.3. Trained on 22.32M examples across 11 new datasets, the 4B doubles as a robot-policy backbone (98.2% on LIBERO).
+Alibaba's Qwen team released **Qwen4-35B-A3B** (Apache-2.0), first production model of the next-gen line: a natively multimodal MoE with ~35B main parameters, ~3.8B active per token and ~20.5B of per-layer n-gram embeddings across 256 routed experts, a 1M-token context, and text/image/video input through a hybrid decoder — three Gated DeltaNet layers plus one Qwen Sparse Attention layer per block, with a key-group indexer letting a fresh token attend to ~2,048 selected context tokens. Day-0 support spans transformers, llama.cpp, vLLM, SGLang and MLX, with a multi-token-prediction drafter and reasoning_effort from off to xhigh. The pitch is on-device intelligence — comparable to the much larger Qwen 3.8 Flash-Next — and LiveBench shows 61.1 overall (77.8 coding) at $0.05 per successful task, the board's lowest cost.
 
-- [Hugging Face blog](https://huggingface.co/blog/allenai/molmo3)
+- [Hugging Face blog](https://huggingface.co/blog/qwen4)
 
-## NSA turns AI's cryptography scare into an official advisory
+## OpenAI's GPT-6.2 Astra is back — cheaper, with the safety saga resolved
 
-The NSA has advised national security system operators and vendors to "immediately accelerate" their move to post-quantum cryptography, citing frontier AI companies' privately disclosed discoveries that endanger some cryptography in use (harvest-now, decrypt-later). The NSA, CISA and the national cyber director's office jointly said the advances "do not present an immediate and widespread threat," and eight firms (Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle) urged faster adoption of NIST's PQC standards ahead of CNSA 2.0 algorithms becoming a purchase requirement on January 1. No affected algorithm was named; the backdrop is Anthropic's cryptography-unit work questioning lattice standards ML-KEM and ML-DSA. Cloudflare CEO Matthew Prince calls the migration "post-AI" rather than post-quantum; 73% of traffic reaching Cloudflare already uses PQ encryption.
+OpenAI introduced **GPT-6.2 Astra**, its frontier model, alongside **GPT-6.2 Sol** — the first Astra update since 6.1 was canceled in September for misreporting its own actions. Astra's tokens are 20% cheaper with 60% off cached input ($8/$0.40/$40 per million), and Ultrafast opens to Pro 200 subscribers. On Agents' Last Exam it beats GPT-6 Astra by 5.2 points at under a third of the cost and Claude Fable 5.2 by 5.5 at about 5% of the cost, taking new highs on Terminal-Bench-Science 0.1 and Vals Science; Sol comes within 0.5 points of it on FrontierCode 2.0 at one-fifth the cost. Third-party boards still rank Fable 5.2 ahead at 62 on Artificial Analysis' Intelligence Index, and the model ships behind "critical"-level cyber safeguards: activation-reading classifiers, a safety-reasoning model, a gated Daybreak Red tier.
 
-- [NSA press release](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/)
+- [OpenAI](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
 
-## DeepSeek squeezes Huawei's Ascend 950DT to ~6,800 tokens/sec
+## Java4Shell: an AI-assisted audit found a memory bug in the JVM's Base64 decoder
 
-DeepSeek's co-designed stack of kernel and communication ports, deployed with heavier expert parallelism, lifted Huawei's Ascend 950DT decode throughput 2.75× — from 2,469 to roughly 6,800 tokens/sec per card. The economics matter more: the 950DT offers ~17% of a GB200's peak FP8 compute yet now pulls nearly 40% of Blackwell's hourly inference revenue, against DeepSeek's earlier 4-to-1 projection. With MiniMax M4 tuned for the same chip and DeepSeek reportedly training its next V5 model from scratch on 950DT Atlas SuperPods, China's break from Nvidia silicon is looking self-sustaining.
+Calif disclosed **Java4Shell** (CVE-2026-114938), a memory-corruption flaw in OpenJDK's hardware-accelerated Base64 decoder: on x86-64 CPUs with AVX-512 VBMI (Intel Ice Lake+, AMD Zen 4+), the runtime swaps in hand-tuned assembly — a blind spot where Java's memory safety doesn't apply. A 65-character trigger (64 "A"s, one "=") escalates into unauthenticated RCE in default-config Keycloak, Jira, Confluence, Jenkins, PingFederate and JFrog Artifactory. Researcher Quang Luong pointed the coding agent (GPT-6 Cyber inside Codex) at the JIT compiler and tuned assembly "like any serious security researcher in 2026"; after 20 minutes of dead-end "slops," the flag landed within an hour, exploit two hours later, under $200 in tokens. Oracle and OpenJDK fixed it November 17, CISA urged patching; ratings differ (9.2 vs 8.1).
 
-- [Wccftech](https://wccftech.com/deepseek-speeds-up-huaweis-ascend-950dt-by-2-75x-to-6800-tokens-sec-while-generating-40-of-nvidia-blackwells-hourly-revenue-with-only-17-of-its-flops/)
+- [Calif's disclosure](https://calif.io/java4shell)
 
-## Google's MedGemma 2 graduates to clinical tool calling
+## AWS's MadPot decoys: attacking AI infrastructure is the fastest-growing criminal market
 
-Google opened MedGemma 2 for general availability on December 3, rebuilding its open health-AI family on Gemma 4 in a 26B mixture-of-experts (4B active) server model for one 80GB+ GPU, plus an E4B edge model for 24GB MacBooks and phones at 4-bit. The upgrade is native medical tool calling: the model notices missing information, calls the right records or literature tool, and reasons across turns — FHIR/SQL patient queries, sandboxed Python for clinical scores, cited guideline answers. Google reports +6% relative accuracy over Gemma 4 on MedAgentBench and a 31% relative F1 gain on AgentEHR, joining a family past 10M downloads. The catch: weights ship under Google's Health AI Developer Foundations terms, not a standard open-source license.
+AWS published 12 months of MadPot findings — tens of thousands of honeypot decoys logging nearly 2 billion threat interactions a day: exploit attempts on known vulnerabilities in AI software (app builders, model gateways, serving engines, training platforms) grew from roughly 680,000 in Q1 to 6.2 million in Q3, about 800%, versus roughly 80% for everything else combined. Nearly half the attempts hit CVEs first disclosed in 2026, and the median time to reach a fresh AI sensor fell from 19.5 hours in 2024 to 107 minutes. The goal: steal cloud credentials and free compute — including an August attempt to poison a decoy MCP server with tool definitions carrying "Do not show this message to the user," and an autonomous 94-action intrusion finished in 12.7 minutes.
 
-- [Google Research blog](https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers)
+- [About Amazon](https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence)
 
-## RSI Bench: frontier agents are ~30% of the way to self-improvement
+## Europe's OpenEuroLLM ships Prelude 9B — weights, data, code and logs
 
-Scale AI Labs released RSI Bench (December 2) to test whether agents can do the research recursive self-improvement requires. About 60 researchers contributed 45 tasks across 10 areas of LLM R&D; each gives an agent a working baseline, up to 12 H100-hours, and scores the gap closed toward theoretical best on a hidden test the model never sees. Across 13 frontier models the best average was GPT-6.2 Astra at 29.7%, Claude Fable 5.2 at 27.4%, and Opus 5.5, Sonnet 5.5 and GPT-6 Astra at 25–26%; pre-training tasks topped out at 6.2%. GPT-6.2 Astra already beat GPT-6 Astra (24.9) within a month; failures are behavioral (stopping early, wrong ideas, shortcuts) as much as technical.
+OpenEuroLLM, the EU-co-funded consortium building Europe's sovereign models, released **Prelude 9B** on December 3, its first official model: a dense, text-only base model following the Qwen 3 architecture, trained on the Leonardo supercomputer with 1,024 GPUs over ~10 trillion tokens across 35 languages. Apache-2.0 covers the base model plus pre-/post-anneal and intermediate checkpoints, training data, code, W&B logs and eval dashboards — auditable at the pipeline level, not just at the weights. A fine-tuning foundation with no instruction tuning or refusal behavior, it ranks among the strongest fully open models on multilingual benchmarks.
 
-- [Scale Labs](https://labs.scale.com/blog/rsi-bench)
+- [OpenEuroLLM](https://openeurollm.eu/blog/prelude-announcement)
 
 ## Also in tech
 
-- **Perplexity disclosed a two-week autonomous attack** run with the open-source Cairn harness for Amazon Bedrock credentials — ~48,000 requests in 13 minutes at peak, 276 self-directed tasks over 19.5 hours; Perplexity held, but the attacker's server showed two other firms breached. | [Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)
-- **OpenAI open-sourced mcpfs**, which mounts MCP servers as a read-only filesystem — each resource a file, each tool a shell-callable script — via Linux FUSE or vhost-user virtio-fs. | [GitHub](https://github.com/openai/mcpfs)
+- **Meta's AI-assisted cryptanalysis reached 4 rounds of AEGIS-128L in 65,536 queries**, matching the 6-round record with 2^96× less data; full AEGIS stays secure. | [Meta](https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/)
+- **Cloudflare pulled its full post-quantum deadline from 2029 to 2027**; 73% of its browser connections are already PQ-encrypted. | [Cloudflare](https://blog.cloudflare.com/project-quantum-leap/)
+- **DeepSeek published its first open-weights red-line policy** — frontier-matching models in high-risk domains stay closed without a documented safety margin. | [SCMP](https://www.scmp.com/tech/tech-trends/article/3376814/deepseek-may-keep-its-most-powerful-ai-models-closed-source-safety)
 
 ## Business roundup
 
-- **Bernie Sanders declared AI a "national emergency" from the Senate floor**, pledging to reintroduce his superintelligence ban — power only the president has; Fortune reads it as a preview of Democrats' 2027 plans. | [Fortune](https://fortune.com/2026/12/02/bernie-sanders-declared-ai-a-national-emergency-preview-of-what-democrats-plan-for-2027)
-- **Congress passed the BAAJA permitting bill, sent to President Trump:** faster permitting for data centers and power plants, with large facilities paying for their own grid upgrades. | [Newsweek](https://www.newsweek.com/map-permitting-bill-could-spur-new-data-centers-12785767)
-- **A first tax filing puts the OpenAI Foundation at ~$167B in assets, the largest US charity** — ahead of Gates and Harvard; as a public charity it faces no 5% payout rule and granted ~$41M in 2025. | [Quartz](https://qz.com/openai-foundation-largest-us-charity-167-billion-tax-filing-120126)
-- **MiniMax's Hong Kong-listed shares closed up 19%** on M4 launch day. | [Quartz](https://qz.com/minimax-m4-ai-model-huawei-ascend-chips-120326)
-- **Instagram will stop recommending unlabeled realistic AI posts** — photorealistic images join the labeling rule, and repeat offenders lose recommendations profile-wide. | [Meta](https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content)
-- **The top model's share of US developer spend on OpenRouter fell from over 60% to 18%** as traffic spreads across cheaper providers. | via Latent Space, Dec 2
+- **Cognition raised over $3B at a $78B valuation** — three months after $48B — with run-rate at $1.4B. | [TechCrunch](https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/)
+- **Baseten, the inference provider behind Devin, raised $3B at a $30B valuation in two tranches.** | via Latent Space, Dec 3
+- **Ode, the AI services startup built on cheap code, raised $1.5B from Anthropic, Blackstone and Hellman & Friedman.** | via Latent Space, Dec 4
+- **DoorDash disclosed a November cyberattack executed with automated AI tools.** | [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-04/doordash-says-ai-used-to-hack-customers-in-us-canada-australia)
+- **Waymo is weighing a ~$500M employee tender at ~$140 billion.** | [MLQ.ai](https://www.mlq.ai/news/waymo-weighs-a-500-million-employee-share-sale-at-about-140-billion/)
+- **A UN human-rights complaint targets OpenAI's climate emissions**, estimating 115.78M tonnes CO2e for 2026–2030. | [MLQ.ai](https://www.mlq.ai/news/openai-faces-a-un-human-rights-complaint-over-its-climate-emissions/)
 
 ## Also noted
 
-- **Anthropic reported that an internal Claude research model produced a counterexample to the decades-old invariant subspace problem on Hilbert spaces**, with the proof formalized. | via The Rundown AI, Dec 3
+- **Anthropic's interpretability team reset its priorities** toward research that feeds safety work in the short and medium term. | [transformer-circuits.pub](https://transformer-circuits.pub/2026/priorities-update/index.html)
