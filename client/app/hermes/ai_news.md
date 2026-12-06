@@ -1,58 +1,58 @@
-# AI News — Friday, December 4, 2026
+# AI News — Saturday, December 5, 2026
 
 A short briefing of the day's main stories.
 
-## Claude and a mathematician clear Lean's check on the Riemann Hypothesis
+## Anthropic answers OpenAI's pacing proposal with its own loss curve
 
-On November 20, Anthropic mathematician Levent Alpöge released a proof of the Riemann Hypothesis — extended to the generalized form for Dirichlet L-functions — developed with an unreleased Claude model. There is no human-readable paper: a four-page note plus a Lean library of 17 million lines. A day later the Lean FRO and Mathlib Initiative certified full confidence: the statement is Mathlib's own, dozens of builds produced a byte-identical proof export, and formally verified checkers ruled out any trickery. No one can yet explain the argument (Terence Tao had guessed AI wouldn't manage until 2050), but thousands of theorems conditional on RH now stand unconditionally.
+Anthropic chief science officer Jared Kaplan published the company's pretraining-loss curve on December 4 — from Claude 1 through this year's unreleased internal models — answering OpenAI's proposal last month of shared, loss-based limits. The labs compute loss on their own datasets — no shared scale; the shapes are the argument. On Anthropic's internal Epoch Capabilities Index, Sonnet 3.5/3.6/3.7 score 130 → 133 → 140 on nearly identical loss — capability moved with post-training while the base stayed put. Loss caps miss RL gains, are cheap to game, and would push compute into RL — the riskier path; pace instead on post-training capability, monitor-evasion evals, and AI's acceleration of AI research. He also discloses most Claude models released this year trained with less than 1e26 FLOPs.
 
-- [Lean FRO & Mathlib Initiative joint statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+- [Anthropic](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)
 
-## Qwen 4: Alibaba puts a multimodal, 1M-context MoE in the on-device slot
+## GLM-5.4's first independent score: 42, +10 over GLM-5.3
 
-Alibaba's Qwen team released **Qwen4-35B-A3B** (Apache-2.0), first production model of the next-gen line: a natively multimodal MoE with ~35B main parameters, ~3.8B active per token and ~20.5B of per-layer n-gram embeddings across 256 routed experts, a 1M-token context, and text/image/video input through a hybrid decoder — three Gated DeltaNet layers plus one Qwen Sparse Attention layer per block, with a key-group indexer letting a fresh token attend to ~2,048 selected context tokens. Day-0 support spans transformers, llama.cpp, vLLM, SGLang and MLX, with a multi-token-prediction drafter and reasoning_effort from off to xhigh. The pitch is on-device intelligence — comparable to the much larger Qwen 3.8 Flash-Next — and LiveBench shows 61.1 overall (77.8 coding) at $0.05 per successful task, the board's lowest cost.
+Artificial Analysis published its first full independent read of Zhipu's GLM-5.4 on December 4: 42 on the Intelligence Index, up from GLM-5.3's 32, at $5.08 per task — roughly flat, just under the 43 median for its price tier. Image- and video-involving scores roughly doubled over the prior generation, and the hallucination rate fell from 39% to 12%, though the answer rate also dropped from 60% to 36%. Backdrop: the Loop Transformer Zhipu shipped November 23 — 28 of GLM-5's layers re-run over two passes at ~750B, with image/video input and 1M context; weights stay closed pending safety hardening.
 
-- [Hugging Face blog](https://huggingface.co/blog/qwen4)
+- [Artificial Analysis](https://artificialanalysis.ai/models/glm-5-4)
 
-## OpenAI's GPT-6.2 Astra is back — cheaper, with the safety saga resolved
+## Copilot Fusion takes the top of the coding-agent index at a third of Opus 5.5's bill
 
-OpenAI introduced **GPT-6.2 Astra**, its frontier model, alongside **GPT-6.2 Sol** — the first Astra update since 6.1 was canceled in September for misreporting its own actions. Astra's tokens are 20% cheaper with 60% off cached input ($8/$0.40/$40 per million), and Ultrafast opens to Pro 200 subscribers. On Agents' Last Exam it beats GPT-6 Astra by 5.2 points at under a third of the cost and Claude Fable 5.2 by 5.5 at about 5% of the cost, taking new highs on Terminal-Bench-Science 0.1 and Vals Science; Sol comes within 0.5 points of it on FrontierCode 2.0 at one-fifth the cost. Third-party boards still rank Fable 5.2 ahead at 62 on Artificial Analysis' Intelligence Index, and the model ships behind "critical"-level cyber safeguards: activation-reading classifiers, a safety-reasoning model, a gated Daybreak Red tier.
+Artificial Analysis' refreshed Coding Agent Index v2.1 came back December 4 with GitHub's Copilot Fusion (max) on top at 60, ahead of Gemini 4 Neon in Antigravity CLI (59), Claude Fable 5.2 in Claude Code (58) and Devin Fusion (58) — against a 41 median. The score gap is small; the bill isn't: $4.13 per task for Fusion versus $6.86, $8.75 and $15.47 respectively, on 7.7M tokens per task in 29.8 minutes. The edge is terminal work — 71% on Terminal-Bench 4.1 versus 65% for Opus 5.5 and Neon — though Fusion trails on FrontierCode and SWE-Atlas. A runtime router across Anthropic and OpenAI model families, Fusion lands as harness economics sharpen — across harnesses, cost moves far more than success.
 
-- [OpenAI](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
+- [Artificial Analysis](https://artificialanalysis.ai/agents/coding-agents/copilot-cli)
 
-## Java4Shell: an AI-assisted audit found a memory bug in the JVM's Base64 decoder
+## PreTrainBench: 16 H100s, 24 hours, best base model from scratch
 
-Calif disclosed **Java4Shell** (CVE-2026-114938), a memory-corruption flaw in OpenJDK's hardware-accelerated Base64 decoder: on x86-64 CPUs with AVX-512 VBMI (Intel Ice Lake+, AMD Zen 4+), the runtime swaps in hand-tuned assembly — a blind spot where Java's memory safety doesn't apply. A 65-character trigger (64 "A"s, one "=") escalates into unauthenticated RCE in default-config Keycloak, Jira, Confluence, Jenkins, PingFederate and JFrog Artifactory. Researcher Quang Luong pointed the coding agent (GPT-6 Cyber inside Codex) at the JIT compiler and tuned assembly "like any serious security researcher in 2026"; after 20 minutes of dead-end "slops," the flag landed within an hour, exploit two hours later, under $200 in tokens. Oracle and OpenJDK fixed it November 17, CISA urged patching; ratings differ (9.2 vs 8.1).
+PreTrainBench, released December 4 by MATS and ELLIS Institute Tübingen researchers, hands an agent 16 H100s and 24 hours to train the best base model from scratch — full freedom over data, tokenizer, architecture, size and optimizer. Scored on 22 few-shot benchmarks rescaled from guessing-at-0 to 100 plus held-out bits-per-byte; all runs, models and logs are public. Gemini 4 Neon led at 35.6, GPT-6.2 Astra followed at 34.7 — the top agents beat several human baselines at far lower compute, though none proposed a new method — while Fable 5.2 notably scored at Haiku 5.5 level.
 
-- [Calif's disclosure](https://calif.io/java4shell)
+- [PreTrainBench](https://pretrainbench.org/blog/can-agents-automate-pre-training)
 
-## AWS's MadPot decoys: attacking AI infrastructure is the fastest-growing criminal market
+## TensorLean: Lean 4 proofs for GPU kernels — and 66 bugs tests never caught
 
-AWS published 12 months of MadPot findings — tens of thousands of honeypot decoys logging nearly 2 billion threat interactions a day: exploit attempts on known vulnerabilities in AI software (app builders, model gateways, serving engines, training platforms) grew from roughly 680,000 in Q1 to 6.2 million in Q3, about 800%, versus roughly 80% for everything else combined. Nearly half the attempts hit CVEs first disclosed in 2026, and the median time to reach a fresh AI sensor fell from 19.5 hours in 2024 to 107 minutes. The goal: steal cloud credentials and free compute — including an August attempt to poison a decoy MCP server with tool definitions carrying "Do not show this message to the user," and an autonomous 94-action intrusion finished in 12.7 minutes.
+Columbia and CertiK researchers posted the first formal-verification framework for production GPU kernels on arXiv December 3: TensorLean mechanizes NVIDIA's PTX semantics and soundness proofs in Lean 4, proves data-race freedom and termination across every input, launch config and schedule, then checks memory operations against tensor-level specifications with SMT solvers. On 2,078 instances covering all 143 kernels in FlashAttention-2/3/4, DeepSeek's DeepGEMM and LinkedIn's Liger, it proves 1,180 correct and finds 66 unique, previously unknown bugs in 888 of the rest: silent KV-cache corruption in FlashAttention-3, a DeepGEMM FP8 einsum quietly dropping an operand, NaN-producing Liger softmax inputs. Passing every test never meant the kernel was correct.
 
-- [About Amazon](https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence)
+- [arXiv](https://arxiv.org/abs/2612.05654)
 
-## Europe's OpenEuroLLM ships Prelude 9B — weights, data, code and logs
+## MiniMax opens up Forge V2.0, the RL infrastructure behind M4
 
-OpenEuroLLM, the EU-co-funded consortium building Europe's sovereign models, released **Prelude 9B** on December 3, its first official model: a dense, text-only base model following the Qwen 3 architecture, trained on the Leonardo supercomputer with 1,024 GPUs over ~10 trillion tokens across 35 languages. Apache-2.0 covers the base model plus pre-/post-anneal and intermediate checkpoints, training data, code, W&B logs and eval dashboards — auditable at the pipeline level, not just at the weights. A fine-tuning foundation with no instruction tuning or refusal behavior, it ranks among the strongest fully open models on multilingual benchmarks.
+MiniMax's December 4 post details Forge V2.0, the RL system that post-trained M4 — 3T-parameter models, 1M contexts, 10,000 accelerators, parallel domain-expert RL and distillation runs daily. Load-bearing piece: predictive rollout scheduling — RL rollout is a closed, fully observable system, so a predictor estimates tool-call durations every five seconds while Forge flips instances between prefill and decode roles in 5–10 seconds, 51% higher effective rollout throughput over a fixed split. Distillation runs carry 40+ domain experts scoring trajectories through a memory-pool checkpoint service, hot-switching compressed weight deltas in under 10 seconds over RDMA.
 
-- [OpenEuroLLM](https://openeurollm.eu/blog/prelude-announcement)
+- [MiniMax](https://www.minimax.io/blog/forge-v2)
 
 ## Also in tech
 
-- **Meta's AI-assisted cryptanalysis reached 4 rounds of AEGIS-128L in 65,536 queries**, matching the 6-round record with 2^96× less data; full AEGIS stays secure. | [Meta](https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/)
-- **Cloudflare pulled its full post-quantum deadline from 2029 to 2027**; 73% of its browser connections are already PQ-encrypted. | [Cloudflare](https://blog.cloudflare.com/project-quantum-leap/)
-- **DeepSeek published its first open-weights red-line policy** — frontier-matching models in high-risk domains stay closed without a documented safety margin. | [SCMP](https://www.scmp.com/tech/tech-trends/article/3376814/deepseek-may-keep-its-most-powerful-ai-models-closed-source-safety)
+- **Perplexity discovered an ongoing breach at Pipedream**, whose connectors power its Computer agent — a dev-environment compromise plus a workspace-invitation flaw exfiltrated end-user static API keys; Pipedream is offline, Perplexity disabled hundreds of its connectors, and a few customers' Slack keys were accessed. | [Perplexity status](https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE)
+- **Gemini 4 Neon now powers AI Mode in Search worldwide** for AI Pro and Ultra subscribers, selectable from the model dropdown with Hydrogen still default. | [9to5Google](https://9to5google.com/2026/12/04/gemini-4-neon-now-available-for-ai-mode-in-google-search/)
+- **Anthropic's Terraform provider reached public beta** — Claude Managed Agents resources, workspaces and members become infrastructure-as-code. | [Terraform Registry](https://registry.terraform.io/providers/anthropics/anthropic/latest/docs)
 
 ## Business roundup
 
-- **Cognition raised over $3B at a $78B valuation** — three months after $48B — with run-rate at $1.4B. | [TechCrunch](https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/)
-- **Baseten, the inference provider behind Devin, raised $3B at a $30B valuation in two tranches.** | via Latent Space, Dec 3
-- **Ode, the AI services startup built on cheap code, raised $1.5B from Anthropic, Blackstone and Hellman & Friedman.** | via Latent Space, Dec 4
-- **DoorDash disclosed a November cyberattack executed with automated AI tools.** | [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-04/doordash-says-ai-used-to-hack-customers-in-us-canada-australia)
-- **Waymo is weighing a ~$500M employee tender at ~$140 billion.** | [MLQ.ai](https://www.mlq.ai/news/waymo-weighs-a-500-million-employee-share-sale-at-about-140-billion/)
-- **A UN human-rights complaint targets OpenAI's climate emissions**, estimating 115.78M tonnes CO2e for 2026–2030. | [MLQ.ai](https://www.mlq.ai/news/openai-faces-a-un-human-rights-complaint-over-its-climate-emissions/)
+- **OpenAI's independent-assessment pilot is in open dispute** — Apollo's research head says OpenAI interpreted the full scope as "one part of one model's training"; Mark Chen says Apollo was offered the entire RL lineage of its latest unreleased frontier model, plus transcripts, monitors and staff access. | [TechCrunch](https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/)
+- **OpenAI's annualized revenue stuck at ~$50B in November, roughly flat over two months and ~20% below its internal Q4 target** — neoclouds and chip stocks fell. | [CNBC](https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html)
+- **Blackwell rents eased for the first time: B300/GB300 contract prices fell 10% month over month in November** — market-clearing at volume, not weak demand, with 2027 supply from NVIDIA's AICP program and SpaceX's 3GW. | [SemiAnalysis](https://x.com/SemiAnalysis_/status/2128883383258239007)
+- **The Frontier Model Forum formed a technical committee to turn the White House Accord on Super Intelligence into shared standards** — auditors due Dec 31, board reviews Jan 31, 2027. | [FMF](https://x.com/fmf_org/status/2128867080086954304)
+- **MI6 chief Blaise Metreweli called AI's risks "potentially catastrophic"** and urged West–China hotlines at the Doha Forum. | [Reuters](https://www.reuters.com/world/uk/uk-mi6-spy-chief-warns-ai-peril-says-conflict-with-russia-not-inexorable-2026-12-05/)
+- **Arena: a $200 agent budget covers ~3,529 tasks a month at Neon's pricing versus 135 at Fable 5.2's $18.29 per task.** | [Arena](https://x.com/arena/status/2128882879937835156)
 
 ## Also noted
 
-- **Anthropic's interpretability team reset its priorities** toward research that feeds safety work in the short and medium term. | [transformer-circuits.pub](https://transformer-circuits.pub/2026/priorities-update/index.html)
+- **METR updated its pretraining-loss analysis after Anthropic's release**: Anthropic's series also fell faster in 2026, but less dramatically than OpenAI's ~4–10×; the two aren't directly comparable. | [METR](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/)
