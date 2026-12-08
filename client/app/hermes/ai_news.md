@@ -47,7 +47,7 @@ At Open Source Summit Japan Monday, the Linux Foundation announced Meta's contri
 
 ## Business roundup
 
-- **DatologyAI raised $100M at a $1B valuation** as ARR passed $30M after starting below $3M in early 2026. | [Reuters](https://www.reuters.com/technology/ai-data-startup-datology-raises-100-million-1-billion-valuation-2026-12-07/)
+- **DatologyAI raised $100M at a $1B valuation**, ARR past $30M after starting below $3M in early 2026. | [Reuters](https://www.reuters.com/technology/ai-data-startup-datology-raises-100-million-1-billion-valuation-2026-12-07/)
 - **AI-video startup Higgsfield is closing funding near a $15B valuation**, nearly triple in four months. | [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-07/ai-video-startup-higgsfield-nears-15-billion-valuation)
 - **Vibe-coder Anything shut down its app builder** a year after an $11M round at a $100M valuation: editor off Dec 11, hosting off Jan 4. | [TechCrunch](https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/)
 - **Kairos Materials raised nearly $100M** (pre-Series A) for AI-designed semiconductor materials. | [Unite.AI](https://www.unite.ai/kairos-materials-raises-nearly-100m-pre-series-a-for-ai-materials-r-and-d/)
