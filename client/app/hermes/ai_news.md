@@ -1,59 +1,68 @@
-# AI News — Monday, December 7, 2026
+# AI News — Tuesday, December 8, 2026
 
 A short briefing of the day's main stories.
 
-## DeepMind and OpenAI bet on machine-checked math
+## Labs are rewinding the web to teach models to forecast
 
-Google DeepMind opened Formal Papers, a collection of math and CS papers rebuilt in Lean 4 so a computer checks the proofs — roughly 28,000 papers spanning the 1500s to today, the formalizations written autonomously by its AI systems. OpenAI's math repository sits at 736 manuscripts in 376 families from an unreleased internal model (~42% of top-line results already formalized in Lean), including Friday's six-manuscript claim to have disproved the smooth 4D Poincaré conjecture via exotic four-spheres detected through Khovanov homology — with OpenAI's own caution that "some of the unformalized results could have issues." Both labs are betting the same way: machine-checked proofs as AI math's trust layer.
+Point-in-time web search turns the internet's history into an RL environment — an agent answers a time-bound question using only the web as it was then, graded against what happened. Parallel's Lookback serves Search and Extract results from a past as_of date, never fetching the live page — zero confirmed leaks across 224,550 launch-test results — at $1 per 1,000 requests. Perplexity's Time Machine trained GLM-5.3 Flash to forecast Polymarket events — live-web training leaves ~90% of groups zero-gradient (answers leak) vs ~25% under the cutoff — and held-out reward rose 0.77 → 0.80, past the market's own 0.79. Exa shipped Snapshot in September, and Epochal — three ex-xAI founders, $100M in personal backing — claims a trillion indexed pages.
 
-- [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
-- [OpenAI's math repository](https://github.com/openai/math)
+- [Latent Space: How Web Time Travel Helps Post-Train Models in Forecasting](https://latent.space/p/time-travel/)
+- [Parallel for Model Labs](https://parallel.ai/blog/parallel-for-model-labs)
 
-## Benchmark graders are failing their own exams
+## Reflection AI finishes pretraining an 839B open-weight base
 
-Fidian's audit rated each of 20 frontier benchmarks' graders against an adjudicated Oracle and found the average grader wrong in both directions: 70.0% recall — about one in three genuinely valid solutions gets failed — and 79.1% precision, so roughly one in five passes goes to broken answers; only 7 of 20 clear 80% on both. Ranking fidelity runs from +0.96 down to −0.29 (Harvey LAB), whose grader inverts the leaderboard outright, and low grader recall caps honest scores: Terminal-Bench 4.1 tops out near 68.5% even where Oracle-judged models reach 81%. Stronger models lose most ("too smart for brittle graders") — a 100%-accurate GPT-6.2 Astra drops to 12th on saturated LiveCodeBench — and patching doesn't rescue it: 84 targeted grader fixes left most errors unresolved, and Best-of-N tuning against a weak verifier shows a >30-point pass-rate mirage.
+Reflection AI completed pretraining for Beam 2, a sparse MoE with 839B total and 39B active parameters, trained on 30.7T tokens at 32K context. In bits per byte (0.3823 vs Beam Base's 0.3990) it beats every open-weight base Reflection evaluated on held-out sets — a 2.03× compute-efficiency gain credited to its four-stream norm-pinned residual architecture, MuonH optimizer, quantile load balancing and GLAD-MTP decoding. A power-law fit predicted the final loss within ~1% across a 360× compute extrapolation; training goodput rose from 76.9% to 92.4% with zero rollbacks. Reflection also calls for an independent standard for pretraining perplexity evals.
 
-- [Fidian's benchmark audit](https://fidian.ai/blog/benchmarking-the-benchmarks/)
+- [Reflection: Pretraining Beam 2](https://reflection.ai/blog/pretraining-beam2)
 
-## Microsoft's Freehand: the bitter lesson reaches the agent harness
+## OpenAI is stealth-routing Codex to an unannounced model
 
-Microsoft's AgentOpt group released Freehand, a general-purpose harness built on one rule: give the model a shell, its own memory, and a meter, and let it decide everything else — a ~200-word prompt, one bash tool with model-set timeouts, and a history the model edits as a file. No preset tool suites, no workflow rules, no threshold compaction. Across five domains and three frontier families (GPT-6-astra, Opus 5.5, Gemini 4 Carbon), Freehand beat each model's first-party harness — Codex, Claude Code, Gemini CLI — in all 11 settings, by 5.1 points on average at 49% lower cost, and ran fastest on every rerun. On weaker models presets still win — the harness flips from crutch to cage as capability rises.
+When some Codex users pick GPT-6.2 Astra, OpenAI is quietly serving an unannounced model tester @legit_api calls "Astra Next" — faster and more token-efficient than 6.2 Astra, finishing the same tasks 30–50% faster on Max effort, mostly via token efficiency. Another tester logged the same work at 33 minutes versus 45. Some see the switch in ChatGPT too. OpenAI has confirmed nothing (TestingCatalog bets "GPT 6.3 Astra"), but the routing lands the same week GitHub pushed per-turn multi-model routing to GA.
 
-- [Freehand (Microsoft AgentOpt)](https://microsoft.github.io/FreeHand/)
+- [TestingCatalog](https://www.testingcatalog.com/openai-routes-some-codex-users-to-gpt-6-3-astra/)
 
-## OpenAI, Microsoft, Nvidia and Notion want agent context to travel
+## Cohere ships open-weight speech recognition
 
-Four companies published an "Interoperable Context" letter Monday committing to standards that let instructions, skills, plugins, shared knowledge bases and work products move between agents — adopt and extend standards where they exist (MCP, AGENTS.md, Agent Skills, Agent Plugins), develop them together where they don't. The carve-outs matter as much as the pledge: conversation histories, memories and personalization may stay private to each agent, and neither Anthropic nor Google had signed on day one. Notion started the effort and brought in Microsoft, per Bloomberg; its agents now generate more data than its human users, CEO Ivan Zhao says as of November. No spec or timeline yet, but the direction is: context built for one agent should survive switching to another.
+Cohere released Transcribe 2 and Transcribe 2 Nano, Apache 2.0 speech models with published weights. Cohere says Transcribe 2 posts the lowest English word error rate of any open-weight model as of December and ranks first on the Open ASR Leaderboard, running roughly 8,700× real time (Nano tops 20,000×); vLLM added day-0 support with word timestamps. Local transcription has lived on Whisper-era models for years.
 
-- [The Verge](https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect)
+- [Cohere Transcribe 2](https://cohere.com/blog/transcribe-2)
 
-## Anthropic publishes its loss curve in the pacing standoff
+## The serving stack gives memory back
 
-Anthropic chief science officer Jared Kaplan answered OpenAI's proposal to pace the frontier on pretraining loss by publishing Anthropic's own loss curve, plus three reasons loss makes a bad speed limit: it misses the RL gains behind most recent capability, it can be gamed, and a loss-only cap would push progress into RL instead — "a more dangerous path." METR estimates OpenAI's loss has been falling 4–10 times faster since early 2026 with no matching capability gains. Sam Altman publicly thanked Anthropic, and the charts revealed three unreleased internal models. Dario Amodei said Monday Anthropic "should not unilaterally pause" but would back "a truly global, verifiable pause that included China"; Anthropic shares dipped around 3% overnight. Meta FAIR's Mini-Frontier-Lab underlines the stake: across 29 long-horizon AI-research tasks the best of eight frontier models reaches expert bars on just 3.4% of trials, and a full random-weights-to-RLHF run produced working 0.97–2.14B models from five of seven agents but solved zero of 2,055 terminal tasks.
+Two releases attack inference's largest fixed cost. vLLM, with NVIDIA and Alibaba Cloud, cut its colocated-RL sleep footprint from 16,730 MiB to 3 MiB per GPU on a GB300 node — dropping CUDA contexts, NCCL comms and the CUDA-graph pool — wake takes 4–7s after the first cycle vs a 135–175s restart, accuracy unchanged. MiniMax open-sourced MFlashKV (MIT), serving KV-cache blocks straight from NVMe SSDs instead of HBM — Chinese-made SSDs run ~99.4% cheaper per gigabyte — matching the all-HBM baseline on time per output token by prefetching blocks two layers ahead.
 
-- [Anthropic: Measuring model capabilities for pacing the frontier](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)
+- [vLLM sleep mode](https://vllm.ai/blog/2026-12-07-sleep-whole-gpu/)
+- [MiniMax MFlashKV](https://minimax.io/blog/mflashkv-open)
 
-## Meta hands Velox to the Linux Foundation
+## Coding agents go multiplayer — and learn to shop by the turn
 
-At Open Source Summit Japan Monday, the Linux Foundation announced Meta's contribution of Velox and its intent to launch a Velox Foundation for neutral governance. Velox already powers IBM watsonx.data's Presto C++ engine, Google Cloud's Lightning Engine, Microsoft Fabric's Native Execution Engine and NVIDIA's Velox-cuDF GPU bridge. The point: shared execution — optimizations get built once instead of re-implemented in every query engine.
+Grok Build, formerly Cursor, made Cloud Agents multiplayer by default: mention @Build in Slack, Teams, Linear or Jira, or @cursor on a GitHub PR, and teammates can steer a running agent mid-thread, via team-owned service accounts. GitHub shipped Copilot Fusion to GA: a broker that picks the model, workflow pattern and reasoning effort per turn — single-draft, cascade, or critique workflows. Fusion Max ranks first on the Artificial Analysis Coding Agent Index at about a third of Claude Code + Opus 5.5's per-task cost, scoring 71.2% on Terminal-Bench 4.1 — 5.4 points beyond Opus 5.5 and Fable 5.2 — at 88% less cost.
 
-- [Linux Foundation press release](https://www.linuxfoundation.org/press/linux-foundation-announces-intent-to-launch-velox-foundation)
+- [Grok Build changelog](https://cursor.com/changelog/multiplayer-slack)
+- [Copilot Fusion](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/)
+
+## Activation probes give Kimi K3.1 Pro closed-model safety at 1.2% overhead
+
+Goodfire released runtime safety monitors for open-weight Kimi K3.1 Pro — activation probes reading the model's internal state during normal inference, no weight changes — escalating flagged spans to a policy judge. In a 1,500-variant FAR.AI red team, universal jailbreaks fell from 138 to zero with >99.9% of successful jailbreaks flagged — the same result as the proprietary frontier models on FAR.AI's leaderboard. Misuse detections exceed 95% vs 49–89% for built-in refusals at 1.2% overhead — 40× cheaper than a recall-matched LLM judge. Probes ship on Hugging Face, gated to Kimi servicers.
+
+- [Goodfire: Frontier safety monitors for Kimi K3.1 Pro](https://www.goodfire.com/research/kimi-k3-1-monitors)
 
 ## Also in tech
 
-- **OpenAI retires six API models this Thursday, Dec 11** — gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3 and o3-pro; replacements are gpt-6.2-sol, gpt-6.1-terra and gpt-6-luna, at higher prices. | [OpenAI deprecations](https://developers.openai.com/api/docs/deprecations)
-- **Gemini 4 Neon pushed Gemini app usage to all-time highs** — Pichai cites over 100 trillion tokens since last month's launch; AI Ultra subscriptions more than doubled. | [9to5Google](https://9to5google.com/2026/12/04/gemini-4-neon-pushes-usage-to-all-time-highs-sundar-pichai-says/)
-- **Musk says Colossus 2 will double its 1,246 MW of IT power within about 30 days.** | [Threadreader](https://threadreaderapp.com/thread/2129507934644396418.html)
+- **Grok 4.8 is teased for a December 9 release** — Musk describes a 2.5T model on a new C++ software stack. | [TestingCatalog](https://www.testingcatalog.com/grok-4-8-teaser-hints-at-december-9-release-date/)
+- **OpenAI's audio cleanup lands January 6, 2027** — tts-1, tts-1-hd and gpt-4o-mini-tts → gpt-realtime-2.1-mini; realtime/audio next Jan 20, whisper-1 Feb 26. | [Deprecations](https://developers.openai.com/api/docs/deprecations)
+- **Qwen4 diverges at temperature zero** — sparse-attention block order shifts from token 2,052; float-add order alters expert routing. | [Nine strange things](https://siddhantkhare.com/writing/nine-strange-things-qwen4-did/)
+- **NeurIPS 2026 opened in Sydney** — 30,709 valid submissions (+42%); Nvidia's staged-RL Nemotron-Cascade won a Best Paper award. | [NVIDIA AI](https://x.com/NVIDIAAI/status/2130062707747614722)
 
 ## Business roundup
 
-- **DatologyAI raised $100M at a $1B valuation**, ARR past $30M after starting below $3M in early 2026. | [Reuters](https://www.reuters.com/technology/ai-data-startup-datology-raises-100-million-1-billion-valuation-2026-12-07/)
-- **AI-video startup Higgsfield is closing funding near a $15B valuation**, nearly triple in four months. | [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-07/ai-video-startup-higgsfield-nears-15-billion-valuation)
-- **Vibe-coder Anything shut down its app builder** a year after an $11M round at a $100M valuation: editor off Dec 11, hosting off Jan 4. | [TechCrunch](https://techcrunch.com/2026/12/06/vibe-coding-startup-anything-shuts-down-its-ai-app-builder-a-year-after-reaching-100m-valuation/)
-- **Kairos Materials raised nearly $100M** (pre-Series A) for AI-designed semiconductor materials. | [Unite.AI](https://www.unite.ai/kairos-materials-raises-nearly-100m-pre-series-a-for-ai-materials-r-and-d/)
-- **OpenAI's George Osborne told Gitex "we're not the lawmakers — you are,"** pushing labs to publish mistakes. | [AI Edge Briefing](https://aiedgebriefing.com/2026-12-07/)
-- **OpenAI moved to dismiss the school-shooting lawsuits** after a judge rejected sealing ChatGPT conversations. | [TechCrunch](https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/)
+- **Nvidia's Beijing pact went public**: CBS detailed the 2020 deal clearing the Mellanox purchase — including a confidential clause to keep Mellanox tech out of the US; DOJ sees "no evidence" of a crime; Huang testifies Thursday. | [CBS News](https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/)
+- **California's ASSURE Act arrived** (AB 1): state-assigned embedded evaluators at large frontier developers, 24-hour incident reporting, and emergency orders able to suspend a model's release. | [Bauer-Kahan](https://bauer-kahan.asmdc.org/press-releases/20261207-assemblymember-bauer-kahan-introduces-ab-1-ai-safety-standards-uniform)
+- **Cognition raised $3B+ at $78B**, run-rate up from ~$900M to $1.4B+ since September. | [Cognition](https://cognition.com/blog/cognition-at-78b)
+- **First fully-AI feature opens wide January 22** — Gods Don't Give Gifts, in its LA qualifying week, logged 7,152 screening requests from 111 countries. | [Official site](https://godsdontgivegifts.com/)
+- **Point-in-time search pricing** — Lookback $1/1K vs Time Machine $5/1K vs Exa's $4/1K. | [Latent Space](https://latent.space/p/time-travel/)
+- **Alibaba's HappyWan video model** — the "Black Falcon" that topped Higgsfield Arena — does consistent 45-second clips (up to 70 references) at $0.05–0.20/s. | [HappyWan](https://www.happywan.com/)
 
 ## Also noted
 
-- **Commitment tuning**: Google's new method trains reasoning models using only questions and final answers — no annotated rationales needed. | [Google Research](https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/)
+- **Verifiability is a matter of degree**: Ben Todd argues hard-to-verify tasks keep improving on standard techniques; four more years of trends likely makes AI superhuman at many. | [Unverifiable tasks](https://benjamintodd.org/p/verifiable-tasks)
