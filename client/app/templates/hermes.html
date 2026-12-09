@@ -110,8 +110,8 @@
     <header class="hb-hero">
         <p class="hb-eyebrow">Hermes / Architecture &amp; implementation</p>
         <h1 id="hermes-title">Building a personal AI agent<br> with Hermes</h1>
-        <p class="hb-deck">How my everyday agent is wired, and how one of its jobs, AI News, travels from a Markdown file onto this site.</p>
-        <p class="hb-meta"><span>By Barry Martin</span><span>Terraform · Tailscale · Python · Docker</span><span>About 14 min read</span></p>
+        <p class="hb-deck">How my everyday agent is wired: the one job that ends up on this site (AI News), and the stack of daily jobs it runs for me &mdash; health, notes, jobs, email, ordering, maintenance.</p>
+        <p class="hb-meta"><span>By Barry Martin</span><span>Terraform · Tailscale · Python · Docker</span><span>About 18 min read</span></p>
     </header>
     <figure class="hb-cover">
         <img src="{{ url_for('static', filename='images/hermes-infrastructure-illustration.png') }}" width="1774" height="887" fetchpriority="high" alt="An isometric blue-and-yellow illustration of a laptop and phone connected through a central agent server to a separate publishing server.">
@@ -125,8 +125,9 @@
                 <li><a href="#deploy">02 · AI News, end to end</a></li>
                 <li><a href="#infrastructure">03 · Provisioning &amp; access</a></li>
                 <li><a href="#personal-automation">04 · The ordinary jobs</a></li>
-                <li><a href="#vault">05 · The shared vault</a></li>
-                <li><a href="#operations">06 · Before I call it done</a></li>
+                <li><a href="#stack">05 · The everyday stack</a></li>
+                <li><a href="#vault">06 · The shared vault</a></li>
+                <li><a href="#operations">07 · Before I call it done</a></li>
             </ol>
             <p class="hb-toc-extra"><a href="{{ url_for('ai_news.index') }}">Read AI News ↗</a><br><a href="https://github.com/bvmcode/my-hermes-agent" target="_blank" rel="noopener noreferrer">Infrastructure repo ↗</a></p>
         </nav>
@@ -262,19 +263,68 @@ terraform apply        # ~5-10 min of user-data install on first boot</code></pr
 </section>
 
 
+<section id="stack" aria-labelledby="stack-heading">
+  <p class="section-kicker">05 / The everyday stack</p>
+  <h2 id="stack-heading">What the agent runs, all day</h2>
+  <p>Health logging and the morning note are section 04. Around them runs a stack of standing jobs, each one living in its own skill, cron, or database. This section is the inventory and the honest status of each piece. One of them is a dessert order, and that one took a security audit.</p>
+  <div class="hb-table-scroll" tabindex="0" role="region" aria-label="Scrollable everyday stack table">
+    <table>
+      <caption>The standing stack, and where each piece actually stands</caption>
+      <thead><tr><th scope="col">Job</th><th scope="col">What it does</th><th scope="col">Where it stands</th></tr></thead>
+      <tbody>
+        <tr><td>Health tracking</td><td>Diabetes program: readings, meals, medications in SQLite; dashboards with charts; CSV mirror to the Mac</td><td>Live since November; the agent logs from dictation and mirrors after every insert</td></tr>
+        <tr><td>Notes &amp; Kanban</td><td>Notes, a Kanban board, and checklists served as read-only views</td><td>Live; split onto its own dashboard port</td></tr>
+        <tr><td>AI news publishing</td><td>The 7pm harvest and the deploy that lands it on this site</td><td>Live; explained top to bottom in section 02</td></tr>
+        <tr><td>Job listings</td><td>Daily scout of boards and company career sites, filtered to my rules</td><td>Live in harvest-only mode; three applications submitted and verified</td></tr>
+        <tr><td>Email integration</td><td>Inbox reads, newsletter harvest with cleanup, and proof-of-submission checks</td><td>Live on Microsoft Graph with device-code sign-in</td></tr>
+        <tr><td>Calendar</td><td>Read and write events through the same Microsoft account</td><td>Wired; the tools are callable, the workflows are still thin</td></tr>
+        <tr><td>Budgeting</td><td>A spending ledger in the same spirit as the health one</td><td>Planned; nothing built yet</td></tr>
+        <tr><td>DoorDash ordering</td><td>Search, cart, preview, submit through the official CLI</td><td>Live; audited before first credential, three orders delivered</td></tr>
+        <tr><td>Maintenance schedule</td><td>Backups, swap, cron hygiene, and the health checks that say the machine is fine</td><td>Live but manual; the checklist exists, the scheduler does not</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The health dashboards</h3>
+  <p>The database came first; the dashboards came when I wanted to read it without SQL. Two small Flask services, reachable only on the tailnet. Port <code>8080</code> is health: readings, meals, medications, workouts, with Chart.js charts that show the trend instead of a table of numbers. Port <code>8081</code> is the notes side: the Obsidian card database, a Kanban board, and checklists, all read-only. Read-only was a choice. The agent writes, I read, and there is exactly one writer.</p>
+  <p>Weight has its own cadence, Tuesday and Saturday, because daily weighing told me more about salt than about fat. Log a reading and a small script re-exports the whole database to CSV on the Mac. Full rewrite each time, because I go back and fix old rows, and a patch-style export would leave stale lines behind.</p>
+
+  <h3>The job pipeline</h3>
+  <p>Every morning at 9:00 the scout reads the boards I trust &mdash; RemoteOK, Jobicy, Remotive, We Work Remotely &mdash; plus company career pages it can reach directly. My filters are rules, not opinions: remote only, 160K or better, no recruiter listings, no clearance, and a hard ceiling of Lead for data-engineer roles. Matches land in a seen-file so repeats do not come back.</p>
+  <p>Applying is a separate gate. Three applications went out the day I allowed it, each verified by the confirmation email, not by the form's thank-you page: one on Ashby, one on Greenhouse, one through Weworkremotely. The same day, two badly behaved portals and a broken uploader each got one clean automated attempt, then a human-click cheat sheet, and I stopped. The lesson is now a rule: hostile portals are human clicks. The scout stays harvest-only until I say otherwise.</p>
+
+  <h3>Email and calendar</h3>
+  <p>Email runs on the Microsoft Graph API, through the same Outlook account I use. Setup was a device-code sign-in, so no password ever crossed the agent box. Every evening at 7pm the newsletter harvest reads the inbox, keeps the links, posts the digest to this site, and deletes what it collected &mdash; read-and-delete, so the inbox stays for people. The same integration pulls the receipts that prove real work happened: a job application is not submitted until the confirmation email is on file.</p>
+  <p>Calendar rides the same account. The graph tools are wired and callable; what I lack is a workflow that earns its place, so I have not shipped one. The honest entry in the table above is deliberately less shiny than the email row.</p>
+
+  <h3>Ordering dinner through DoorDash</h3>
+  <p>The newest piece is also the most constrained. DoorDash publishes an official CLI for invited agents, <code>dd-cli</code>, and I got into that beta. Before it ever held a credential I ran a static audit: the shipped binary is a PyInstaller bundle, the auditor unpacked and decoded all 827 modules, and the verdict was clean &mdash; the only network hosts are DoorDash's own, credential storage is the OS keyring, and there is no auto-update. The box runs it headless: a short-lived access token I exported once lives in the agent's env file with mode 0600.</p>
+  <p>Ordering is a chain, and the CLI's discovery layer is the weak link: search could not find my usual Chick-fil-A even at 40 results. Order history found the store id anyway, and the chain runs from there:</p>
+  <pre><code>dd-cli order history                  # find the store I actually order from
+dd-cli menu --store-id 872000         # menu, then item-details for the option tree
+dd-cli cart add-items --items-json '...'   # nested options: meal, side, beverage
+dd-cli order preview --cart-uuid ...  # price BEFORE any commitment
+dd-cli order submit --tip-cents 300 --yes  # non-interactive needs --yes
+dd-cli order status --order-uuid ...  # store_confirmed, then completed</code></pre>
+  <p>Two rules govern it. The agent shows me the full cart and total and waits for my go &mdash; the first order was four items built from deeply nested options, priced at 40.77 with a three-dollar tip, and it landed inside the quoted window. And every command carries an <code>--intent</code> flag, DoorDash's own in-band telemetry, which the audit confirmed stays on their edge. Two stores and three delivered orders later, the loop from &ldquo;get me X&rdquo; to a confirmed, tracked order is one exchange.</p>
+
+  <h3>Maintenance</h3>
+  <p>The maintenance story is deliberately boring. A 2 GB swapfile keeps the small instance honest during model bursts. The health database mirrors to the Mac after every insert, which is the closest thing to a backup the important data has, and it is honest about that: the off-box copy is still a copy on a machine in the same house. Cron jobs get checked the same way deploys do, by looking at the output, not at the clock. What does not exist yet is a scheduled self-check that runs the whole list on its own &mdash; it is on the roadmap beside the budgeting ledger.</p>
+</section>
+
 <section id="vault" aria-labelledby="vault-heading">
-    <p class="section-kicker">05 / Shared notes</p>
+    <p class="section-kicker">06 / Shared notes</p>
     <h2 id="vault-heading">The shared vault</h2>
     <p>I keep my Obsidian vault in a GitHub repository so Hermes and I can work with the same Markdown files. Hermes can write notes about my health data, research, and other things I want to keep, then commit and push them to the repo. The Obsidian Git plugin automatically pulls those changes into my local vault, where I can read and edit them.</p>
     <p>It works the other way too. The plugin's auto-commit and auto-push send my own Markdown changes back to GitHub. Hermes can then pull those files into its checkout and use them for the next task. I get a shared notebook with a version history, without copying notes back and forth through chat.</p>
 </section>
 
 <section id="operations" aria-labelledby="operations-heading">
-    <p class="section-kicker">06 / Checking the work</p>
+    <p class="section-kicker">07 / Checking the work</p>
     <h2 id="operations-heading">Before I call it done</h2>
     <p>A briefing has to land in Git, and then on another machine. A reading has to land in SQLite, and then on the Mac. I look at those one at a time.</p>
     <div class="hb-table-scroll" tabindex="0" role="region" aria-label="Scrollable outcome checks table">
-    <div class="hb-table-scroll" tabindex="0" role="region" aria-label="Scrollable outcome checks table">
+    
         <table>
             <caption>What I can check, and what that check still leaves open</caption>
             <thead><tr><th scope="col">Job</th><th scope="col">What I can see</th><th scope="col">What I still don't know</th></tr></thead>
@@ -282,6 +332,8 @@ terraform apply        # ~5-10 min of user-data install on first boot</code></pr
                 <tr><td>Merge a briefing</td><td>The PR state is <code>MERGED</code>, and the change is on <code>main</code>.</td><td>Has production pulled that change?</td></tr>
                 <tr><td>Deploy the site</td><td>The deploy output, and the containers that are running.</td><td>Is the public news page showing this edition?</td></tr>
                 <tr><td>Log a reading</td><td>The numbers I meant are in SQLite.</td><td>Did the full CSV copy reach the Mac?</td></tr>
+                <tr><td>Order food</td><td>The order status is <code>store_confirmed</code>, then <code>completed</code> with a delivery time.</td><td>Whether the bag left the kitchen on time; that is the store's word, not my sensor.</td></tr>
+                <tr><td>Verify a submission</td><td>The confirmation email is on file in the inbox.</td><td>Whether a human screens the application.</td></tr>
             </tbody>
         </table>
     </div>
