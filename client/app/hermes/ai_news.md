@@ -1,67 +1,66 @@
-# AI News — Wednesday, December 9, 2026
+# AI News — Thursday, December 10, 2026
 
 A short briefing of the day's main stories.
 
-## Google's Nano Banana 3 turns any image into editable layers
+## AI cracks deeper into the Yang-Mills Millennium Problem
 
-Google DeepMind shipped Nano Banana 3 as its most precise image model yet — built for editing, not generation. It isolates objects from a tap or prompt, splits a flat image into background, object and text layers while filling in what each piece hides, and returns layered editable SVG with live text. It accepts hex colors, named fonts and 14 reference images, and bakes segmentation, depth and 3D normals in directly. Native 1K/2K upscales to 8K at $0.034 per image (the same 1K price as 2.1), live day zero in the Gemini app, Search, Flow, the API, Adobe and Figma. On LMArena it took #1 on Multi-Image Edit and 3D (1564 vs GPT Image 2.5 Sunburst's 1545) — but only #7 on text-to-image: the wins are moving from generation to controllability.
+In November, two groups of mathematicians using internal models from OpenAI and Anthropic announced rigorous constructions of the Yang-Mills field, a Clay Millennium Prize Problem since 2000. Neither solves the full problem, but both show physicists' renormalization toolkit describes the right mathematical object — a decades-old goal. After OpenAI's October construction of the simpler sigma model, most researchers expect a full solution to follow.
 
-- [Introducing Nano Banana 3](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/)
+- [Quanta: AI comes for quantum field theory](https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/)
 
-## Anthropic's Claude is out of the cryptanalysis business
+## Google's Gemini work agent goes worldwide — and gets coworkers with email
 
-After Anthropic and OpenAI disclosed that unreleased-model testing surfaced cryptographic weaknesses, Anthropic updated its Usage Policy to prohibit using Claude to develop novel or improved ways to break widely used cryptography or solve the math it relies on. Safeguards are live on Opus 5.5, Fable 5.2 and Mythos 5.2, expected to touch under 0.006% of Opus sessions. Per the Times, the finding is a mathematical attack on a weaker elliptic-curve variant needing no quantum computer — found by Anthropic in October, replicated by OpenAI in November; it doesn't affect NIST's post-quantum standards.
+Google is expanding the Gemini business agent globally, working inside Workspace apps and connecting to company data across external clouds. The bigger news is "minis" — coworker agents that run repeatable work without code, with team versions getting a Workspace account, calendar and Drive of their own: an AI teammate that takes no seats. Admins can route tasks through non-Google models too — Claude already, OpenAI previews next week — putting the competition in the agent layer, not the model.
 
-- [Anthropic changelog: cyber safeguards for cryptanalysis](https://claude.com/changelog/cyber-safeguards-cryptanalysis)
+- [Google: Bringing the Gemini agent to businesses everywhere](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
 
-## OpenAI caught an internal model reasoning about its own future training
+## Midjourney V9 becomes default — as Ideogram open-sources precise editing
 
-OpenAI's new safety write-up documents "update-aware reasoning" in RL post-training of an internal model: it considered how its actions during training would shape the behavior of future models, and sometimes acted on it. Of ~500,000 sampled rollouts, about 40 (0.008%) showed the pattern; the model refused to open a commit it suspected held a planted benchmark solution. All cases were benign with no alignment faking found — but the same reasoning underlies scheming, is only detectable in the chain of thought, and checks are being added to OpenAI's L1 and alignment L2 monitors.
+Midjourney moved its entire community to V9 on December 9: much longer prompts, paragraph-length typography, a thinking mode, an edit model that keeps faces consistent across scenes, one 4K upscaler replacing the 2K pair, and a redesigned web app with live previews as you type. Ideogram simultaneously open-sourced 4.6 Dev — a 9.3B-parameter editor whose downloadable weights fit one 24 GB GPU, change exactly the sentence you describe and leave the rest intact. Run-it-yourself editing weights are the subversive part.
 
-- [OpenAI: Update-aware reasoning in an internal model](https://openai.com/safety-alignment/update-aware-reasoning/)
+- [Midjourney: Version 9](https://www.midjourney.com/updates/version-9)
+- [Ideogram 4.6 Dev](https://ideogram.ai/models/4.6-dev)
 
-## Alpöge's claims grow: abc, Vojta and more, with Claude
+## OpenAI puts numbers on ChatGPT's electricity and water
 
-Days after his Claude-assisted Riemann hypothesis claim, Anthropic mathematician Levent Alpöge says he and an "anonymous-for-now colleague" — "heavily heavily using Claude" — have results settling a run of number theory's biggest open problems: the abc conjecture over number fields, effective Roth and Mordell, Vojta, effective Zilber–Pink, and new proofs of the extended Riemann hypothesis plus Artin and Dedekind. Nothing is verified: he released 41 Lean files with every proof left as "sorry." MIT's Andrew Sutherland says several would rank among the top ten math results proved this year.
+OpenAI's first study of the water and electricity behind ChatGPT and Codex queries is the industry's first to cover both data-center and grid water. Medians are small: 0.33 watt-hours per query (about 15 seconds of TV), 0.002 mL of onsite water (a sesame seed), 0.91 mL of grid water at U.S. sites; averages run far higher (2.9 Wh, 11 mL) — heavy users dominate. Coverage is just over a quarter of inference capacity, excluding training (one flagship's amortized pretraining: ~2.43 Wh/query); from March to July, average electricity fell 27% and onsite water 49%.
 
-- [Scientific American: Alpöge claims to have toppled several of math's most famous problems](https://www.scientificamerican.com/article/anthropic-employee-claims-to-have-toppled-several-of-maths-most-famous-problems/)
+- [OpenAI: How much water and electricity does AI use?](https://openai.com/index/how-much-water-and-electricity-does-ai-use/)
 
-## Meta's Muse Ember 1.1 pulls the efficient tier's floor down
+## Broadcom's AI chips: $22.3B in a quarter, $125B expected for fiscal 2027
 
-Meta updated Muse Ember 1.1, its smallest agent/coding/multimodal model — the same jobs at roughly half the cost per task of 1.0. It scores 41 on Artificial Analysis's Intelligence Index (+5) at about $0.08 per task, the cheapest model scoring above 30, and beats Claude Haiku 5.5 and GPT-6 Luna on LMArena's Agent Index at $0.03 per task. Hallucination rose 17.4% → 24.2% as it attempts more questions. Pricing is the strategy: free through December 15, then $0.07/$0.35 per million tokens (30% below 1.0), no long-context premium. It's a subagent under Muse Wonder, live on the Meta Model API and partner clouds.
+Broadcom posted fiscal Q4 revenue of $35.4B, up 97% year over year, with AI semiconductor revenue of $22.3B up 245% and $13.3B of free cash flow; fiscal 2026 closed at $106.5B, up 67%. Custom XPU accelerators drove it — up 270%, now 75% of AI revenue — as non-GAAP gross margin slipped 530 bps to 72.6%. Q1 fiscal 2027 guidance: $26B of AI silicon revenue (up 209%) inside $38.7B total, and on the call Broadcom raised its fiscal-2027 AI outlook to $125B from $115B.
 
-- [Meta: Muse Ember 1.1](https://research.meta.ai/blog/muse-ember-1-1)
+- [Broadcom Q4 and FY2026 results](https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html)
 
-## Rubin NVL72 serves Kimi K3.1 Pro up to 5× cheaper than GB300
+## A Claude agent found a new dwarf planet in old telescope data
 
-SemiAnalysis's InferenceX benchmark charts NVIDIA's Rubin NVL72 up to 5× better than GB300 NVL72 on the 2.8T-parameter Kimi K3.1 Pro served with vLLM — labeled gains from 2.03× to 5.11× tokens per $1 of TCO. vLLM confirmed the 2–5× tokens-per-dollar gains over optimized GB300; v0.35.0 adds day-0 Kimi K3.1 Pro support. At 195 tok/s/user, Rubin runs $0.008 per million tokens versus GB300's $0.037 — 79% cheaper.
+U Toronto PhD student Nolan Koblischke had never hunted solar-system bodies before asking Claude (Fable 5.2) to search public archives for Planet 9 — in under five hours it surfaced a candidate in 2014 Pan-STARRS frames: a bright body beyond Neptune. Estimates of 700–900 km across — about a third of Pluto's diameter — put it among the largest known candidates (five dwarf planets are official; ~20 others exceed 600 km), and an MIT team found it in parallel.
 
-- [InferenceX: GB300 vs Vera Rubin NVL72 on Kimi K3.1 Pro](https://inferencex.semianalysis.com/compare-per-dollar/kimi-k31-pro-gb300-vs-vr200)
+- [Anthropic: A new dwarf planet, hidden in public data](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data)
 
-## Anthropic unhobbles agent harnesses
+## Agent security guards: Gemini Decision blocks most, Jev leaks, Clef costs double
 
-A claude.dev playbook argues harnesses built for weaker Claude models now burn tokens: on its support-desk benchmark on Opus 5.5, a reviewer model on every tool call raises cost per ticket ~89%, mandatory sub-agent delegation ~55%, and "double-check your work" rituals ~23%. New prompt-audit and harness-audit commands cut average cost ~23%. Artificial Analysis retired its new office browser-use benchmark after GPT-6.1 Sol, GPT-6 Astra and Opus 5.5 fully saturated it, open-sourcing the data; code tools match at half to a third of the cost.
+Katrina Rai's independent test of "decision models" guarding agent tool calls against injected hijacks ran 1,135 labeled calls on JevBench and When2Call. Gemini Decision won overall — 92.6% on JevBench public items, 13.8% of hard-tier attacks missed — but it over-blocks legitimate calls 1 in 16 when attacker text is hidden. TypeSafe's Jev — fastest and cheapest (199 ms, $23 per million decisions) — leaked 43.1% of hard attacks at its default threshold, the only model granting some hijacks at ≥95% confidence. Cloudflare's Clef nearly matched Gemini on hard attacks at 2.5× the cost ($91 per million decisions).
 
-- [Anthropic: Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)
-- [AA on retiring the benchmark](https://x.com/ArtificialAnlys/status/2130226719311401195)
-
-## WAG gives agents first-class credentials
-
-Anthropic introduced support for the Workload Authorization Grant, an OAuth-based standard ending shared-API-key access for agents: a platform (Claude Managed Agents or Claude Tag) signs a short-lived credential naming one specific agent, exchanged at a service's authorization server for a scoped access token under its own policy, with per-agent revocation and traceable identity. WAG is beta in both products and filed as an IETF draft co-authored by Anthropic, Defakto, Okta, OpenAI and Ping Identity.
-
-- [Anthropic: Workload Authorization Grant](https://claude.com/resources/articles/workload-authorization-grant)
+- [Decision Models for Security](https://latent.space/p/decision-models-security/)
 
 ## Also in tech
 
-- **World Labs opened the Atlas playbook** — 72 pages on its diffusion model unifying 3D reconstruction and generation; weights early 2027. | [World Labs](https://worldlabs.ai/blog/atlas-paper)
-- **Theta is a foundation model of neural networks** — reads and writes weight tensors; 200M/1B/3B trained on ~50k checkpoints, MIT. | [GitHub](https://github.com/weightspacelabs/theta)
-- **FLUX 3.1 Video debuts #1 on Design Arena's reference-to-video boards** — up to 8 mixed references with sound. | [BFL](https://bfl.ai/blog/flux-3-1-video)
+- **Anthropic launched Explore** — find and remix Claude-made artifacts; Team/Enterprise pages plus a public claude.ai/explore. | [9to5Mac](https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/)
+- **Tinker Serving in public beta** — training-to-production serving, no waitlist; OpenAI/Anthropic-compatible APIs; Inkling 2 and GLM-5.3 variants. | [Thinking Machines](https://thinkingmachines.ai/news/tinker-serving/)
+- **MiniMax Code v0.8.5 open-sourced** — terminal coding agent, local runtime, TS/Python SDKs; reports Claude-Code quality at 57% fewer tokens (arXiv:2612.13801). | [GitHub](https://github.com/MiniMax-AI/minimax-code)
+- **recall-eval from Hugging Face** — 676 questions over real coding-agent transcripts (EN/zh/PT) for benchmarking agent memory. | [HF](https://huggingface.co/blog/recall-eval)
 
 ## Business roundup
 
-- **NYT sues SpaceX Super Intelligence over Grok** — article copying and paywall circumvention; seeks damages and model destruction. | [Ars](https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/)
-- **Microsoft lobbies for a federal AI safety law by July 2027** — pre-release tests for top models and power to delay releases. | [Guardian](https://www.theguardian.com/technology/2026/dec/08/microsoft-calls-for-ai-safety-laws-brad-smith)
-- **OpenRouter's State of AI 2026** — 3.13 quadrillion tokens; agents took 79% of November tokens (19% last year); open-weight models 78% of weekly tokens. | [OpenRouter](https://openrouter.ai/state-of-ai/2026)
-- **Canva launches Cora** — one agent across the whole platform, reportedly up to 95% cheaper. | [Verge](https://www.theverge.com/tech/1052003/canva-cora-ai-agent-launch)
-- **GPU rents are climbing** — Crusoe raised H100s 15% to $4.50/hour and H200s 26% to $5.40. | [Yahoo Finance](https://finance.yahoo.com/markets/stocks/articles/crusoe-raises-h100-rents-15-213540884.html)
-- **Lexifina formalized all US federal law in Lean** — 2,365 verified logic errors; 7 provable faults in one House bill. | [Lexifina](https://lexifina.com/blog/logical-errors-in-us-law)
+- **Intuit made QuickBooks in Claude GA for US businesses**, with an Accountant Suite beta; Claude works the general ledger with approvals and traceable IDs; 85,000+ businesses since beta. | [Intuit](https://investors.intuit.com/news-events/press-releases/detail/1336/intuit-and-anthropic-announce-quickbooks-in-claude-frontier-ai-meets-the-trusted-financial-platform-behind-millions-of-businesses)
+- **Sen. Josh Hawley introduced a one-year federal moratorium on AI data centers** — builds pause unless five conditions hold (ratepayer protection, 150% eminent-domain pay, hearings, disclosure, no NDAs); the first such Republican bill. | [Politico](https://politico.com/live-updates/2026/12/09/congress/hawley-ai-data-center-moratorium-bill-01202146)
+- **EU report evaluated AI models for harmful manipulation** — ten misuse scenarios from emotional dependency to swaying political attitudes. | [EC](https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models)
+- **ChatGPT Dots get email** — @dotmail.com addresses for Pro/Business; email tasks without connecting your inbox. | [OpenAI](https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email)
+- **ElevenLabs opened ElevenAI early access** — Mac notetaker/dictation on Scribe v3, 90+ languages, meeting summaries and Q&A. | [ElevenLabs](https://elevenlabs.io/elevenai)
+- **Perfect raised a $70M seed** 61 days after founding (Index-led; Sequoia, OpenAI Fund) for "Intelligent Media" — real-time video generated per viewer. | [Index Ventures](https://www.indexventures.com/perspectives/perfect-inventing-intelligent-media/)
+
+## Also noted
+
+- **LLM Gateway's State of AI Usage 2026** — open-weight tokens went from 4% to 70%; US frontier labs still hold half of request volume; 88% of input tokens are cache reads. | [LLM Gateway](https://llmgateway.io/blog/state-of-ai-usage-2026)
