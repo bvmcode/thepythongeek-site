@@ -10,7 +10,7 @@ In November, two groups of mathematicians using internal models from OpenAI and 
 
 ## Google's Gemini work agent goes worldwide — and gets coworkers with email
 
-Google is expanding the Gemini business agent globally, working inside Workspace apps and connecting to company data across external clouds. The bigger news is "minis" — customizable coworker agents that run repeatable work without code, with team versions getting a Workspace account, calendar and Drive of their own: an AI teammate that takes no seats. Admins can route tasks through non-Google models too — Claude already, OpenAI previews next week — putting the competition in the agent layer, not the model.
+Google is expanding the Gemini business agent globally, working inside Workspace apps and connecting to company data across external clouds. The bigger news is "minis" — coworker agents that run repeatable work without code, with team versions getting a Workspace account, calendar and Drive of their own: an AI teammate that takes no seats. Admins can route tasks through non-Google models too — Claude already, OpenAI previews next week — putting the competition in the agent layer, not the model.
 
 - [Google: Bringing the Gemini agent to businesses everywhere](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
 
@@ -57,7 +57,7 @@ Katrina Rai's independent test of "decision models" guarding agent tool calls ag
 - **Intuit made QuickBooks in Claude GA for US businesses**, with an Accountant Suite beta; Claude works the general ledger with approvals and traceable IDs; 85,000+ businesses since beta. | [Intuit](https://investors.intuit.com/news-events/press-releases/detail/1336/intuit-and-anthropic-announce-quickbooks-in-claude-frontier-ai-meets-the-trusted-financial-platform-behind-millions-of-businesses)
 - **Sen. Josh Hawley introduced a one-year federal moratorium on AI data centers** — builds pause unless five conditions hold (ratepayer protection, 150% eminent-domain pay, hearings, disclosure, no NDAs); the first such Republican bill. | [Politico](https://politico.com/live-updates/2026/12/09/congress/hawley-ai-data-center-moratorium-bill-01202146)
 - **EU report evaluated AI models for harmful manipulation** — ten misuse scenarios from emotional dependency to swaying political attitudes. | [EC](https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models)
-- **ChatGPT Dots get email** — @dotmail.com addresses for Pro/Business (Plus later); email tasks without connecting your inbox. | [OpenAI](https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email)
+- **ChatGPT Dots get email** — @dotmail.com addresses for Pro/Business; email tasks without connecting your inbox. | [OpenAI](https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email)
 - **ElevenLabs opened ElevenAI early access** — Mac notetaker/dictation on Scribe v3, 90+ languages, meeting summaries and Q&A. | [ElevenLabs](https://elevenlabs.io/elevenai)
 - **Perfect raised a $70M seed** 61 days after founding (Index-led; Sequoia, OpenAI Fund) for "Intelligent Media" — real-time video generated per viewer. | [Index Ventures](https://www.indexventures.com/perspectives/perfect-inventing-intelligent-media/)
 
