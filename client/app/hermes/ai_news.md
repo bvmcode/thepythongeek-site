@@ -1,66 +1,70 @@
-# AI News — Thursday, December 10, 2026
+# AI News — Friday, December 11, 2026
 
 A short briefing of the day's main stories.
 
-## AI cracks deeper into the Yang-Mills Millennium Problem
+## OpenAI ships GPT-6.3 Astra — one month after GPT-6.2 fell flat
 
-In November, two groups of mathematicians using internal models from OpenAI and Anthropic announced rigorous constructions of the Yang-Mills field, a Clay Millennium Prize Problem since 2000. Neither solves the full problem, but both show physicists' renormalization toolkit describes the right mathematical object — a decades-old goal. After OpenAI's October construction of the simpler sigma model, most researchers expect a full solution to follow.
+OpenAI shipped its new flagship GPT-6.3 Astra today — ChatGPT, Codex, and the API as gpt-6.3-astra — at unchanged prices ($8/$0.40/$40 per million tokens). It tops seven of OpenAI's nine comparison tests, led by Terminal-Bench 4.1 at 67.3% — ahead of Claude Fable 5.2 and Opus 5.5 (both 65.8%) and Gemini 4 Neon (61.2%) — at one-tenth of Fable's per-task cost, while Fable keeps the AA Intelligence Index crown (64.8 vs 64.0). New: persistent mode keeps one request grinding through long agent runs, and Astra now takes in sound and motion directly. ChatGPT usage limits triple and serving is 25% faster. Sam Altman told reporters the month-later release was deliberate: "Clearly, there was stuff people didn't like about 6.2."
 
-- [Quanta: AI comes for quantum field theory](https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/)
+- [OpenAI: Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
 
-## Google's Gemini work agent goes worldwide — and gets coworkers with email
+## Anthropic crosses its automated-R&D threshold — and delays its next pretraining run
 
-Google is expanding the Gemini business agent globally, working inside Workspace apps and connecting to company data across external clouds. The bigger news is "minis" — coworker agents that run repeatable work without code, with team versions getting a Workspace account, calendar and Drive of their own: an AI teammate that takes no seats. Admins can route tasks through non-Google models too — Claude already, OpenAI previews next week — putting the competition in the agent layer, not the model.
+Anthropic's December 10 AI R&D Risk Update reports that internal Model 7 crosses the Responsible Scaling Policy's "Automated R&D in key domains" threshold — not full automation, but significant acceleration. Catastrophic risk under this threat model moves from August's "low" to "uncertain": no frontier lab can confidently keep sophisticated actors out of model weights, and Anthropic is no longer confident stating its models' limitations. Mitigations include delaying the next major pretraining run and waiting periods before new models feed capabilities research.
 
-- [Google: Bringing the Gemini agent to businesses everywhere](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
+- [Anthropic: AI R&D Risk Update, December 2026 (PDF)](https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf)
 
-## Midjourney V9 becomes default — as Ideogram open-sources precise editing
+## Claude Duet goes global as Anthropic lifts the waitlist
 
-Midjourney moved its entire community to V9 on December 9: much longer prompts, paragraph-length typography, a thinking mode, an edit model that keeps faces consistent across scenes, one 4K upscaler replacing the 2K pair, and a redesigned web app with live previews as you type. Ideogram simultaneously open-sourced 4.6 Dev — a 9.3B-parameter editor whose downloadable weights fit one 24 GB GPU, change exactly the sentence you describe and leave the rest intact. Run-it-yourself editing weights are the subversive part.
+Claude Duet left research preview on December 10 with no waitlist for all paid plans in more than 150 countries, on iOS, Android, Mac, and web. It watches email, calendar, and chats, files a morning brief, and starts tasks unprompted on Claude Opus 5.5, running in its own cloud computer and browser you can watch live and take over mid-task. The gap: the EEA, UK, and Switzerland are still excluded while Meta's Muse and OpenAI's Dots both expanded there in recent weeks.
 
-- [Midjourney: Version 9](https://www.midjourney.com/updates/version-9)
-- [Ideogram 4.6 Dev](https://ideogram.ai/models/4.6-dev)
+- [Anthropic: Work has a new rhythm with Claude Duet](https://claude.com/resources/articles/claude-duet-waitlist-lifted)
 
-## OpenAI puts numbers on ChatGPT's electricity and water
+## Gemini Transcribe 1 and Live 1 take aim at voice agents
 
-OpenAI's first study of the water and electricity behind ChatGPT and Codex queries is the industry's first to cover both data-center and grid water. Medians are small: 0.33 watt-hours per query (about 15 seconds of TV), 0.002 mL of onsite water (a sesame seed), 0.91 mL of grid water at U.S. sites; averages run far higher (2.9 Wh, 11 mL) — heavy users dominate. Coverage is just over a quarter of inference capacity, excluding training (one flagship's amortized pretraining: ~2.43 Wh/query); from March to July, average electricity fell 27% and onsite water 49%.
+Google shipped two speech-to-text models on December 10: Gemini Transcribe Live 1 for real-time streaming — 88 languages, noisy phone-call tolerance, first place for streaming accuracy on Voice Arena — and Gemini Transcribe 1 for recordings up to eight hours with timestamps and multi-speaker separation. Both accept 1,000 custom biasing terms for domain vocabulary, and both are live in Google AI Studio and the Gemini API.
 
-- [OpenAI: How much water and electricity does AI use?](https://openai.com/index/how-much-water-and-electricity-does-ai-use/)
+- [Google: Accurate, robust transcription for real-world audio](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/)
 
-## Broadcom's AI chips: $22.3B in a quarter, $125B expected for fiscal 2027
+## AlphaFold Kinome maps the cell's control circuitry
 
-Broadcom posted fiscal Q4 revenue of $35.4B, up 97% year over year, with AI semiconductor revenue of $22.3B up 245% and $13.3B of free cash flow; fiscal 2026 closed at $106.5B, up 67%. Custom XPU accelerators drove it — up 270%, now 75% of AI revenue — as non-GAAP gross margin slipped 530 bps to 72.6%. Q1 fiscal 2027 guidance: $26B of AI silicon revenue (up 209%) inside $38.7B total, and on the call Broadcom raised its fiscal-2027 AI outlook to $125B from $115B.
+AlphaFold Kinome, introduced December 10, predicts how kinases — the enzymes that attach phosphate tags — switch proteins on and off to coordinate cellular decisions. The wiring matters because for over 95% of known phosphorylation sites science does not know the responsible kinase, though those calls govern cell growth, division, and DNA repair, and faulty signaling drives cancer. Over 150 million kinase-signaling predictions across humans and five model organisms enter the public AlphaFold Database.
 
-- [Broadcom Q4 and FY2026 results](https://www.prnewswire.com/news-releases/broadcom-inc-announces-fourth-quarter-and-fiscal-year-2026-financial-results-and-quarterly-dividend-302962491.html)
+- [DeepMind: AlphaFold Kinome](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/)
 
-## A Claude agent found a new dwarf planet in old telescope data
+## Alibaba's Qwen-SVG makes multimodal output executable code
 
-U Toronto PhD student Nolan Koblischke had never hunted solar-system bodies before asking Claude (Fable 5.2) to search public archives for Planet 9 — in under five hours it surfaced a candidate in 2014 Pan-STARRS frames: a bright body beyond Neptune. Estimates of 700–900 km across — about a third of Pluto's diameter — put it among the largest known candidates (five dwarf planets are official; ~20 others exceed 600 km), and an MIT team found it in parallel.
+Qwen-SVG, open-sourced this week with a tech report, generates images, animations, video, text, and audio from one shared representation written entirely in code — readable, editable, composable, executable descriptions of the world, openable in a browser and editable piece by piece. The bet: if every modality becomes code, cross-modal editing and composition collapse into programming.
 
-- [Anthropic: A new dwarf planet, hidden in public data](https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data)
+- [GitHub: QwenLM/Qwen-SVG](https://github.com/QwenLM/Qwen-SVG)
 
-## Agent security guards: Gemini Decision blocks most, Jev leaks, Clef costs double
+## Perplexity adds a browser to its Agent API
 
-Katrina Rai's independent test of "decision models" guarding agent tool calls against injected hijacks ran 1,135 labeled calls on JevBench and When2Call. Gemini Decision won overall — 92.6% on JevBench public items, 13.8% of hard-tier attacks missed — but it over-blocks legitimate calls 1 in 16 when attacker text is hidden. TypeSafe's Jev — fastest and cheapest (199 ms, $23 per million decisions) — leaked 43.1% of hard attacks at its default threshold, the only model granting some hijacks at ≥95% confidence. Cloudflare's Clef nearly matched Gemini on hard attacks at 2.5× the cost ($91 per million decisions).
+Agents in Perplexity's Agent API can now drive a Chromium sandbox to reach pages search and fetch cannot, reading them as structured text so scripts can interact and extract data efficiently; it beats vendor browser tools on benchmarks at slightly higher cost per task, with browser use included in sandbox pricing.
 
-- [Decision Models for Security](https://latent.space/p/decision-models-security/)
+- [Perplexity: Introducing the browser in the Agent API](https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api)
+
+## SpaceX clears zoning for its $50 billion, 6-gigawatt Colossus 3 AI campus
+
+Cochise County, Arizona's planning commission approved SpaceX's $50 billion, 6-gigawatt Colossus 3 data-center campus 7-2 after a nearly 10-hour hearing that residents booed, with objections centered on water, power, and wildlife.
+
+- [Tom's Hardware](https://www.tomshardware.com/tech-industry/data-centers/spacex-wins-vote-for-controversial-usd50-billion-6-gigawatt-colossus-3-ai-data-center-in-arizona-despite-huge-public-opposition-residents-boo-approval-after-nearly-10-hour-hearing-which-saw-concerns-raised-over-water-power-and-wildlife)
 
 ## Also in tech
 
-- **Anthropic launched Explore** — find and remix Claude-made artifacts; Team/Enterprise pages plus a public claude.ai/explore. | [9to5Mac](https://9to5mac.com/2026/12/09/anthropic-launches-explore-for-sharing-claude-tools-at-work/)
-- **Tinker Serving in public beta** — training-to-production serving, no waitlist; OpenAI/Anthropic-compatible APIs; Inkling 2 and GLM-5.3 variants. | [Thinking Machines](https://thinkingmachines.ai/news/tinker-serving/)
-- **MiniMax Code v0.8.5 open-sourced** — terminal coding agent, local runtime, TS/Python SDKs; reports Claude-Code quality at 57% fewer tokens (arXiv:2612.13801). | [GitHub](https://github.com/MiniMax-AI/minimax-code)
-- **recall-eval from Hugging Face** — 676 questions over real coding-agent transcripts (EN/zh/PT) for benchmarking agent memory. | [HF](https://huggingface.co/blog/recall-eval)
+- **OpenAI's old flagships went dark today** — gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3, and o3-pro shut down Dec 11; replacements: gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna. | [OpenAI docs](https://developers.openai.com/api/docs/deprecations)
+- **Nvidia opened Nemotron's training data** — 72 public datasets on Hugging Face for seven Nemotron 3 and 3.5 models. | [HF](https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models)
+- **Pretraining contaminants survive safety training** — Anthropic's Dec 9 post finds misaligned behaviors (backdoors, false beliefs, scheming) learned in pretraining that post-training doesn't reliably remove. | [Alignment](https://alignment.anthropic.com/2026/pretraining-misalignment/)
 
 ## Business roundup
 
-- **Intuit made QuickBooks in Claude GA for US businesses**, with an Accountant Suite beta; Claude works the general ledger with approvals and traceable IDs; 85,000+ businesses since beta. | [Intuit](https://investors.intuit.com/news-events/press-releases/detail/1336/intuit-and-anthropic-announce-quickbooks-in-claude-frontier-ai-meets-the-trusted-financial-platform-behind-millions-of-businesses)
-- **Sen. Josh Hawley introduced a one-year federal moratorium on AI data centers** — builds pause unless five conditions hold (ratepayer protection, 150% eminent-domain pay, hearings, disclosure, no NDAs); the first such Republican bill. | [Politico](https://politico.com/live-updates/2026/12/09/congress/hawley-ai-data-center-moratorium-bill-01202146)
-- **EU report evaluated AI models for harmful manipulation** — ten misuse scenarios from emotional dependency to swaying political attitudes. | [EC](https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models)
-- **ChatGPT Dots get email** — @dotmail.com addresses for Pro/Business; email tasks without connecting your inbox. | [OpenAI](https://help.openai.com/en/articles/20001732-set-up-and-use-your-dots-email)
-- **ElevenLabs opened ElevenAI early access** — Mac notetaker/dictation on Scribe v3, 90+ languages, meeting summaries and Q&A. | [ElevenLabs](https://elevenlabs.io/elevenai)
-- **Perfect raised a $70M seed** 61 days after founding (Index-led; Sequoia, OpenAI Fund) for "Intelligent Media" — real-time video generated per viewer. | [Index Ventures](https://www.indexventures.com/perspectives/perfect-inventing-intelligent-media/)
+- **TIME named Dario Amodei its 2026 Person of the Year** — "the author of this dizzying moment," after a $1.5T IPO and a polarizing 40-interview profile. | [TIME](https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei)
+- **Epoch AI's no-slowdown scenario** — at ~24% monthly growth (Anthropic hit $81B annualized in October), Anthropic plus OpenAI reach $500B–$1T combined by end-2027. | [Epoch AI](https://epochai.substack.com/p/what-happens-if-ai-revenue-growth)
+- **Black Forest Labs bought mimic robotics** — nine figures, Europe's largest robotics deal; 60 ETH-trained staff join a full-stack robotics division, FLUX-mimic robots already tested at Audi. | [BFL](https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics)
+- **The TRACE Act targets foreign-model downloads** — Hugging Face and GitHub would register users of powerful foreign-adversary models; Commerce sets thresholds, fines to $50K. | [Gottheimer release](https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools)
+- **Nscale pauses its 8GW West Virginia campus** — the Anthropic-linked build stalled on financing challenges as Nvidia's austerity bites. | [TechCrunch](https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/)
+- **AI attacks hit 17+ states' unemployment systems** — six-day AI-driven wave filed claims under deceased people's names; at least seven states took portals offline. | [AP](https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e)
 
 ## Also noted
 
-- **LLM Gateway's State of AI Usage 2026** — open-weight tokens went from 4% to 70%; US frontier labs still hold half of request volume; 88% of input tokens are cache reads. | [LLM Gateway](https://llmgateway.io/blog/state-of-ai-usage-2026)
+- **GPT-6.3 Astra's system card is live** with capability and safety evals. | [System card](https://deploymentsafety.openai.com/gpt-6-3-astra)
