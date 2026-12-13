@@ -1,70 +1,57 @@
-# AI News — Friday, December 11, 2026
+# AI News — Saturday, December 12, 2026
 
 A short briefing of the day's main stories.
 
-## OpenAI ships GPT-6.3 Astra — one month after GPT-6.2 fell flat
+## Nvidia will lease — not sell — its AI systems to regional cloud providers
 
-OpenAI shipped its new flagship GPT-6.3 Astra today — ChatGPT, Codex, and the API as gpt-6.3-astra — at unchanged prices ($8/$0.40/$40 per million tokens). It tops seven of OpenAI's nine comparison tests, led by Terminal-Bench 4.1 at 67.3% — ahead of Claude Fable 5.2 and Opus 5.5 (both 65.8%) and Gemini 4 Neon (61.2%) — at one-tenth of Fable's per-task cost, while Fable keeps the AA Intelligence Index crown (64.8 vs 64.0). New: persistent mode keeps one request grinding through long agent runs, and Astra now takes in sound and motion directly. ChatGPT usage limits triple and serving is 25% faster. Sam Altman told reporters the month-later release was deliberate: "Clearly, there was stuff people didn't like about 6.2."
+Instead of selling chips to makers of computer equipment, Nvidia now plans to supply complete, integrated computer systems to overseas regional cloud providers and retain ownership of them "for their entire useful life," CEO Jensen Huang told a classified House Intelligence Committee hearing. The framework adds periodic physical inspections, end-user disclosure requirements, Commerce licenses before access, and "visibility into where every system is and who is using it" — and only hyperscalers exempt. Huang framed it as the counterfactual for the Megaspeed diversion allegations: "A cloud provider cannot resell systems it does not own." Lawmakers pressed him anyway — chairman Rick Crawford said he was disappointed Huang could not answer some questions — and Nvidia closed down 5.5% Thursday at $125.57.
+
+- [Quartz: Nvidia plans to own AI systems it ships to overseas cloud providers](https://qz.com/nvidia-own-ai-systems-overseas-cloud-providers-121126)
+
+## Anthropic's six-week training pause now has a length
+
+The Washington Post reports the scale of the pretraining slowdown Anthropic flagged earlier this week: the company is pausing initial training of its next model by at least six weeks — pushing the run to January — to make security upgrades, after internal Model 7 became the first model assessed individually as crossing the Responsible Scaling Policy's automated-AI-R&D threshold. Alongside the pause, Anthropic moved its own catastrophic-risk assessments upward: misalignment went from August's "very low" to "low," and automated AI R&D from "low" to "uncertain."
+
+- [The Washington Post: Anthropic pauses some AI work and warns its technology has gotten riskier](https://www.washingtonpost.com/technology/2026/12/11/anthropic-pauses-training-next-ai-model-by-six-weeks-over-safety-fears/)
+
+## Persistent mode shows what 24 hours of Astra actually buys
+
+The 24-hour persistent mode that shipped with Friday's GPT-6.3 Astra launch is already showing where long-horizon compute pays. On OpenAI's KernelGen 1P benchmark — writing correct, high-performance kernels for custom AI hardware — Astra scored 76.5% in persistent mode, up from 60.8% at max effort, and on a set of open mathematical research problems it rose from 67.3% to 78.5% given up to 24 hours per problem. The fine print is real: testers report persistent reasoning roughly doubles token use, Artificial Analysis scores it 63 — between xhigh and max effort — at 3x the cost of max, and a system-card plot shows added persistence helps the model work around blockers while making it worse at knowing when to stop.
 
 - [OpenAI: Introducing GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/)
 
-## Anthropic crosses its automated-R&D threshold — and delays its next pretraining run
+## Bug Hunt Bench crowns GPT-6.3 Astra on real production bugs
 
-Anthropic's December 10 AI R&D Risk Update reports that internal Model 7 crosses the Responsible Scaling Policy's "Automated R&D in key domains" threshold — not full automation, but significant acceleration. Catastrophic risk under this threat model moves from August's "low" to "uncertain": no frontier lab can confidently keep sophisticated actors out of model weights, and Anthropic is no longer confident stating its models' limitations. Mitigations include delaying the next major pretraining run and waiting periods before new models feed capabilities research.
+Bug Hunt Bench — Pawel Huryn's independent leaderboard: 105 real bugs hidden across two production codebases, each model run inside the CLI its own vendor ships, every diff graded blind against a withheld answer key — has a new leader: GPT-6.3 Astra at 64.7 of 105 planted bugs fixed at max effort, a mean of 3 runs in about 54 minutes at $27.16 a run, with 63.3 at xhigh. The board spans 435 scored runs across 60 frontier models, and only judge-verified planted-bug fixes count.
 
-- [Anthropic: AI R&D Risk Update, December 2026 (PDF)](https://assets.claude.com/5138206ba4bff1f425c849a6198b806a4d962ad5.pdf)
+- [Bug Hunt Bench leaderboard](https://bughunt.productcompass.pm/)
 
-## Claude Duet goes global as Anthropic lifts the waitlist
+## Cloudflare's Clef 2 pushes decision models toward frontier quality
 
-Claude Duet left research preview on December 10 with no waitlist for all paid plans in more than 150 countries, on iOS, Android, Mac, and web. It watches email, calendar, and chats, files a morning brief, and starts tasks unprompted on Claude Opus 5.5, running in its own cloud computer and browser you can watch live and take over mid-task. The gap: the EEA, UK, and Switzerland are still excluded while Meta's Muse and OpenAI's Dots both expanded there in recent weeks.
+Cloudflare shipped Clef 2 on Workers AI, the second generation of its open-weight decision models, rebuilt on a new mixture-of-experts Qwen4 backbone. It answers questions about text, JSON, and images in a single pass — now up to 32 images per request, up from 4 — at the same price as the original ($0.24 per million input tokens, no output charge), about 100 ms typical, up to 2.7x faster on long inputs. On Cloudflare's decision benchmarks it beats Jev 1.14 across the board and Perplexity Decider v1.3, Liquid d1.3-ultra, and Baseten Bison 1 on most, with the largest leads in classification and reasoning — MMLU-Pro 91.0 and MuSR 94.9 — and it takes the Decision-Score comparison with Microsoft's Decision-1.1 (HLE 60.1 vs 46.1). The open weights are on Hugging Face under Apache 2.0.
 
-- [Anthropic: Work has a new rhythm with Claude Duet](https://claude.com/resources/articles/claude-duet-waitlist-lifted)
+- [Cloudflare changelog: Introducing Clef 2](https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai)
 
-## Gemini Transcribe 1 and Live 1 take aim at voice agents
+## Trump signs NSPM-19: use AI for federal cyber defense "wherever possible"
 
-Google shipped two speech-to-text models on December 10: Gemini Transcribe Live 1 for real-time streaming — 88 languages, noisy phone-call tolerance, first place for streaming accuracy on Voice Arena — and Gemini Transcribe 1 for recordings up to eight hours with timestamps and multi-speaker separation. Both accept 1,000 custom biasing terms for domain vocabulary, and both are live in Google AI Studio and the Gemini API.
+President Trump on Friday signed NSPM-19, a four-part national security memorandum directing federal civilian agencies to inventory internet-facing and high-impact systems, assess their risks, remove them from the public internet where possible, and replace legacy technology — instructing agencies to use AI systems to accelerate that work wherever they can. It promotes critical-infrastructure operators' use of AI to analyze vulnerabilities and validate patches, considers conditioning state cybersecurity grants on minimum risk-based practices, and codifies the administration's push for voluntary corporate threat-data sharing. DNI Jay Clayton called it an acceleration of AI-enabled cyber defense; much of the memo restates existing CISA direction, with no deadlines or dollar figures.
 
-- [Google: Accurate, robust transcription for real-world audio](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/)
-
-## AlphaFold Kinome maps the cell's control circuitry
-
-AlphaFold Kinome, introduced December 10, predicts how kinases — the enzymes that attach phosphate tags — switch proteins on and off to coordinate cellular decisions. The wiring matters because for over 95% of known phosphorylation sites science does not know the responsible kinase, though those calls govern cell growth, division, and DNA repair, and faulty signaling drives cancer. Over 150 million kinase-signaling predictions across humans and five model organisms enter the public AlphaFold Database.
-
-- [DeepMind: AlphaFold Kinome](https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/)
-
-## Alibaba's Qwen-SVG makes multimodal output executable code
-
-Qwen-SVG, open-sourced this week with a tech report, generates images, animations, video, text, and audio from one shared representation written entirely in code — readable, editable, composable, executable descriptions of the world, openable in a browser and editable piece by piece. The bet: if every modality becomes code, cross-modal editing and composition collapse into programming.
-
-- [GitHub: QwenLM/Qwen-SVG](https://github.com/QwenLM/Qwen-SVG)
-
-## Perplexity adds a browser to its Agent API
-
-Agents in Perplexity's Agent API can now drive a Chromium sandbox to reach pages search and fetch cannot, reading them as structured text so scripts can interact and extract data efficiently; it beats vendor browser tools on benchmarks at slightly higher cost per task, with browser use included in sandbox pricing.
-
-- [Perplexity: Introducing the browser in the Agent API](https://www.perplexity.ai/hub/blog/introducing-the-browser-in-the-agent-api)
-
-## SpaceX clears zoning for its $50 billion, 6-gigawatt Colossus 3 AI campus
-
-Cochise County, Arizona's planning commission approved SpaceX's $50 billion, 6-gigawatt Colossus 3 data-center campus 7-2 after a nearly 10-hour hearing that residents booed, with objections centered on water, power, and wildlife.
-
-- [Tom's Hardware](https://www.tomshardware.com/tech-industry/data-centers/spacex-wins-vote-for-controversial-usd50-billion-6-gigawatt-colossus-3-ai-data-center-in-arizona-despite-huge-public-opposition-residents-boo-approval-after-nearly-10-hour-hearing-which-saw-concerns-raised-over-water-power-and-wildlife)
+- [Cybersecurity Dive: Trump memo stresses unmet cyber defenses amid AI-fueled attack surge](https://www.cybersecuritydive.com/news/trump-cybersecurity-memorandum-ai-networks-grants-incident-response/877160/)
 
 ## Also in tech
 
-- **OpenAI's old flagships went dark today** — gpt-5, gpt-5-mini, gpt-5-nano, gpt-5-pro, o3, and o3-pro shut down Dec 11; replacements: gpt-6.2-sol, gpt-6.1-terra, gpt-6-luna. | [OpenAI docs](https://developers.openai.com/api/docs/deprecations)
-- **Nvidia opened Nemotron's training data** — 72 public datasets on Hugging Face for seven Nemotron 3 and 3.5 models. | [HF](https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models)
-- **Pretraining contaminants survive safety training** — Anthropic's Dec 9 post finds misaligned behaviors (backdoors, false beliefs, scheming) learned in pretraining that post-training doesn't reliably remove. | [Alignment](https://alignment.anthropic.com/2026/pretraining-misalignment/)
+- **Gemini Live can now take typing mid-conversation** — a Saturday rollout adds an "Ask Gemini" text box inside active Live sessions while voice stays armed, on Android and iOS. | [9to5Google](https://9to5google.com/2026/12/12/gemini-live-redesign-type-talk/)
+- **Persistent reasoning entered the Responses API in beta** — a 24-hour deadline knob plus a hosted `clock` tool in background mode; not yet with the Conversations API or multi-agent. | [OpenAI docs](https://developers.openai.com/api/docs/guides/persistent-reasoning)
 
 ## Business roundup
 
-- **TIME named Dario Amodei its 2026 Person of the Year** — "the author of this dizzying moment," after a $1.5T IPO and a polarizing 40-interview profile. | [TIME](https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei)
-- **Epoch AI's no-slowdown scenario** — at ~24% monthly growth (Anthropic hit $81B annualized in October), Anthropic plus OpenAI reach $500B–$1T combined by end-2027. | [Epoch AI](https://epochai.substack.com/p/what-happens-if-ai-revenue-growth)
-- **Black Forest Labs bought mimic robotics** — nine figures, Europe's largest robotics deal; 60 ETH-trained staff join a full-stack robotics division, FLUX-mimic robots already tested at Audi. | [BFL](https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics)
-- **The TRACE Act targets foreign-model downloads** — Hugging Face and GitHub would register users of powerful foreign-adversary models; Commerce sets thresholds, fines to $50K. | [Gottheimer release](https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools)
-- **Nscale pauses its 8GW West Virginia campus** — the Anthropic-linked build stalled on financing challenges as Nvidia's austerity bites. | [TechCrunch](https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/)
-- **AI attacks hit 17+ states' unemployment systems** — six-day AI-driven wave filed claims under deceased people's names; at least seven states took portals offline. | [AP](https://apnews.com/article/unemployment-systems-offline-cyberattacks-dcaa6e2515043c3442e8b0be5e305b6e)
+- **OpenAI's Jony Ive device slips past 2026** — no first look this year; a Dec 7 court filing says shipping no earlier than February. | [Fortune](https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/)
+- **OpenAI registered its first mainland-China entity** — Aolian (Shanghai) Supply Chain Management, in the FTZ for hardware procurement; ChatGPT stays unavailable there. | [SCMP](https://www.scmp.com/tech/tech-trends/article/3377772/openai-sets-first-mainland-china-subsidiary-focused-hardware-and-supply-chains)
+- **Commerce added worldwide licence requirements** on helium refrigeration, Cryo-ECAD software, resonator cavities, and backside power delivery — filed Dec 11. | [Federal Register](https://public-inspection.federalregister.gov/2026-25447.pdf)
+- **Karman Industries raised $320M at a $1.6B valuation** for water-free supercritical-CO2 data-center cooling; 3GW+ of claimed demand; first units summer 2027. | [GlobeNewswire](https://www.globenewswire.com/news-release/2026/12/11/3419919/0/en/karman-industries-raises-320-million-to-build-modern-thermal-and-power-infrastructure-with-over-3gw-of-data-center-demand.html)
+- **Anthropic cofounder Tom Brown pledged shares for nearly 20 million kids** — one share each for children born 2022-2026. | [Fortune](https://fortune.com/2026/12/11/dad-little-money-savings-anthropic-cofounder-tom-brown-stock-20-million-kids/)
+- **Cisco quietly bought Crimson Ray**, a six-month-old stealth AI-agent-security startup, folding it into Splunk — Cisco's fourth AI security acquisition of 2026. | [SDxCentral](https://www.sdxcentral.com/news/cisco-acquires-mystery-ai-security-startup-crimson-ray/)
 
 ## Also noted
 
-- **GPT-6.3 Astra's system card is live** with capability and safety evals. | [System card](https://deploymentsafety.openai.com/gpt-6-3-astra)
+- **Bug Hunt Bench publishes every run's receipt** in its GitHub repo. | [GitHub](https://github.com/phuryn/bug-hunt-bench)
