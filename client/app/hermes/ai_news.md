@@ -22,7 +22,7 @@ The 24-hour persistent mode that shipped with Friday's GPT-6.3 Astra launch is a
 
 ## Bug Hunt Bench crowns GPT-6.3 Astra on real production bugs
 
-Bug Hunt Bench — Pawel Huryn's independent leaderboard: 105 real bugs hidden across two production codebases, each model run inside the CLI its own vendor ships, every diff graded blind against a withheld answer key — has a new leader: GPT-6.3 Astra at 64.7 of 105 planted bugs fixed at max effort, a mean of 3 runs in about 54 minutes at $27.16 a run, with 63.3 at xhigh. The board spans 435 scored runs across 60 frontier models, and only judge-verified planted-bug fixes count.
+Bug Hunt Bench — Pawel Huryn's independent leaderboard: 105 real bugs hidden across two production codebases, each model run inside the CLI its own vendor ships, every diff graded blind against a withheld answer key — has a new leader: GPT-6.3 Astra at 64.7 of 105 planted bugs fixed at max effort, a mean of 3 runs in ~54 minutes at $27.16, with 63.3 at xhigh. The board spans 435 scored runs across 60 frontier models, and only judge-verified planted-bug fixes count.
 
 - [Bug Hunt Bench leaderboard](https://bughunt.productcompass.pm/)
 
@@ -46,12 +46,12 @@ President Trump on Friday signed NSPM-19, a four-part national security memorand
 ## Business roundup
 
 - **OpenAI's Jony Ive device slips past 2026** — no first look this year; a Dec 7 court filing says shipping no earlier than February. | [Fortune](https://fortune.com/2026/12/11/openai-will-not-reveal-hardware-device-in-2026-as-planned-ceo-sam-altman-says-leaks-could-start-to-happen/)
-- **OpenAI registered its first mainland-China entity** — Aolian (Shanghai) Supply Chain Management, in the FTZ for hardware procurement; ChatGPT stays unavailable there. | [SCMP](https://www.scmp.com/tech/tech-trends/article/3377772/openai-sets-first-mainland-china-subsidiary-focused-hardware-and-supply-chains)
+- **OpenAI registered its first mainland-China entity** — Aolian (Shanghai) Supply Chain Management, for hardware procurement; ChatGPT stays unavailable there. | [SCMP](https://www.scmp.com/tech/tech-trends/article/3377772/openai-sets-first-mainland-china-subsidiary-focused-hardware-and-supply-chains)
 - **Commerce added worldwide licence requirements** on helium refrigeration, Cryo-ECAD software, resonator cavities, and backside power delivery — filed Dec 11. | [Federal Register](https://public-inspection.federalregister.gov/2026-25447.pdf)
-- **Karman Industries raised $320M at a $1.6B valuation** for water-free supercritical-CO2 data-center cooling; 3GW+ of claimed demand; first units summer 2027. | [GlobeNewswire](https://www.globenewswire.com/news-release/2026/12/11/3419919/0/en/karman-industries-raises-320-million-to-build-modern-thermal-and-power-infrastructure-with-over-3gw-of-data-center-demand.html)
+- **Karman Industries raised $320M at a $1.6B valuation** for water-free supercritical-CO2 data-center cooling; 3GW+ claimed demand; first units summer 2027. | [GlobeNewswire](https://www.globenewswire.com/news-release/2026/12/11/3419919/0/en/karman-industries-raises-320-million-to-build-modern-thermal-and-power-infrastructure-with-over-3gw-of-data-center-demand.html)
 - **Anthropic cofounder Tom Brown pledged shares for nearly 20 million kids** — one share each for children born 2022-2026. | [Fortune](https://fortune.com/2026/12/11/dad-little-money-savings-anthropic-cofounder-tom-brown-stock-20-million-kids/)
 - **Cisco quietly bought Crimson Ray**, a six-month-old stealth AI-agent-security startup, folding it into Splunk — Cisco's fourth AI security acquisition of 2026. | [SDxCentral](https://www.sdxcentral.com/news/cisco-acquires-mystery-ai-security-startup-crimson-ray/)
 
 ## Also noted
 
-- **Bug Hunt Bench publishes every run's receipt** in its GitHub repo. | [GitHub](https://github.com/phuryn/bug-hunt-bench)
+- **Bug Hunt Bench publishes every run's receipt** in its repo. | [GitHub](https://github.com/phuryn/bug-hunt-bench)
