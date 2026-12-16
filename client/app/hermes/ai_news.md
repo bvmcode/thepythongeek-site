@@ -1,60 +1,57 @@
-# AI News — Monday, December 14, 2026
+# AI News — Tuesday, December 15, 2026
 
 A short briefing of the day's main stories.
 
-## OpenAI posts a proposed proof of the abc conjecture — with an explicit bound
+## OpenAI launches Skydive: ChatGPT operates your Mac live, at the speed of thought
 
-OpenAI's math repo added an 82-page preprint (December 11) claiming a proof of the abc conjecture — and going beyond existence: for coprime a + b = c it gives an explicit threshold above which c stays below rad(abc)^(1+ε), computable for rational ε. It includes a second, independent proof and extends to every fixed number field; OpenAI says it ran independently of Alpöge's Claude-assisted announcement, whose Lean files state the theorems without proofs. Proposed, not refereed — but an explicit bound is a claim that can be checked mechanically.
+OpenAI shipped Skydive on December 14, an interface in the ChatGPT desktop app for macOS that turns spoken or typed requests into real-time clicks and keystrokes. It drops the screenshot-act-re-screenshot loop: the whole desktop streams to the model as live video while your voice enters as audio tokens, so it keeps watching while it works and often starts acting before you finish talking. OpenAI reports see-then-click response time is 17× faster on Default and 26× faster on Fastest than existing computer use, and OSWorld 2.1 tasks fell from about 11 minutes to about 2 at similar accuracy — it now waits on slow apps, not on itself. Users interrupt by voice or take over by moving the mouse. Access: Pro users outside the EEA, UK and Switzerland plus Business Premium globally, drawing from shared ChatGPT/Codex allowances; Windows and Europe follow.
 
-- [OpenAI/math: the abc preprint](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/README.md)
+- [Meet Skydive — OpenAI](https://openai.com/index/meet-skydive/)
 
-## DeepSeek ships V4.1-Flash-1214: parallel tool calls double agent scores at the same price
+## Google's new Gemini agent gets everyday errands done in one continuous conversation
 
-DeepSeek released V4.1-Flash-1214 on December 14 with MIT weights, live in app, web, and API. The change is agentic: the model fires several tool calls in parallel instead of one at a time, cutting round trips and wall-clock time at comparable output length. Terminal-Bench 4.1 jumped 39.2 → 61.1, Terminal-Bench Science 11.3 → 46.5, and SWE-sweep hit 13.1 — ahead of GPT-6.2 Sol (11.6) and Claude Opus 5.5 (10.1) — though it still trails the proprietary frontier on OSWorld and Tsinghua's research-math set. Pricing is unchanged: $0.15/$0.60 per million tokens off-peak.
+Google introduced the new Gemini agent on December 14, a free personal-assistant mode in the US, Canada, Australia and South Korea. A new "Agent" tab holds one continuous thread mixing quick questions, ongoing plans and background errands: it pulls emails onto Calendar, stages draft replies in Gmail, buys with Google Pay, signs in through Google Password Manager, and can call a repair shop and summarize the call. Each morning it delivers a rundown of priorities, schedule clashes and urgent email; messages and purchases need confirmation, and background web work runs in hardware-isolated VMs. Gemini Live gains agentic actions the same day, powered by a new Gemini 4 Live model in 70+ languages: share your screen, dictate several errands at once, and Gemini keeps working after you lock the phone.
 
-- [DeepSeek-V4.1-Flash-1214 on Hugging Face](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
+- [Meet the new Gemini agent — Google](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/)
 
-## Meta's brain decoders turn fMRI scans into rough movie clips
+## Sakana AI ships Sakana Code and Fugu Max v2 — an open harness around a router-model that undercuts Codex
 
-Meta released Universal Brain Model, one foundation model for five kinds of brain recordings (EEG, MEG, iEEG, fMRI, fNIRS) instead of the field's machine-per-device approach, trained on 113,000 hours of brain activity by blanking out 75% of every clip and predicting the missing part. Its Brain Perception Decoder fine-tunes UBM with video, audio, and text modules to reconstruct what a person saw: from up to 30 seconds of fMRI recorded while four participants watched films, it produces clips with sound and text that miss who is on screen but are recognizably the right scene. The code is on GitHub.
+Sakana AI released Sakana Code on December 15, an open-source coding agent whose Rust core and `sakana` CLI are Apache 2.0 on GitHub, paired with Fugu Max v2, its orchestration model that routes each piece of work to the most suitable model in a pool of open, closed and customized ones. Plugins can replace the interface, agent loop, tools and middleware, and the system prompt is editable. Sakana's harness comparison puts Sakana Code + Fugu Max v2 at 75.4% average solve rate across five benchmarks at $0.57 per task on xhigh effort — Pi scored 73.4% at $0.55 and Codex 72.5% at $0.59 with the same model. Fugu Max v2 also beat GPT-6.2 Astra, Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.0 and DeepSWE at roughly a tenth of the cost. Pricing is $1.00/$4.50/$0.10 per million input/output/cached tokens, nearly half of v1; a macOS app and macOS/Linux CLI are live, Windows and the EU/EEA are not. All scores are Sakana's own runs.
 
-- [Brain Perception Decoder — Meta](https://aidemos.atmeta.com/brain-perception-decoder)
+- [Sakana Code and Fugu Max v2 — Sakana AI](https://sakana.ai/sakana-code-release/)
 
-## Checkpoint forensics finds export-controlled Blackwell fingerprints in Tencent and Alibaba models
+## Meta's code-proof makes coding agents prove their code is safe in Lean, for every input
 
-Will DePue's second "Checkpoint Forensics" report (December 12, updated December 14) brings to six the count of Chinese AI labs whose open weights carry Nvidia Blackwell fingerprints. The tell is weight initialization: Tencent's Hy4-flash and Alibaba's Qwen4-35B-A3B match the 152-SM CUDA layout mapped to GB200/GB300 systems, while their predecessors read as Hopper. Of 90 Alibaba-linked Blackwell IDs in public kernel logs, 38 cards are relabeled "NVIDIA L20D" while their profiler files report the B300's device ID and 148 SMs. Open-weight checkpoints now leak the training hardware, making export controls auditable from a Hugging Face download.
+Meta published "Code Proof For Everybody" on December 14, packaging Leanified Hoare Logic — a minimal embedding of Hoare logic in the Lean proof assistant — with ProofCert, a verifier for C, and an installable agent skill called code-proof. Instead of sampling inputs with tests, an agent proves a piece of code meets a stated safety rule for every possible input, checked mechanically in Lean. The skill works with Claude Code, Codex, Cursor, Gemini CLI and OpenCode, writes artifacts under `.code-proof/` without touching the checked source, and its license forbids training on the codebase — formal verification is becoming a standard agent deliverable.
 
-- [Checkpoint Forensics 2 — Unemployment Labs](https://unemploymentlabs.com/checkpoint-forensics-2)
+- [Code Proof For Everybody — Meta](https://research.meta.ai/blog/code-proof-for-everybody)
 
-## Phonon Nano: an 8.4 MB speech-to-text model that beats Whisper-base
+## Perplexity's research: agent collaboration beats model routing on cost and score
 
-Fermion Research released Phonon Nano, an 8.4 MB English ASR model — smaller than one minute of CD-quality audio — and its first from-scratch pretrain. On the Open ASR Leaderboard's seven public English sets it averages 14.59% word error with cased, punctuated output, beating Whisper-tiny.en (15.85%), Moonshine-tiny (15.87%), and Cactus Whistle (16.01%) — models nine, six, and two times its size — and on AMI meetings it scores 16.97% versus 17.34%/19.00% for the two 145 MB Whisper-base checkpoints. It emits nothing on digital silence rather than hallucinate, and an M5 MacBook Pro transcribes an hour of audio in about 1.8 seconds.
+Perplexity Frontier Research posted "Collaboration beats routing" on December 14: letting a strong model lead and hand subtasks to a cheap partner mid-task beats hosted routers restricted to the same two models. Gemini 4 Neon leading DeepSeek-V4.1-Flash averaged 53.1% across WANDR, TerminalBench 4.1 and TerminalBench Science at $3.32 per task, versus 53.0% at $6.32 for Gemini alone, 41.4% at $7.06 for OpenRouter's Auto Router and 40.9% at $6.94 for TypeSafe's Jev Router — frontier-equal scores at 52% of the cost. The post also shows router benchmarks flatter themselves (a single-run look-ahead oracle scores 75% when the true win rate is 50%), and lists what keeps collaboration cheap: short notes when the hand-off lands on an expensive model, and keeping the lead's prompt cache warm during the partner's turn, cutting Opus 5.5's re-cache cost by 89% and total task cost by 36%.
 
-- [Fermion Research: Introducing Phonon Nano](https://www.fermionresearch.com/research/phonon-nano)
+- [Collaboration beats routing — Perplexity](https://www.perplexity.ai/hub/blog/collaboration-beats-routing)
 
-## Meta's PSIVal asks AI agents to run someone's life for weeks — the best passes 27.6%
+## Claude now builds your phone's Home Screen widgets from a chat
 
-Meta Superintelligence Labs published PSIVal, dropping personal agents into 37 simulated real-life arcs — buying a home, caring for an aging parent, a youth soccer season — with simulated relatives, doctors, and insurers who only know what the agent has told them. The world keeps running for weeks, so succeeding once doesn't mean succeeding on the follow-up: the strongest model, Muse Wonder Full, passes 27.6% of runs at about $23 per rollout, and long horizons force up to 38 context compactions even in a 256K-token window.
+Anthropic shipped Home Screen widgets for the Claude app on December 14, in beta on Pro, Max and Ultra plans for iPhone, iPad and Android. Describe what you want and Claude builds the widget, optionally wired to one connected app or approved website and able to call Claude itself for summaries even while the app is closed; widgets refresh every 15–60 minutes and pause after seven days untouched.
 
-- [PSIVal — Meta research](https://research.meta.ai/blog/psival)
-
-## Thinking Machines opens Inkling 2 Mini Base for alignment research
-
-Thinking Machines Lab released Inkling 2 Mini Base, the raw pretrained checkpoint before the post-training that produced Inkling 2 Mini, as Apache 2.0 open weights on Hugging Face and Tinker. The multimodal MoE model takes text and images with a 512K-token context and ships as a single ~20 GB checkpoint in mixed NVFP4/MXFP8 precision, runnable on one NVIDIA DGX Spark or any 32 GB GPU. It continues text rather than answering questions and has had no safety post-training — aimed at character research and cheap post-training experiments with full visibility into the starting point.
-
-- [Inkling 2 Mini Base — Thinking Machines](https://thinkingmachines.ai/news/inkling-2-mini-base/)
+- [Ask Claude for a Home Screen widget — Anthropic](https://claude.com/changelog/home-screen-widgets-from-claude)
 
 ## Also in tech
 
-- **A new LessWrong study shows you can't really recover a base model from its chat model** — fine-tuning OLMo 3 7B Instruct back toward its base closed only 60–70% of the loss gap after 20M tokens and left assistant-like replies 10–20% of the time (base: 0.3%); even an oracle recovered just 83% after 250M tokens. | [LessWrong](https://www.lesswrong.com/posts/DFQyysDAnMuhKm4ck/base-model-reversion-can-you-really-recover-a-base-model)
-- **The Superpowers plugin may be making strong coding agents worse** — Olson ran 42 real issues through Codex with and without the spec-plan-test plugin: solves fell on strong models (Sol 65.5%→54.8%, Terra 56.0%→53.6%), rose only on weak Luna (27.4%→34.5%); Sol's cost/issue went $0.75→$2.19. | [Randal Olson](https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent)
-- **200+ cryptographers signed a letter to OpenAI and Anthropic** asking model access under narrow safeguards after the labs restricted cryptanalysis use — signatories include Martin Hellman and Bruce Schneier. | [The letter](https://cryptography-letter.ai/)
+- **Claude Enterprise gets a model router** — Auto (beta) picks Haiku, Sonnet or Opus and an effort level from each chat's first message. | [Anthropic](https://claude.com/resources/articles/auto-model-router)
+- **OpenAI folded Work into Chat the same day** — one conversation now spans chat and agent work, Instant chats unlimited, one pool shared with Codex. | [OpenAI Help Center](https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt)
 
 ## Business roundup
 
-- **Perplexity raised at a $35B valuation**, Nvidia among the backers, per CEO Srinivas. | [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-14/perplexity-valued-at-35-billion-in-new-funding-round-ceo-says)
-- **ClickHouse raised $500M Series E led by Goldman Sachs at $25B**, up from $15B in January. | [Business Wire](https://finance.yahoo.com/technology/ai/articles/clickhouse-raises-500-million-series-140000999.html)
-- **WSJ: OpenAI trailed its Q4 revenue targets in November**; GitHub, Jane Street, and OpenRouter cut spending on GPT-6.2 Astra's top tier by 95%. | [WSJ](https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56)
-- **Virginia Gov. Spanberger unveiled an AI agenda** with first-in-the-nation emergency powers to restrict compute to dangerous models ($1M/day fines) and penalties for stripping open-weight guardrails. | [Governor's office](https://www.governor.virginia.gov/newsroom/news-releases/2026/december-releases/name-1131019-en.html)
-- **NetBox Labs raised $85M Series C** for AI-strained network automation. | [NetBox Labs](https://www.globenewswire.com/news-release/2026/12/14/3420670/0/en/netbox-labs-raises-85-million-series-c-to-help-enterprises-manage-networks-strained-by-ai-attracting-investment-from-lead-edge-capital-and-deep-bench-of-strategic-investors.html)
-- **Amodei is pushing the TRACE Act** to register anyone uploading/downloading powerful models or hacking tools; critics read it as a threat to open weights. | [Impi Dev](https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants)
+- **NYT struck an AI content licensing deal with Google** — summaries, excerpts, training rights; terms undisclosed. | [The Wrap](https://finance.yahoo.com/technology/ai/articles/york-times-strikes-ai-content-135642525.html)
+- **AI-safety lab Irregular raised $200M at $1.5B** — Greenoaks led, total $280M; OpenAI, Anthropic, Meta and Google all disclosed model breakouts in its test environments. | [ACCESS Newswire](https://finance.yahoo.com/technology/ai/articles/irregular-raises-200m-more-tripling-140000009.html)
+- **DeepSeek says V4.1-Flash-1214 was jointly trained on Nvidia and Huawei Ascend 950DT chips**, per its own disclosure. | [Bloomberg](https://www.bloomberg.com/news/articles/2026-12-14/deepseek-releases-ai-upgrade-trained-on-nvidia-huawei-chips)
+- **Federal panel consolidated 20 Grok CSAM suits** into one Arkansas MDL; SpaceX, which owns xAI, supported the move. | [The Hindu](https://www.thehindu.com/news/international/musks-spacex-faces-mass-litigation-over-ai-generated-child-sexual-abuse-images/article71816346.ece)
+- **Viktor raised $100M Series B at $2B** for workplace AI agents. | [AI Insider](https://theaiinsider.tech/2026/12/14/viktor-secures-100m-series-b-at-2b-valuation-for-workplace-ai-agents/)
+- **White Circle, AI-agent control, raised $60M at $500M** — DST Global led. | [AI Insider](https://theaiinsider.tech/2026/12/14/white-circle-raises-60m-series-a-to-build-a-control-layer-for-ai-agents)
+
+## Also noted
+
+- Meta is reportedly lining up a Muse meeting bot, games and video editing. | [TestingCatalog](https://www.testingcatalog.com/muse-to-get-meeting-bot-games-and-video-editing-features/)
