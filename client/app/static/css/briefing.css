@@ -20,6 +20,37 @@
 .briefing-schedule .eyebrow { margin: 0; }
 .briefing-schedule i { margin-right: .4rem; }
 
+.news-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1.5rem;
+    border-radius: var(--radius-lg);
+}
+
+.news-cover + .briefing-schedule { text-wrap: balance; }
+
+/* Keep the cover beside the Markdown headline, above the first story. */
+@media (min-width: 860px) {
+    .news-cover {
+        float: right;
+        width: 46%;
+        margin: 0 0 1.5rem 5%;
+    }
+
+    .news-cover + .briefing-schedule {
+        padding-top: .5rem;
+        gap: .4rem;
+    }
+
+    .news-cover ~ .markdown-content h1 {
+        font-size: min(4vw, 2.45rem);
+        margin-bottom: 1rem;
+    }
+
+    .news-cover ~ .markdown-content h2 { clear: both; }
+}
+
 .briefing-intro {
     padding: 1rem 1.4rem;
     border: 1px solid var(--border);
