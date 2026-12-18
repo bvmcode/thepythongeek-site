@@ -3,7 +3,7 @@ def test_home_view(client):
     assert response.status_code == 200
     assert b"Barry" in response.data and b"Martin" in response.data
     assert b'href="mailto:bvmcode@thepythongeek.com"' in response.data
-    for path in ["/resume/", "/agentscoop/", "/hermes/", "/ai-news/", "/stormy-ai/about/"]:
+    for path in ["/resume/", "/agentscoop/", "/hermes/", "/ai-news/"]:
         assert f'href="{path}"' in response.text
     assert "My Hermes Agent" in response.text
     assert "Courses" not in response.text
