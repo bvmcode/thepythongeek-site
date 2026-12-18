@@ -1,43 +1,95 @@
 {% extends "base.html" %}
-
-{% block title %}{{ title }}{% endblock %}
-{% block title_h1 %}{{ title }}{% endblock %}
-{% block title_img %}{{ title_img }}{% endblock %}
+{% block title %}Barry Martin | The Python Geek{% endblock %}
 {% block body_class %}page-home{% endblock %}
-
-{% block backdrop %}
-<canvas id="home-ai-bg" aria-hidden="true"></canvas>
+{% block styles %}
+<meta name="description" content="Barry Martin, lead data engineer in South Jersey. Explore AgentScoop, My Hermes Agent, the daily AI news briefing, and my resume.">
+<link rel="preload" as="image" href="{{ url_for('static', filename='images/studio.webp') }}" fetchpriority="high">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
 {% endblock %}
 
 {% block content %}
-<div class="container home-container">
-    <div class="home-intro">
-        <div class="row g-0 align-items-stretch">
-            <div class="col-lg-7">
-                <div class="home-bio-text">
-                    <p>
-                        <span class="drop-cap">H</span>ello, my name is Barry Martin. I live in South Jersey with my wonderful wife and two boys. I am a Christian, dedicated to Christ, and a data, software, and AI enthusiast with a passion for building practical technology solutions that solve real problems. My work focuses on data engineering, MLOps, generative AI, automation, and application development. I enjoy using modern AI tools and cloud technologies to build intelligent systems, streamline workflows, evaluate model performance, and turn complex data into useful insights.
-                    </p>
-                    <p>
-                        I have a deep passion for AI and observability, and for using both to understand how systems behave, catch problems early, and keep software reliable. I have many years of experience in the data analytics and engineering space, including complex analysis, automation development, machine learning operations, and scalable software and data pipeline design.
-                    </p>
-                    <p class="home-contact">
-                        <i class="fa-solid fa-envelope me-2"></i>If you'd like to reach out, email me at
-                        <a href="mailto:bvmcode@thepythongeek.com?subject=Hello from your website!">bvmcode@thepythongeek.com</a>.
-                    </p>
-                </div>
-            </div>
-            <div class="col-lg-5">
-                <figure class="home-photo-wrap">
-                    <img src="{{ url_for('static', filename='images/me2.png') }}"
-                         alt="Barry Martin outdoors" class="home-photo-img">
-                </figure>
+<header class="hero">
+    <div class="site-width">
+        <div class="hero-copy">
+            <p class="greeting"><span aria-hidden="true">&gt;</span> Hello, world!</p>
+            <h1>Barry <span>Martin</span></h1>
+            <p class="role">Lead Data Engineer &amp; AI Builder</p>
+            <p class="intro">I build data pipelines and AI agents with Python, monitor models in production, and write about the tools I use along the way.</p>
+            <div class="hero-actions">
+                <a class="action action-primary" href="{{ url_for('resume.resume') }}">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6m-12 5h8m-8 4h6"/>
+                    </svg>
+                    View Resume
+                </a>
+                <a class="action action-secondary" id="contact-link" href="mailto:{{ contact_email }}" aria-haspopup="dialog">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m3 6 9 7 9-7"/>
+                    </svg>
+                    Get in Touch
+                </a>
             </div>
         </div>
     </div>
+    <video id="studio" class="studio" muted loop playsinline preload="none" aria-hidden="true"
+           poster="{{ url_for('static', filename='images/studio.webp') }}"
+           src="{{ url_for('static', filename='images/studio.mp4') }}" width="1672" height="940">
+        <img class="studio" src="{{ url_for('static', filename='images/studio.webp') }}" alt=""
+             width="1672" height="941">
+    </video>
+    <button class="studio-toggle" type="button" aria-controls="studio" aria-label="Play studio animation" hidden>
+        <i class="fa-solid fa-play" aria-hidden="true"></i>
+    </button>
+</header>
+
+<div class="site-width">
+    <section class="explore" aria-labelledby="explore-title">
+        <h2 class="section-heading" id="explore-title">Explore</h2>
+        <div class="explore-grid">
+            {% for key, endpoint, heading, description, action in [
+                ('agentscoop', 'agentscoop.blog', 'AgentScoop', 'Debug LangChain agents in your terminal.', 'Read the post'),
+                ('hermes', 'hermes.blog', 'My Hermes Agent', 'How I built and run my personal AI agent.', 'See the setup'),
+                ('news', 'ai_news.index', 'AI News', 'A daily briefing on the latest in AI, by Hermes.', 'Read the news')
+            ] %}
+            <a class="feature feature-{{ key }}" href="{{ url_for(endpoint) }}">
+                <h3>{{ heading }}</h3>
+                <p>{{ description }}</p>
+                <span>{{ action }} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="about" aria-labelledby="about-title">
+        <img src="{{ url_for('static', filename='images/me.jpg') }}" width="228" height="228"
+             alt="Barry Martin at his desk" loading="lazy">
+        <div>
+            <h2 class="section-heading" id="about-title">About me</h2>
+            <p>I live in South Jersey with my wife and our two boys. I’m a Christian, dedicated to Christ, and I love working with data and building software.</p>
+            <p>My work spans data engineering, MLOps, and generative AI. I’m especially interested in observability and how to spot problems before they affect the people who rely on a system. At home, I put those ideas to work on projects like <a href="{{ url_for('stormy_ai.about') }}">Stormy AI</a>, an agent that writes weather briefings for my hometown.</p>
+        </div>
+    </section>
 </div>
+
+<dialog id="contact" aria-labelledby="contact-title">
+    <form method="dialog">
+        <button type="submit" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </form>
+    <h2 class="section-heading" id="contact-title">Get in touch</h2>
+    <p id="email">{{ contact_email }}</p>
+    <div class="hero-actions">
+        <a class="action action-primary" href="mailto:{{ contact_email }}?subject=Hello%20from%20your%20website!">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i> Email me
+        </a>
+        <button class="action action-secondary" type="button" id="copy-email">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i> <span aria-live="polite">Copy email</span>
+        </button>
+    </div>
+</dialog>
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ url_for('static', filename='js/home-ai-bg.js') }}"></script>
+<script src="{{ url_for('static', filename='js/contact.js') }}"></script>
+<script src="{{ url_for('static', filename='js/studio.js') }}"></script>
 {% endblock %}

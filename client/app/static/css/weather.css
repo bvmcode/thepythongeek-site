@@ -1,0 +1,536 @@
+/* Weather projects */
+.weather-project,
+.technical-blog {
+    max-width: 1040px;
+    margin-inline: auto;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.weather-project :is(h1, h2),
+.technical-blog :is(h1, h2, h3) {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+    color: var(--text);
+    letter-spacing: -0.03em;
+}
+
+.weather-project h1,
+.technical-intro h1 {
+    margin-bottom: 1.4rem;
+    font-size: clamp(2.2rem, 5vw, 3.65rem);
+    line-height: 1.1;
+    max-width: 29ch;
+}
+
+.weather-project h2,
+.technical-blog h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+}
+
+.article-toc strong,
+.wx-label,
+.unit-panel legend {
+    color: var(--primary);
+    font: 600 0.78rem/1.5 var(--font-mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+}
+
+.project-intro > p:not(.eyebrow),
+.weather-muted,
+.stat-card small,
+.wx-card small,
+.wx-timestamp {
+    color: var(--text-muted);
+}
+
+.project-intro {
+    margin-bottom: 2.5rem;
+    max-width: 78ch;
+}
+
+.site-notice {
+    color: #ffdaaa;
+    background: #251d1c;
+    border-left: 3px solid #ffbc73;
+    padding: 1rem 1.25rem;
+    margin: 1.75rem 0;
+    font-size: 0.94rem;
+}
+
+.technical-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+}
+
+/* Station readings and temperature predictions */
+.weather-stack,
+.wx-card,
+.stat-card,
+.unit-panel,
+.plotly-chart {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+}
+
+.weather-stack summary {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.weather-stack[open] summary {
+    margin-bottom: 1rem;
+}
+
+.wx-card,
+.stat-card {
+    height: 100%;
+    font-variant-numeric: tabular-nums;
+}
+
+.wx-card {
+    text-align: center;
+    padding-inline: 0.5rem;
+}
+
+.wx-label {
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.35rem;
+}
+
+.wx-value {
+    font: 600 clamp(1.25rem, 2vw, 1.6rem)/1.4 var(--font-display);
+    margin: 0;
+}
+
+.wx-timestamp {
+    font: 0.84rem/1.6 var(--font-mono);
+}
+
+.unit-panel {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.2rem 0.6rem;
+}
+
+.unit-panel legend {
+    float: none;
+    letter-spacing: 0.04em;
+    font-size: 0.74rem;
+    margin-bottom: 0.5rem;
+}
+
+.unit-panel label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-right: 0.55rem;
+    cursor: pointer;
+    accent-color: var(--primary);
+}
+
+.plotly-chart {
+    width: 100%;
+    padding: 0.5rem;
+}
+
+.stat-card h2 {
+    font-size: 1.4rem;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.6rem;
+}
+
+.stat-card small {
+    font: 0.8rem var(--font-mono);
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--border);
+}
+
+.stat-value {
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+/* Forecast archive */
+.gfs-overview {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 4%;
+}
+
+.gfs-overview img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: var(--radius-lg);
+}
+
+.gfs-products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.6rem;
+}
+
+.gfs-products legend {
+    float: none;
+    margin-bottom: 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.gfs-products button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.45rem 0.85rem;
+    color: var(--text);
+    font: 0.86rem/1.6 var(--font-mono);
+}
+
+.gfs-products button:hover {
+    border-color: var(--primary);
+}
+
+.gfs-products button[aria-pressed="true"] {
+    background: var(--primary);
+    color: var(--bg);
+}
+
+.gfs-image img {
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+}
+
+/* Stormy AI engineering article */
+.technical-blog {
+    max-width: 940px;
+}
+
+.technical-blog p:not(.eyebrow) {
+    line-height: 1.8;
+    color: color-mix(in srgb, var(--text) 65%, var(--text-muted));
+}
+
+.technical-summary {
+    font-size: 1.12rem;
+}
+
+.article-toc {
+    margin-top: 2.5rem;
+    padding-top: 1.8rem;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.7rem 1rem;
+    font-size: 0.92rem;
+}
+
+.article-toc strong {
+    grid-column: 1 / -1;
+    margin-bottom: 0.2rem;
+    color: var(--text-muted);
+}
+
+.article-toc a,
+.eyebrow a {
+    text-decoration: none;
+}
+
+.article-toc a:hover,
+.eyebrow a:hover {
+    text-decoration: underline;
+}
+
+.technical-section,
+.technical-footer {
+    margin-top: 2rem;
+    padding-top: 2.6rem;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 80px;
+}
+
+.technical-blog h3 {
+    font-size: 1.25rem;
+    margin: 2rem 0 0.75rem;
+}
+
+.technical-blog code,
+.tool-meta {
+    color: var(--primary-dark);
+    font-family: var(--font-mono);
+    background: var(--surface-2);
+    padding: 0.1rem 0.3rem;
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+.traditional-architecture,
+.infrastructure-grid > div,
+.diagnostic-rules > div,
+.diagnostic-pipeline > div,
+.selection-criteria > div,
+.technical-code,
+.model-selection-table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+}
+
+.traditional-architecture {
+    padding: 0;
+    overflow: hidden;
+    margin: 2rem 0;
+}
+
+.traditional-architecture img {
+    background: white;
+    display: block;
+    width: 100%;
+    cursor: zoom-in;
+}
+
+.traditional-architecture figcaption {
+    padding: 0.95rem 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.87rem;
+}
+
+.infrastructure-grid,
+.diagnostic-rules,
+.selection-criteria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.6rem 0;
+}
+
+.technical-blog :is(.infrastructure-grid, .diagnostic-rules) h3 {
+    font-size: 1.1rem;
+    margin-top: 0;
+}
+
+.technical-blog :is(.infrastructure-grid, .diagnostic-rules) p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+}
+
+.code-path,
+.publish-flow,
+.diagnostic-pipeline {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1.5rem 0;
+}
+
+.code-path,
+.publish-flow {
+    flex-wrap: wrap;
+    font-size: 0.86rem;
+    color: var(--primary);
+}
+
+.code-path span,
+.publish-flow div {
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 6px;
+    padding: 0.45rem 0.7rem;
+}
+
+.technical-code {
+    color: var(--primary-dark);
+    font: 0.875rem/1.75 var(--font-mono);
+    margin: 1rem 0 1.6rem;
+    overflow-x: auto;
+}
+
+.technical-code code,
+.code-path code,
+.publish-flow code {
+    font: inherit;
+    padding: 0;
+    background: none;
+}
+
+.source-map-row,
+.tool-detail {
+    border-top: 1px solid var(--border);
+    display: grid;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.source-map-row {
+    grid-template-columns: 1fr 2fr;
+    padding: 0.8rem 0;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.tool-detail {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    padding: 1.5rem 0;
+}
+
+.tool-number {
+    color: var(--primary);
+    font: 600 0.88rem var(--font-mono);
+}
+
+.tool-detail h3 {
+    margin-top: 0;
+}
+
+.tool-meta {
+    display: inline-block;
+    font-size: 0.8rem;
+    padding: 0.35rem 0.55rem;
+}
+
+.diagnostic-pipeline {
+    align-items: stretch;
+}
+
+.diagnostic-pipeline > div {
+    flex: 1;
+}
+
+.diagnostic-pipeline > i {
+    align-self: center;
+    color: var(--primary);
+}
+
+.selection-criteria {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.diagnostic-pipeline span,
+.selection-criteria span {
+    display: block;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+}
+
+.technical-note {
+    border-left: 3px solid var(--primary);
+    padding: 1rem 1.3rem;
+    background: var(--surface);
+    margin-top: 1.5rem;
+    font-size: 0.96rem;
+}
+
+.model-selection-table-wrap {
+    padding: 0;
+    overflow-x: auto;
+    margin: 1.25rem 0 2rem;
+}
+
+.model-selection-table {
+    width: 100%;
+    min-width: 720px;
+    font-size: 0.9rem;
+}
+
+.model-selection-table th,
+.model-selection-table td {
+    vertical-align: top;
+    padding: 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.model-selection-table th {
+    background: var(--surface-2);
+}
+
+.model-selection-table td:first-child {
+    width: 29%;
+}
+
+.model-selection-table td span,
+.model-selection-table caption {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.model-selection-table caption {
+    padding-inline: 1rem;
+}
+
+.technical-footer {
+    text-align: center;
+}
+
+.technical-footer p {
+    max-width: 72ch;
+    margin: 0 auto 1.4rem;
+}
+
+@media (max-width: 800px) {
+    .article-toc,
+    .unit-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gfs-overview,
+    .infrastructure-grid,
+    .diagnostic-rules,
+    .selection-criteria,
+    .source-map-row,
+    .tool-detail {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.7rem;
+    }
+
+    .diagnostic-pipeline {
+        flex-direction: column;
+    }
+
+    .diagnostic-pipeline > i {
+        transform: rotate(90deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .technical-actions .action,
+    .technical-footer .action {
+        width: 100%;
+    }
+
+    .unit-panel {
+        padding: 1rem;
+    }
+
+    .unit-panel label {
+        margin-right: 0.25rem;
+        font-size: 0.92rem;
+    }
+
+    .wx-label {
+        font-size: 0.65rem;
+    }
+}

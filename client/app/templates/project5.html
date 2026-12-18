@@ -1,155 +1,133 @@
 {% extends "base.html" %}
 
-{% block title %}{{ title }}{% endblock %}
-{% block title_h1 %}{{ title }}{% endblock %}
-{% block title_img %}{{ title_img }}{% endblock %}
+{% block title %}GFS weather models | The Python Geek{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/weather.css') }}">
+{% endblock %}
 
 {% block content %}
-<div class="container mb-5" style="max-width: 1000px;">
+<div class="weather-project">
+    <header class="gfs-overview">
+        <div class="project-intro">
+            <p class="eyebrow">Weather models / AWS</p>
+            <h1>Visualizing GFS forecasts</h1>
+            <p>
+                I built a workflow to turn NOAA’s raw Global Forecast System data into custom weather maps
+                four times a day. Apache Airflow ran on EC2 and scheduled the ECS tasks. I packaged the Python
+                code in a container, pushed the image to ECR, and ran it on AWS Fargate.
+            </p>
+            <p>
+                Terraform automated the infrastructure setup, including the image build and upload,
+                Fargate cluster, task and service definitions, and Airflow instance.
+            </p>
+            <div class="technical-actions">
+                <a class="action action-primary" href="https://github.com/bvmcode/weather_models" target="_blank" rel="noopener">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i> View repository
+                </a>
+                <a class="action action-secondary" href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast" target="_blank" rel="noopener">
+                    NOAA GFS data <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+        <img src="{{ url_for('static', filename='images/gfs.png') }}" alt="Illustration of wind patterns around the globe">
+    </header>
 
-    <!-- Notice banner -->
-    <div class="site-notice">
-        <i class="fa-solid fa-triangle-exclamation me-2"></i>
-        Due to AWS costs, this infrastructure has been brought down. The project was successful and the
-        repository is available for reference.
-    </div>
+    <aside class="site-notice">
+        <i class="fa-solid fa-box-archive me-2" aria-hidden="true"></i>
+        I shut down the live forecast service to limit AWS costs. The project code is still available on GitHub.
+    </aside>
 
-    <!-- Intro -->
-    <div class="project-intro">
-        <h2><i class="fa-solid fa-satellite-dish me-2"></i>GFS Model Output Portfolio Project</h2>
-        <p>
-            I designed and implemented a cloud-based (AWS) workflow for generating custom weather model images from
-            NOAA's GFS raw data using Apache Airflow to orchestrate ECS tasks. The image generation code, written in
-            Python, is packaged in an ECR container and deployed via AWS Fargate. I leveraged Terraform to automate
-            infrastructure provisioning, including building and pushing the container image, configuring the Fargate
-            cluster, defining the task and service, and deploying an Airflow instance on EC2.
-        </p>
-        <p class="mb-0">
-            View the
-            <a href="https://github.com/bvmcode/weather_models" target="_blank">code repository</a> or learn more about
-            <a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast" target="_blank">NOAA GFS Model data</a>.
-            Images are updated four times a day.
-        </p>
-    </div>
+    {% if bucket %}
+    <section id="gfs-archive" hidden>
+        <h2>Forecast archive</h2>
+        <fieldset class="gfs-products" id="gfs-products">
+            <legend>Pressure level or product</legend>
+            {% for label, path in [
+                ("Surface", "sfc/mslp_thickness_precip"),
+                ("850mb", "850mb/height_wind"),
+                ("850mb-DP", "850mb/dewpoint"),
+                ("850mb-RH", "850mb/rh_wind"),
+                ("700mb", "700mb/height_wind"),
+                ("500mb", "500mb/height_wind"),
+                ("500mb-Vort", "500mb/height_vorticity"),
+                ("300mb", "300mb/height_wind"),
+                ("200mb", "200mb/height_wind")
+            ] %}
+            <button type="button" value="{{ path }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }}</button>
+            {% endfor %}
+        </fieldset>
 
-    <!-- Category buttons -->
-    <div class="mb-1">
-        <p class="section-subheading">Select pressure level / product</p>
-    </div>
-    <div class="gfs-cat-buttons" id="wx-buttons-cat">
-        <button type="button" class="btn btn-gfs-cat active-cat" onclick="updateButtons(this)">Surface</button>
-        <button type="button" class="btn btn-gfs-cat" onclick="updateButtons(this)">850mb</button>
-        <button type="button" class="btn btn-gfs-cat" onclick="updateButtons(this)">850mb-DP</button>
-        <button type="button" class="btn btn-gfs-cat" onclick="updateButtons(this)">850mb-RH</button>
-        <button type="button" class="btn btn-gfs-cat" onclick="updateButtons(this)">700mb</button>
-        <button type="button" class="btn btn-gfs-cat" onclick="updateButtons(this)">500mb</button>
-        <button type="button" class="btn btn-gfs-cat" onclick="updateButtons(this)">500mb-Vort</button>
-        <button type="button" class="btn btn-gfs-cat" onclick="updateButtons(this)">300mb</button>
-        <button type="button" class="btn btn-gfs-cat" onclick="updateButtons(this)">200mb</button>
-    </div>
+        <fieldset class="gfs-products" id="gfs-hours">
+            <legend>Forecast hour</legend>
+            {% for hr in hours %}
+            <button type="button" value="{{ hr }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ hr }}</button>
+            {% endfor %}
+        </fieldset>
 
-    <!-- Hour buttons -->
-    <div class="mb-1">
-        <p class="section-subheading">Select forecast hour</p>
-    </div>
-    <div class="gfs-hour-buttons" id="wx-buttons">
-        {% for hr in hours %}
-            <button type="button" class="sfc--mslp_thickness_precip btn btn-sm btn-gfs-hour btn-success"
-                    onclick="updateImageButton(this)">{{ hr }}</button>
-        {% endfor %}
-    </div>
-
-    <!-- Weather image -->
-    <div class="wx-image-container">
-        <p class="mb-2 text-muted" style="font-size:0.8rem;">
-            <i class="fa-solid fa-hand-pointer me-1"></i>Click to enlarge &mdash; on mobile, rotate for a better view
-        </p>
-        <img id="weatherImage" class="img-fluid" src="" onclick="toggleSize()"
-             onerror="this.src='{{ url_for('static', filename='images/img_not_exist.png') }}'; return false;">
-    </div>
-
+        <p class="weather-muted" id="gfs-status" role="status"></p>
+        <a class="gfs-image" target="_blank" rel="noopener" hidden>
+            <img alt="">
+        </a>
+    </section>
+    {% endif %}
 </div>
+{% endblock %}
 
+{% block scripts %}
+{% if bucket %}
 <script>
-    const button_name_to_s3_folder = {
-        "Surface": "sfc--mslp_thickness_precip",
-        "850mb": "850mb--height_wind",
-        "700mb": "700mb--height_wind",
-        "500mb": "500mb--height_wind",
-        "300mb": "300mb--height_wind",
-        "200mb": "200mb--height_wind",
-        "850mb-DP": "850mb--dewpoint",
-        "850mb-RH": "850mb--rh_wind",
-        "500mb-Vort": "500mb--height_vorticity"
-    };
+    async function loadArchive() {
+        const response = await fetch({{ url_for('project.models_latest_run') | tojson }}, {cache: 'no-store'});
+        if (!response.ok) return;
+        const {latest_date, latest_run} = await response.json();
+        if (!latest_date || !latest_run) return;
 
-    let latest_date = null;
-    let latest_run = null;
+        const bucket = {{ bucket | tojson }};
+        const root = `https://${bucket}.s3.amazonaws.com/gfs_images/${latest_date}/${latest_run}`;
+        const archive = document.getElementById('gfs-archive');
+        const products = document.getElementById('gfs-products');
+        const hours = document.getElementById('gfs-hours');
+        const status = document.getElementById('gfs-status');
+        const link = archive.querySelector('.gfs-image');
+        const image = link.querySelector('img');
 
-    async function updateImage(hour, class_name) {
-        const bucket = '{{ bucket }}';
-        const level = class_name.split('--')[0];
-        const plot_type = class_name.split('--')[1];
-        const url = `https://${bucket}.s3.amazonaws.com/gfs_images/${latest_date}/${latest_run}/${level}/${plot_type}/${hour}_hour.png`;
-        document.getElementById("weatherImage").src = url;
-        document.querySelectorAll("#wx-buttons button").forEach(button => {
-            const isActive = button.innerText === hour;
-            button.className = class_name + " btn btn-sm btn-gfs-hour " + (isActive ? "btn-secondary" : "btn-success");
-        });
-    }
+        image.onload = () => {
+            status.textContent = 'Select the map to open it at full size.';
+            link.hidden = false;
+        };
+        image.onerror = () => {
+            status.textContent = 'This map is unavailable. Try another product or forecast hour.';
+        };
 
-    async function fetchLatestRun() {
-        try {
-            const url = `/project/api/models_latest_run?t=${new Date().getTime()}`;
-            const response = await fetch(url, { cache: "no-store" });
-            const latestRunData = await response.json();
-            latest_date = latestRunData.latest_date;
-            latest_run = latestRunData.latest_run;
-        } catch (error) {
-            console.error("Error fetching latest run:", error);
+        function updateImage() {
+            const product = products.querySelector('[aria-pressed="true"]');
+            const hour = hours.querySelector('[aria-pressed="true"]').value;
+            link.hidden = true;
+            status.textContent = 'Loading map…';
+            image.alt = `GFS ${product.textContent}, forecast hour ${hour} for the ${latest_date} ${latest_run}Z run`;
+            link.href = image.src = `${root}/${product.value}/${hour}_hour.png`;
         }
-    }
 
-    window.onload = async function () {
-        await fetchLatestRun();
-        const button = document.querySelectorAll("#wx-buttons button")[0];
-        const class_name = button.className.split(" ")[0];
-        const hour = button.innerText;
-        updateImage(hour, class_name);
-    };
-
-    function updateImageButton(element) {
-        const hour = element.innerText;
-        const class_name = element.className.split(" ")[0];
-        updateImage(hour, class_name);
-    }
-
-    function updateButtons(element) {
-        const plot_type = element.innerText;
-        const class_name = button_name_to_s3_folder[plot_type];
-        updateImage("000", class_name);
-        document.querySelectorAll("#wx-buttons-cat button").forEach(button => {
-            if (button.innerText !== element.innerText) {
-                button.className = "btn btn-gfs-cat";
-                button.classList.remove("active-cat");
-            } else {
-                button.className = "btn btn-gfs-cat active-cat";
-            }
-        });
-    }
-
-    let img_enlarged = false;
-    function toggleSize() {
-        const img = document.getElementById("weatherImage");
-        if (!img_enlarged) {
-            img.style.maxWidth = "105%";
-            img.style.transition = "max-width 0.4s ease";
-            img_enlarged = true;
-        } else {
-            img.style.maxWidth = "100%";
-            img.style.transition = "max-width 0.4s ease";
-            img_enlarged = false;
+        function select(group, active) {
+            group.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', button === active));
         }
+
+        archive.addEventListener('click', event => {
+            const button = event.target.closest('button');
+            if (!button) return;
+            const group = button.closest('fieldset');
+            select(group, button);
+            if (group === products) select(hours, hours.querySelector('button'));
+            updateImage();
+        });
+        archive.hidden = false;
+        updateImage();
     }
+
+    // The service has been retired. Show controls only when a stored run is available.
+    loadArchive().catch(() => {
+        document.getElementById('gfs-archive').hidden = true;
+    });
 </script>
+{% endif %}
 {% endblock %}
