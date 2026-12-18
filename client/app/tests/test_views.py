@@ -49,16 +49,20 @@ def test_agentscoop_blog_view(client):
     assert response.status_code == 200
     assert 'href="/agentscoop/" aria-current="page"' in response.text
     assert "https://github.com/bvmcode/agentscoop_cli" in response.text
-    assert "uv run agentscoop run agent.py --build 1842" in response.text
-    assert "agentscoop run --metadata-only agent.py" in response.text
+    assert "Real-time terminal observability for AI agent development." in response.text
+    assert "<code>agentscoop run agent.py</code>" in response.text
     assert "from agentscoop import trace" in response.text
+    assert "with trace():\n    result = agent.invoke(inputs)" in response.text
+    assert "agentscoop run --metadata-only agent.py" in response.text
+
+
+def test_agentscoop_trace_example(client):
+    response = client.get("/agentscoop/")
     assert "Illustrative trace" in response.text
     assert "read_ci_log" in response.text and "build_id=latest" in response.text
     assert "Build #1843 passed" in response.text
-    assert 'fetch.assert_called_once_with("1842")' in response.text
-    assert "ModuleNotFoundError" in response.text
     assert 'href="/static/examples/agent.py" download' in response.text
-    assert "agent.py --build 1842 --fixed" in response.text
+    assert "uv run agentscoop run agent.py --build 1842 --fixed" in response.text
     assert client.get("/static/examples/agent.py").status_code == 200
 
 
@@ -71,7 +75,10 @@ def test_hermes_blog_view(client):
     assert response.status_code == 200
     assert "<title>My Hermes Agent | The Python Geek</title>" in response.text
     assert "Hermes Setup" not in response.text
-    assert b"How AI News gets onto the site." in response.data
+    assert "How AI News gets onto the site" in response.text
+    assert 'src="/static/images/hermes.webp"' in response.text
+    assert client.get("/static/images/hermes.webp").mimetype == "image/webp"
+    assert 'href="#architecture"' in response.text and 'id="architecture"' in response.text
     assert b'href="/hermes/"' in response.data
 
 

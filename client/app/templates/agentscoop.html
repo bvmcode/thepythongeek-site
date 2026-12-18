@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}AgentScoop | Debugging LangChain agents in the terminal | The Python Geek{% endblock %}
+{% block title %}AgentScoop — Real-time terminal observability for AI agent development | The Python Geek{% endblock %}
 {% block styles %}
-<meta name="description" content="Debug a LangChain agent with AgentScoop. Trace a wrong tool argument, test the fix, and see where each run spends its time.">
+<meta name="description" content="Build and debug LangChain agents with AgentScoop, a local Python library and CLI. Watch tool calls, model responses, token usage, and timing in your terminal.">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/article.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/agentscoop.css') }}">
 {% endblock %}
@@ -22,16 +22,12 @@
 <article class="hb-article scoop" id="agentscoop-top" aria-labelledby="agentscoop-title">
     <header class="hb-hero">
         <div>
-            <p class="eyebrow"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Python CLI / LangChain</p>
+            <p class="eyebrow"><i class="fa-solid fa-terminal" aria-hidden="true"></i> LangChain / Python library &amp; CLI</p>
             <h1 id="agentscoop-title">Agent<span>Scoop</span></h1>
-            <p class="hb-deck">
-                I built AgentScoop to debug LangChain agents in my terminal.
-                One command shows me each tool call, its arguments, the result,
-                and where the time went.
-            </p>
+            <p class="hb-deck">Real-time terminal observability for AI agent development.</p>
             <p class="hb-meta">
                 <span>By Barry Martin</span>
-                <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 3 min read</span>
+                <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 2 min read</span>
                 <a href="{{ repo }}"><i class="fa-brands fa-github" aria-hidden="true"></i> View on GitHub</a>
             </p>
         </div>
@@ -45,10 +41,10 @@
         <nav class="hb-toc" aria-label="Article contents">
             <p class="eyebrow">In this post</p>
             <ol>
-                <li><a href="#debugging">01 · Spot the wrong build</a></li>
-                <li><a href="#fix">02 · Fix and test the tool</a></li>
-                <li><a href="#timing">03 · Find the delay</a></li>
-                <li><a href="#quickstart">04 · Trace your own agent</a></li>
+                <li><a href="#quickstart">01 · Why I built it</a></li>
+                <li><a href="#debugging">02 · Reading a trace</a></li>
+                <li><a href="#timing">03 · Tracking down delays</a></li>
+                <li><a href="#setup">04 · Try it on your agent</a></li>
             </ol>
             <p class="hb-toc-extra">
                 <a href="#run-example">Run the example ↓</a><br>
@@ -58,40 +54,69 @@
         </nav>
 
         <div class="hb-body">
-            <section id="debugging">
-                <h2>Why did the agent say a failed build passed?</h2>
+            <section id="quickstart">
+                <h2>Why I built AgentScoop</h2>
                 <p>
-                    Imagine your continuous integration (CI) dashboard shows a failure on
-                    <strong>build #1842</strong>. You ask your LangChain agent to explain it.
-                    The agent says all 86 tests passed. Before changing the prompt, I’d check
-                    which log the agent read.
+                    When I’m working on a LangChain agent, I’ll ask it a question, tweak
+                    a tool description, and ask again. The answer might be identical both
+                    times. What I want to know is whether it still took three trips to the
+                    database to get there.
                 </p>
                 <p>
-                    I put <code>agentscoop run</code> in front of my script and keep the same
-                    <code>--build</code> argument. AgentScoop listens to LangChain callbacks,
-                    so I can follow the run without adding print statements to every tool.
+                    I wrote AgentScoop to watch those calls in real time, right in my terminal.
+                    Once I’ve <a href="#setup">installed the Python library</a>, I can use its CLI
+                    to trace an existing script without changing a line of code.
+                </p>
+                {% call snippet() %}
+agentscoop run agent.py
+                {% endcall %}
+                <p>
+                    As the agent runs, I can preview the prompt, see which tools the model
+                    picks, and watch the answer stream in. Each tool call shows the arguments
+                    and the result, or the error if it failed.
+                </p>
+                <p>
+                    Inside a larger app, I usually just wrap the call I’m debugging in
+                    <code>trace()</code>.
+                </p>
+                {% call snippet('Python') %}
+from agentscoop import trace
+
+with trace():
+    result = agent.invoke(inputs)
+                {% endcall %}
+                <p>
+                    Both approaches work with local and cloud-hosted models. AgentScoop runs
+                    locally, so you don’t need a dashboard, a cloud account, or a server for
+                    tracing. If you use a cloud model, you’ll still need your usual credentials.
+                </p>
+            </section>
+
+            <section id="debugging">
+                <h2>The case of the passing build</h2>
+                <p>
+                    In this <a href="#run-example">example</a>, I ask an agent why build #1842
+                    failed. It tells me all 86 tests passed. Hit <strong>Replay</strong> and
+                    watch what happens to the build number.
                 </p>
 
                 {% include "_agentscoop_trace.html" %}
 
                 <p>
-                    The clue is on the <strong>Tool</strong> line. The model passed
-                    <code>build_id=latest</code> to <code>read_ci_log</code>. A newer build,
-                    <strong>#1843</strong>, had already passed. The tool successfully fetched
-                    that log, and the model accurately summarized the wrong build.
+                    See <code>build_id=latest</code>? By the time the tool ran,
+                    <strong>#1843</strong> was the latest build. That one really did pass.
                 </p>
-                <p>
-                    If the tool had received <code>1842</code> and returned <code>1843</code>,
-                    I’d check the CI client and its cache. If both IDs matched, I’d check
-                    whether the failure was in the text the model received.
+                <p id="fix">
+                    My first instinct would be to make the prompt more specific. But my Python
+                    script already has the build number. In the fixed version, I pass it in
+                    when I create the tool. Now the model can only ask for that build’s log.
                 </p>
                 <details class="run-example" id="run-example">
                     <summary>Run the example locally</summary>
                     <p>
-                        The example uses a local test model and two sample CI logs.
-                        You can reproduce the bug without an API key or a CI account.
-                        With Git and <a href="https://docs.astral.sh/uv/">uv</a> installed,
-                        start with a copy of AgentScoop.
+                        This example uses a test model and two sample build logs.
+                        You can run it without an API key or a CI account.
+                        Start by cloning AgentScoop.
                     </p>
                     {% call snippet() %}
 git clone {{ repo }}.git
@@ -99,134 +124,62 @@ cd agentscoop_cli
                     {% endcall %}
                     <p>
                         <a href="{{ url_for('static', filename='examples/agent.py') }}" download>Download agent.py</a>
-                        into the <code>agentscoop_cli</code> folder. Run it with the CLI and
-                        watch which build ID appears on the tool line.
+                        into the <code>agentscoop_cli</code> folder. Use
+                        <a href="https://docs.astral.sh/uv/">uv</a> to run both versions.
                     </p>
                     {% call snippet() %}
 uv run agentscoop run agent.py --build 1842
+uv run agentscoop run agent.py --build 1842 --fixed
                     {% endcall %}
+                    <p>
+                        With <code>--fixed</code>, the script looks up #1842. This time you’ll
+                        see that pytest couldn’t import <code>httpx</code> while collecting tests.
+                    </p>
                 </details>
             </section>
 
-            <section id="fix">
-                <h2>Bind the build ID in Python</h2>
-                <p>
-                    The script already knows the build ID. I’d give the agent a tool with
-                    no arguments and capture that ID when I create it. Here, the CI client’s
-                    <code>fetch_build</code> function returns a dictionary with the build ID and log.
-                </p>
-                {% call snippet('Python') %}
-from langchain_core.tools import tool
-
-def log_tool_for(build_id: str, fetch_build):
-    @tool
-    def read_ci_log() -&gt; str:
-        """Read the CI log for the requested build."""
-        build = fetch_build(build_id)
-        if str(build["id"]) != build_id:
-            raise ValueError(f"Expected #{build_id}, got #{build['id']}")
-        return f"Build #{build_id}\n{build['log']}"
-
-    return read_ci_log
-                {% endcall %}
-                <p>
-                    In the example, <code>log_tool_for(args.build, fetch_build)</code> replaces
-                    the original tool. The model still decides when to read the log.
-                    Python selects the build and checks the ID in the response.
-                </p>
-                <h3>Test the lookup without calling a model</h3>
-                <p>
-                    Run this after the function above. The last assertion catches a regression
-                    to <code>latest</code> even if the mock returns a convincing log.
-                </p>
-                {% call snippet('Python') %}
-from unittest.mock import Mock
-
-fetch = Mock(return_value={
-    "id": "1842",
-    "log": "ModuleNotFoundError: No module named 'httpx'",
-})
-read_ci_log = log_tool_for("1842", fetch)
-assert "httpx" in read_ci_log.invoke({})
-fetch.assert_called_once_with("1842")
-                {% endcall %}
-                <p>
-                    The <a href="#run-example">sample script</a> includes both versions.
-                    Add <code>--fixed</code> to rerun the same request with the new tool.
-                    That flag belongs to the script.
-                </p>
-                {% call snippet() %}
-uv run agentscoop run agent.py --build 1842 --fixed
-                {% endcall %}
-                <p>
-                    In this example, the tool result should now start with <code>Build #1842</code>
-                    and show <code>ModuleNotFoundError: No module named 'httpx'</code>.
-                    I’d check whether the CI job installed the test dependencies before
-                    pytest started collecting tests.
-                </p>
-            </section>
-
             <section id="timing">
-                <h2>Where did the 2.40 seconds go?</h2>
+                <h2>Where did the time go?</h2>
                 <p>
-                    In the <a href="#trace">original trace</a>, the CI lookup took just
-                    <strong>180 ms</strong>. The two model calls took <strong>2.22 seconds</strong>
-                    combined. The final answer alone took 1.50 seconds.
+                    Take another look at the <a href="#trace">trace</a>. Reading the build log
+                    took 180 ms. The two model calls took 2.22 seconds between them. Speeding up
+                    the lookup wouldn’t buy me much here.
                 </p>
                 <p>
-                    The sample uses fixed delays. With a real model and a long build log,
-                    I’d try sending just the failure and its traceback. Then I’d rerun the
-                    same build a few times and compare the final call’s duration, token count,
-                    and diagnosis. AgentScoop shows token counts when the model reports them.
+                    Those delays are simulated. With a real model and a few thousand lines
+                    of build output, I’d try sending just the traceback. Then I’d ask the
+                    same question again. Did I still get a useful diagnosis? How much faster
+                    was it? If the model reports token usage, I can compare that too.
                 </p>
             </section>
 
-            <section id="quickstart">
-                <h2>Trace your own agent</h2>
+            <section id="setup">
+                <h2>Try it on your own agent</h2>
                 <p>
-                    Install <code>agentscoop-cli</code> in your agent’s Python environment.
-                    It supports Python 3.10+ and LangChain Core 1.x. If your
-                    <a href="https://docs.astral.sh/uv/">uv</a> project and the AgentScoop
-                    checkout are side by side, run this from your project directory.
+                    Install <code>agentscoop-cli</code> in the same Python environment as your agent.
+                    It supports Python 3.10+ and LangChain Core 1.x. If you use
+                    <a href="https://docs.astral.sh/uv/">uv</a>, clone the
+                    <a href="{{ repo }}">repository</a> alongside your project and run these
+                    commands from your project directory.
                 </p>
                 {% call snippet() %}
 uv add --dev ../agentscoop_cli
-                {% endcall %}
-                <p>
-                    Replace <code>agent.py</code> with your script. Put AgentScoop options
-                    before the filename and your script’s arguments after it. For a module,
-                    use <code>agentscoop run -m my_package.agent</code>.
-                </p>
-                {% call snippet() %}
 uv run agentscoop run agent.py
                 {% endcall %}
-
-                <h3>Save the answer and watch the trace</h3>
                 <p>
-                    AgentScoop writes to <code>stderr</code>. Redirect your script’s
-                    <code>stdout</code> to save its output while the trace stays in the terminal.
+                    I like to save the answers from a few runs so I can compare them later.
+                    AgentScoop writes to <code>stderr</code>, so I can redirect my script’s
+                    output to a file and still watch the timings in my terminal.
                 </p>
                 {% call snippet() %}
 uv run agentscoop run --metadata-only agent.py &gt; result.txt
                 {% endcall %}
                 <p>
                     Try <strong>Metadata only</strong> in the <a href="#trace">replay</a>.
-                    You can still spot a slow call, but the trace hides inputs, outputs,
-                    streamed text and error messages. Your script can still print sensitive
-                    data. I use sanitized logs when I need to inspect argument values.
+                    It keeps names, timings, counts, and error types visible while hiding inputs,
+                    outputs, and error messages from the trace. Your script still controls
+                    what it prints to <code>result.txt</code>.
                 </p>
-
-                <h3>Trace one call inside a larger app</h3>
-                <p>
-                    For a single request in a running service, I use the Python API in place
-                    of the CLI. This limits each value preview to 120 characters.
-                </p>
-                {% call snippet('Python') %}
-from agentscoop import trace
-
-with trace(max_chars=120):
-    result = agent.invoke(inputs)
-                {% endcall %}
             </section>
         </div>
     </div>

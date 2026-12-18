@@ -173,7 +173,6 @@
 }
 
 .hb-body pre,
-.hb-diagram-scroll,
 .hb-table-scroll {
     overflow-x: auto;
     border: 1px solid var(--border);
@@ -202,11 +201,22 @@
     color: inherit;
 }
 
-.hb-diagram-scroll img {
+.hb-diagram {
+    display: block;
+    background: #10101e;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.hb-diagram img {
     display: block;
     width: 100%;
-    min-width: 650px;
     height: auto;
+    margin: auto;
+}
+
+@media (max-width: 740px), (min-width: 901px) and (max-width: 1080px) {
+    .hb-diagram img { max-width: 440px; }
 }
 
 .hb-flow {
@@ -321,7 +331,7 @@
         break-inside: avoid;
     }
 
-    .hb-diagram-scroll img, .hb-article table {
+    .hb-article table {
         min-width: 0;
     }
 }
