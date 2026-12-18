@@ -1,0 +1,43 @@
+<figure id="trace" aria-labelledby="trace-caption">
+    <div class="trace-window">
+        <div class="trace-toolbar">
+            <span class="trace-command"><span aria-hidden="true">$</span> agentscoop run<span class="trace-redacted"> --metadata-only</span> agent.py --build 1842</span>
+            <div class="trace-controls">
+                <label><input type="checkbox" id="metadata-only" aria-controls="trace-log"> Metadata only</label>
+                <button type="button" id="replay" aria-controls="trace-log" hidden>
+                    <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
+                    <span>Replay</span>
+                </button>
+            </div>
+        </div>
+        <ol id="trace-log" class="trace-log">
+            <li>
+                <strong>Chain</strong> ci_triage
+                <div class="trace-payload">Why did build #1842 fail?</div>
+            </li>
+            {% for kind, name, detail, result, duration, ms in [
+                ('Model', 'build-assistant', '1 message', 'Calling read_ci_log', '96 tokens · 720 ms', 720),
+                ('Tool', 'read_ci_log', 'build_id=latest', 'Build #1843 passed. 86 tests passed.', '180 ms', 180),
+                ('Model', 'build-assistant', '3 messages', 'The build passed. All 86 tests are green.', '128 tokens · 1.50 s', 1500)
+            ] %}
+            <li class="trace-{{ kind | lower }}" data-ms="{{ ms }}">
+                <strong>{{ kind }}</strong> {{ name }}
+                <span class="trace-detail{% if kind == 'Tool' %} trace-payload{% endif %}"> · {{ detail }}</span>
+                <div class="trace-result">
+                    <span class="trace-payload">{{ result }}</span>
+                    <span class="trace-redacted">Done</span>
+                    <span class="trace-time">{{ duration }}</span>
+                </div>
+            </li>
+            {% endfor %}
+            <li class="trace-summary">
+                <strong>Done</strong>
+                <span>2 model calls · 1 tool · 224 tokens</span>
+                <span class="trace-time">2.40 s</span>
+            </li>
+        </ol>
+    </div>
+    <figcaption id="trace-caption">
+        Illustrative trace of a CI debugging session. The logs, timings and token counts are simulated.
+    </figcaption>
+</figure>

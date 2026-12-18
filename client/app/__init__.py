@@ -19,7 +19,7 @@ def create_app():
     CORS(app)
     # cache.init_app(app)
 
-    from app.courses.views import courses_bp
+    from app.agentscoop.views import agentscoop_bp
     from app.hermes.views import ai_news_bp, hermes_bp
     from app.home.views import home_bp
     from app.project.views import project_bp
@@ -27,7 +27,7 @@ def create_app():
     from app.stormy_ai.views import stormy_ai_bp
 
     app.register_blueprint(home_bp)
-    app.register_blueprint(courses_bp)
+    app.register_blueprint(agentscoop_bp)
     app.register_blueprint(project_bp)
     app.register_blueprint(resume_bp)
     app.register_blueprint(stormy_ai_bp)

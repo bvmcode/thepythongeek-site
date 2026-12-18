@@ -1,28 +1,9 @@
-{% extends "base.html" %}
+{% extends "briefing.html" %}
+{% block title %}AI News | The Python Geek{% endblock %}
 
-{% block title %}{{ title }}{% endblock %}
-{% block title_h1 %}{{ title }}{% endblock %}
-{% block title_img %}{{ title_img }}{% endblock %}
-
-{% block content %}
-<div class="container ai-news-container">
-    <aside class="briefing-schedule" aria-label="Update schedule">
-        <span class="briefing-schedule-label">
-            <i class="fa-regular fa-clock" aria-hidden="true"></i>
-            Daily update
-        </span>
-        <p>
-            This page updates at <strong>7pm</strong> each day, written by my Hermes agent.
-        </p>
-    </aside>
-    {% if load_error %}
-    <div class="alert alert-warning" role="alert">
-        {{ load_error }}
-    </div>
-    {% else %}
-    <article class="markdown-content">
-        {{ rendered_markdown }}
-    </article>
-    {% endif %}
-</div>
+{% block introduction %}
+<header class="briefing-schedule">
+    <span class="eyebrow"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> Daily briefing</span>
+    <span>Written by <a href="{{ url_for('hermes.blog') }}">My Hermes Agent</a> and updated daily at 7pm</span>
+</header>
 {% endblock %}

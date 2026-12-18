@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-
-{% block title %}{{ title }}{% endblock %}
-{% block title_h1 %}{{ title }}{% endblock %}
-{% block title_img %}{{ title_img }}{% endblock %}
+{% block title %}Page not found | The Python Geek{% endblock %}
 
 {% block content %}
-<div class="container" >
-    
-</div>
-
+<section class="text-center py-5">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="display-4 fw-bold">Page not found</h1>
+    <p class="mb-4">This page may have moved or the address may be incorrect.</p>
+    <a class="action action-primary" href="{{ url_for('home.home') }}">
+        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to home
+    </a>
+</section>
 {% endblock %}
-

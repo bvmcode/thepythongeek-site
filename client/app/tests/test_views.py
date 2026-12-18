@@ -1,11 +1,42 @@
 def test_home_view(client):
     response = client.get("/")
     assert response.status_code == 200
+    assert b"Barry" in response.data and b"Martin" in response.data
+    assert b'href="mailto:bvmcode@thepythongeek.com"' in response.data
+    for path in ["/resume/", "/agentscoop/", "/hermes/", "/ai-news/", "/stormy-ai/about/"]:
+        assert f'href="{path}"' in response.text
+    assert "My Hermes Agent" in response.text
+    assert "Courses" not in response.text
+    assert "/courses/" not in response.text
+    assert "plotly" not in response.text.lower()
+
+
+def test_home_studio_animation(client):
+    html = client.get("/").text
+    video = html.split('<video id="studio"', 1)[1].split(">", 1)[0]
+    assert 'poster="/static/images/studio.webp"' in video
+    assert 'src="/static/images/studio.mp4"' in video
+    assert 'preload="none"' in video
+    assert all(attr in video.split() for attr in ("muted", "loop", "playsinline"))
+    assert "autoplay" not in video
+    assert 'aria-controls="studio" aria-label="Play studio animation" hidden' in html
+    assert 'src="/static/js/studio.js"' in html
+    assert client.get("/static/images/studio.webp").mimetype == "image/webp"
+    assert client.get("/static/js/studio.js").status_code == 200
+
+
+def test_studio_video_supports_range_requests(client):
+    response = client.get("/static/images/studio.mp4", headers={"Range": "bytes=0-15"})
+    assert response.status_code == 206
+    assert response.mimetype == "video/mp4"
+    assert response.data[4:8] == b"ftyp"
 
 
 def test_resume_view(client):
     response = client.get("/resume/")
     assert response.status_code == 200
+    assert b'href="/static/barry_martin_resume.pdf"' in response.data
+    assert client.get("/static/barry_martin_resume.pdf").mimetype == "application/pdf"
 
 
 def test_project_view(client):
@@ -13,27 +44,33 @@ def test_project_view(client):
     assert response.status_code == 200
 
 
-def test_courses_view(client):
-    response = client.get("/courses/")
+def test_agentscoop_blog_view(client):
+    response = client.get("/agentscoop/")
     assert response.status_code == 200
-    assert b"Rust for Python Data Engineers" in response.data
-    assert b"The Architecture of Large Language Models" in response.data
-    assert b"Claude Code" in response.data
-    assert b"Fable 5.2" in response.data
-    assert b"gpt-audio-1.5" in response.data
-    assert b"Kokoro-82M" in response.data
-    assert b"playlist?list=PLN5Ow_jC4Amk" in response.data
-    assert b"playlist?list=PLNUPhIayvx0c" in response.data
-    assert b"github.com/bvmcode/Rust-for-Python-Data-Engineers" in response.data
-    assert b"The-Architecture-of-Large-Language-Models" in response.data
-    assert b"<details" in response.data
-    assert b"Why Rust?" in response.data
-    assert b"Build a Tiny GPT From Scratch" in response.data
+    assert 'href="/agentscoop/" aria-current="page"' in response.text
+    assert "https://github.com/bvmcode/agentscoop_cli" in response.text
+    assert "uv run agentscoop run agent.py --build 1842" in response.text
+    assert "agentscoop run --metadata-only agent.py" in response.text
+    assert "from agentscoop import trace" in response.text
+    assert "Illustrative trace" in response.text
+    assert "read_ci_log" in response.text and "build_id=latest" in response.text
+    assert "Build #1843 passed" in response.text
+    assert 'fetch.assert_called_once_with("1842")' in response.text
+    assert "ModuleNotFoundError" in response.text
+    assert 'href="/static/examples/agent.py" download' in response.text
+    assert "agent.py --build 1842 --fixed" in response.text
+    assert client.get("/static/examples/agent.py").status_code == 200
+
+
+def test_courses_removed(client):
+    assert client.get("/courses/").status_code == 404
 
 
 def test_hermes_blog_view(client):
     response = client.get("/hermes/")
     assert response.status_code == 200
+    assert "<title>My Hermes Agent | The Python Geek</title>" in response.text
+    assert "Hermes Setup" not in response.text
     assert b"How AI News gets onto the site." in response.data
     assert b'href="/hermes/"' in response.data
 
@@ -41,3 +78,5 @@ def test_hermes_blog_view(client):
 def test_404_view(client):
     response = client.get("/blah/")
     assert response.status_code == 404
+    assert b"Page not found" in response.data
+    assert b'href="/"' in response.data

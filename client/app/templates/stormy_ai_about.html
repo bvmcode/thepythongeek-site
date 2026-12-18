@@ -1,23 +1,55 @@
 {% extends "base.html" %}
 
-{% block title %}{{ title }}{% endblock %}
-{% block title_h1 %}{{ title }}{% endblock %}
-{% block title_img %}{{ title_img }}{% endblock %}
+{% block title %}How Stormy AI works | The Python Geek{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/weather.css') }}">
+{% endblock %}
 
 {% block content %}
 <article class="technical-blog">
-    <div class="container technical-blog-container">
+    <div>
         <header class="technical-intro">
-            <p class="technical-label">Project deep dive</p>
-            <h2>How Stormy AI turns raw weather data into a scheduled briefing</h2>
+            <p class="eyebrow">
+                <a href="{{ url_for('stormy_ai.latest') }}">Stormy AI</a> /
+                <a href="{{ url_for('stormy_ai.about') }}" aria-current="page">Project deep dive</a>
+            </p>
+            <h1>How Stormy AI turns raw weather data into a scheduled briefing</h1>
             <p class="technical-summary">
+                I built Stormy AI to compare observations with model forecasts for my hometown of Atco, NJ.
+                The agent turns weather data into an illustrated report and publishes it to Amazon S3.
+            </p>
+            <div class="technical-actions">
+                <a class="action action-primary" href="https://github.com/bvmcode/stormy_ai"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-github" aria-hidden="true"></i> bvmcode/stormy_ai
+                </a>
+                <a class="action action-secondary" href="{{ url_for('stormy_ai.latest') }}">
+                    View the generated briefing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+        </header>
+
+        <nav class="article-toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <a href="#overview">Overview</a>
+            <a href="#architecture">AWS architecture</a>
+            <a href="#delivery">CI/CD and Makefile</a>
+            <a href="#code">Code walkthrough</a>
+            <a href="#tools">Weather tools</a>
+            <a href="#diagnostics">Diagnostics</a>
+            <a href="#publishing">Publishing</a>
+            <a href="#models">Model selection</a>
+        </nav>
+
+        <section id="overview" class="technical-section">
+            <h2>How the briefing comes together</h2>
+            <p>
                 Hello, my name is Barry Martin, Lead Data Engineer at Zelis and creator of Stormy AI.
-                Stormy AI is a Python and LangGraph weather agent. It binds thirteen LangChain tools: an Open-Meteo geocoder
+                Stormy AI is a Python and LangGraph weather agent. Its thirteen LangChain tools include an Open-Meteo geocoder
                 and twelve weather tools backed by public NOAA and model archives, with no weather API keys required. The
                 scheduled deployment currently uses <code>Atco, NJ 08004</code> as its configurable default location. Stormy AI
-                combines observations and
-                numerical guidance in a deterministic diagnostic layer, asks a configurable language model to write the report,
-                and publishes the Markdown and supporting graphics to Amazon S3.
+                combines observations and numerical guidance in a deterministic diagnostic layer, asks a configurable language
+                model to write the report, and publishes the Markdown and supporting graphics to Amazon S3.
             </p>
             <p>
                 The maps and plots in the briefing are not screenshots copied from NOAA. Stormy AI's deterministic Python tools
@@ -40,30 +72,10 @@
                 code, model choice, delivery pipeline, and AWS resources configured to run the project fourteen times per day.
                 The sections below describe how those pieces fit together.
             </p>
-            <div class="technical-actions">
-                <a class="technical-btn primary" href="https://github.com/bvmcode/stormy_ai"
-                   target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github" aria-hidden="true"></i> bvmcode/stormy_ai
-                </a>
-                <a class="technical-btn secondary" href="{{ url_for('stormy_ai.latest') }}">
-                    View the generated briefing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                </a>
-            </div>
-        </header>
-
-        <nav class="article-toc" aria-label="On this page">
-            <strong>On this page</strong>
-            <a href="#architecture">AWS architecture</a>
-            <a href="#delivery">CI/CD and Makefile</a>
-            <a href="#code">Code walkthrough</a>
-            <a href="#tools">Weather tools</a>
-            <a href="#diagnostics">Diagnostics</a>
-            <a href="#publishing">Publishing</a>
-            <a href="#models">Model selection</a>
-        </nav>
+        </section>
 
         <section id="architecture" class="technical-section">
-            <p class="technical-label">Architecture and infrastructure</p>
+            <p class="eyebrow">Architecture and infrastructure</p>
             <h2>A scheduled batch job, not a continuously running service</h2>
             <p>
                 Stormy AI only needs compute while it is building a briefing. EventBridge Scheduler launches one ECS Fargate
@@ -124,7 +136,7 @@
         </section>
 
         <section id="delivery" class="technical-section">
-            <p class="technical-label">Continuous integration and delivery</p>
+            <p class="eyebrow">Continuous integration and delivery</p>
             <h2>Validate every branch; deploy only from main</h2>
             <p>
                 Stormy AI uses two push-triggered GitHub Actions workflows with different responsibilities and permissions.
@@ -225,7 +237,7 @@
         </section>
 
         <section id="code" class="technical-section">
-            <p class="technical-label">Code walkthrough</p>
+            <p class="eyebrow">Code walkthrough</p>
             <h2>The LangGraph state machine</h2>
             <p>
                 The entry point in <code>main.py</code> passes a location to <code>run_briefing()</code>. That function constructs a
@@ -322,7 +334,7 @@
         </section>
 
         <section id="tools" class="technical-section">
-            <p class="technical-label">Tool implementation</p>
+            <p class="eyebrow">Tool implementation</p>
             <h2>The thirteen tools and what their code actually does</h2>
             <p>
                 The tools are not thin wrappers around one commercial weather endpoint. They acquire several public datasets,
@@ -501,7 +513,7 @@
         </section>
 
         <section id="diagnostics" class="technical-section">
-            <p class="technical-label">Deterministic meteorology</p>
+            <p class="eyebrow">Deterministic meteorology</p>
             <h2>Why some conclusions stay outside the language model</h2>
             <p>
                 Radar reflectivity alone cannot establish surface precipitation type. A model flag alone cannot prove anything is
@@ -563,7 +575,7 @@
         </section>
 
         <section id="publishing" class="technical-section">
-            <p class="technical-label">Briefing assembly and publishing</p>
+            <p class="eyebrow">Briefing assembly and publishing</p>
             <h2>The LLM output is not written directly to disk</h2>
             <p>
                 The final AI message first passes through deterministic post-processing in <code>briefing.py</code>.
@@ -601,7 +613,7 @@ s3://stormy-ai-files/latest.txt  →  newest briefing S3 URI</code></pre>
         </section>
 
         <section id="models" class="technical-section">
-            <p class="technical-label">Language-model selection</p>
+            <p class="eyebrow">Language-model selection</p>
             <h2>Choosing the model for a long, tool-heavy weather run</h2>
             <p>
                 Model selection for Stormy AI is less about finding the model with the most creative prose and more about finding
@@ -704,7 +716,7 @@ s3://stormy-ai-files/latest.txt  →  newest briefing S3 URI</code></pre>
                 The repository includes the complete Python package, Terraform, GitHub Actions workflows, Makefile, tool-level
                 documentation, tests, Docker image, example output, and generated weather graphics.
             </p>
-            <a class="technical-btn primary" href="https://github.com/bvmcode/stormy_ai"
+            <a class="action action-primary" href="https://github.com/bvmcode/stormy_ai"
                target="_blank" rel="noopener noreferrer">
                 <i class="fa-brands fa-github" aria-hidden="true"></i> Visit bvmcode/stormy_ai
             </a>

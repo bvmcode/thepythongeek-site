@@ -1,0 +1,100 @@
+.briefing {
+    max-width: 880px;
+    margin-inline: auto;
+    color: #cdccdb;
+    line-height: 1.8;
+    font-size: clamp(1rem, 1.35vw, 1.1rem);
+    overflow-wrap: anywhere;
+}
+
+.briefing-schedule {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.4rem;
+    font-size: .94rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.briefing-schedule .eyebrow { margin: 0; }
+.briefing-schedule i { margin-right: .4rem; }
+
+.briefing-intro {
+    padding: 1rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+}
+
+.briefing-intro summary { font-weight: 600; color: var(--primary); }
+.briefing-intro p { margin: 1rem 0 0; }
+
+.briefing :is(h1, h2, h3, h4) {
+    color: var(--text);
+    font: 700 1.35rem/1.26 var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -.025em;
+    margin: 1.6em 0 .7em;
+}
+
+.briefing h1 {
+    font-size: clamp(2rem, 4.4vw, 3.6rem);
+    letter-spacing: -.045em;
+    line-height: 1.08;
+    margin: 0 0 1.5rem;
+}
+
+.briefing h2 {
+    border-top: 1px solid var(--border);
+    padding-top: 1.4em;
+    font-size: clamp(1.45rem, 2.65vw, 1.95rem);
+}
+
+.markdown-content > :first-child { margin-top: 0; }
+.markdown-content strong { color: var(--text); }
+.markdown-content ul, .markdown-content ol { padding-left: 1.4em; }
+.markdown-content li + li { margin-top: .75em; }
+.markdown-content li::marker { color: var(--primary); }
+
+.markdown-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+}
+
+.markdown-content pre {
+    background: var(--surface);
+    border-radius: var(--radius);
+    color: var(--text);
+    padding: 1rem;
+}
+
+.markdown-content blockquote {
+    border-left: 3px solid var(--primary);
+    padding-left: 1rem;
+    color: var(--text-muted);
+}
+
+.markdown-content table {
+    display: block;
+    overflow-x: auto;
+    margin-block: 1.5rem;
+    font-size: .9rem;
+    overflow-wrap: normal;
+}
+
+.markdown-content :is(th,td) {
+    border: 1px solid var(--border);
+    padding: .55rem .75rem;
+}
+
+.markdown-content th { background: var(--surface-2); }
+
+.back-to-top {
+    display: inline-block;
+    margin-top: 2rem;
+    font-size: .95rem;
+}

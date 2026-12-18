@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/briefing.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="briefing">
+    {% block introduction %}{% endblock %}
+    {% if load_error %}
+    <section role="alert">
+        <h1>Briefing unavailable</h1>
+        <p>{{ load_error }}</p>
+        <a class="action action-secondary" href="{{ request.path }}">Try again</a>
+    </section>
+    {% else %}
+    <article class="markdown-content">
+        {{ rendered_markdown }}
+    </article>
+    <a class="back-to-top" href="#main">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+    {% endif %}
+</div>
+{% endblock %}

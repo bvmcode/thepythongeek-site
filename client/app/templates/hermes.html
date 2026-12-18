@@ -1,125 +1,30 @@
 {% extends "base.html" %}
-{% block title %}Building a personal AI agent with Hermes | The Python Geek{% endblock %}
-{% block title_h1 %}Hermes{% endblock %}
-{% block title_img %}{{ title_img }}{% endblock %}
+{% block title %}My Hermes Agent | The Python Geek{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/article.css') }}">
+{% endblock %}
+
 {% block content %}
-{# Page-local layout; colors and typography inherit the site's existing theme. #}
-<style>
-    #page-header { display: none; }
-    main.py-4 { padding-top: 30px !important; }
-    .navbar .navbar-toggler-icon { filter: none; }
-    .hb-article {
-        --hb-muted: color-mix(in srgb, var(--text-muted) 90%, var(--text));
-        max-width: 1080px; margin: 0 auto 32px; background: var(--surface);
-        border: 1px solid var(--border); border-top: 4px solid var(--accent);
-        border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
-        color: var(--text); font-family: 'Roboto', system-ui, sans-serif;
-        font-size: 16.5px; line-height: 1.85; scroll-margin-top: 90px;
-    }
-    .hb-article *, .hb-article *::before, .hb-article *::after { box-sizing: border-box; }
-    .hb-article :where(h1,h2,h3,p,figure,ol,ul) { margin: 0; }
-    .hb-article :where(h1,h2,h3) { color: var(--primary-dark); font-family: 'Chakra Petch', 'Roboto', sans-serif; font-weight: 600; text-wrap: balance; }
-    .hb-article a { color: var(--primary); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-    .hb-article a:hover { color: var(--primary-dark); }
-    .hb-article a:focus-visible, .hb-article summary:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; border-radius: 2px; }
-    .hb-article ::selection { background: var(--accent); color: var(--primary-dark); }
-    .hb-article code { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.84em; color: var(--primary-dark); background: var(--surface-2); padding: 0.1em 0.25em; border: 1px solid var(--border); border-radius: 3px; overflow-wrap: anywhere; }
-    .hb-hero { padding: 44px 56px 30px; }
-    .hb-eyebrow, .hb-body .section-kicker, .hb-body .section-label { color: var(--primary); font: 600 0.72rem/1.5 'Chakra Petch', sans-serif; letter-spacing: 0.13em; text-transform: uppercase; margin-bottom: 12px; }
-    .hb-hero h1 { font-size: clamp(2.25rem, 4.1vw, 3.4rem); line-height: 1.14; letter-spacing: -0.025em; max-width: 900px; }
-    .hb-deck { max-width: 790px; margin-top: 20px !important; color: var(--text); font-size: 1.13rem; line-height: 1.75; }
-    .hb-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; color: var(--hb-muted); font-size: 0.78rem; margin-top: 20px !important; }
-    .hb-cover { margin: 0 56px 36px; }
-    .hb-cover img { display: block; width: 100%; height: auto; border-radius: var(--radius); background: var(--primary-dark); }
-    .hb-article figcaption { color: var(--hb-muted); font-size: 0.78rem; line-height: 1.6; margin-top: 10px; }
-    .hb-layout { display: grid; grid-template-columns: 180px minmax(0,1fr); gap: 40px; padding: 0 56px 48px; }
-    .hb-toc { align-self: start; position: sticky; top: 88px; font-size: 0.8rem; line-height: 1.5; padding: 6px 20px 0 0; border-right: 1px solid var(--border); }
-    .hb-toc-title { font-family: 'Chakra Petch',sans-serif; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.68rem; font-weight: 600; color: var(--hb-muted); margin-bottom: 16px !important; }
-    .hb-toc ol { list-style: none; padding: 0; }
-    .hb-toc li + li { margin-top: 14px; }
-    .hb-toc a { text-decoration: none; display: inline-block; }
-    .hb-toc a:hover { text-decoration: underline; }
-    .hb-toc-extra { margin-top: 24px !important; padding-top: 20px; border-top: 1px solid var(--border); }
-    .hb-toc-extra a + a { margin-top: 10px; }
-    .hb-body { min-width: 0; }
-    .hb-body section { scroll-margin-top: 90px; }
-    .hb-body section + section { margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--border); }
-    .hb-body h2 { font-size: clamp(1.8rem, 2.6vw, 2.15rem); line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 22px; }
-    .hb-body h3 { font-size: 1.35rem; line-height: 1.35; margin: 34px 0 16px; scroll-margin-top: 90px; }
-    .hb-body p + p { margin-top: 20px; }
-    .hb-body p + ul, .hb-body p + ol { margin-top: 16px; }
-    .hb-body ul, .hb-body ol { padding-left: 24px; }
-    .hb-body li + li { margin-top: 10px; }
-    .hb-body pre { background: var(--primary-dark); color: var(--surface-2); font: 0.78rem/1.8 'SFMono-Regular', Consolas, monospace; padding: 22px; border-radius: var(--radius); overflow-x: auto; margin: 24px 0; tab-size: 2; }
-    .hb-body pre code { font: inherit; padding: 0; border: 0; background: none; color: inherit; overflow-wrap: normal; white-space: pre; }
-    .hb-body figure { margin: 28px 0; }
-    .hb-diagram-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
-    .hb-diagram-scroll img { display: block; width: 100%; min-width: 650px; height: auto; }
-    .hb-body .hb-note { background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 18px 22px; margin: 24px 0; font-size: 0.92rem; }
-    .hb-flow { margin: 24px 0; padding: 18px 20px; border-block: 1px solid var(--border); color: var(--primary-dark); font-size: 0.9rem; line-height: 2; }
-    .hb-flow strong { display: block; font: 600 0.68rem/1.5 'Chakra Petch', sans-serif; text-transform: uppercase; letter-spacing: 0.1em; color: var(--hb-muted); margin-bottom: 7px; }
-    .hb-flow span { display: inline-block; }
-    .hb-flow b { font-weight: 400; color: var(--primary); padding-inline: 5px; }
-    .hb-table-scroll { overflow-x: auto; margin: 24px 0; border: 1px solid var(--border); border-radius: var(--radius); }
-    .hb-article table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.86rem; line-height: 1.6; }
-    .hb-article caption { caption-side: top; padding: 14px 18px; background: var(--primary-dark); color: var(--surface); font-weight: 500; }
-    .hb-article th, .hb-article td { text-align: left; vertical-align: top; padding: 14px 18px; border-bottom: 1px solid var(--border); }
-    .hb-article th { color: var(--primary-dark); background: var(--surface-2); font-weight: 600; }
-    .hb-article tr:last-child td { border-bottom: 0; }
-    .hb-end { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--border); padding: 25px 56px; color: var(--hb-muted); font-size: 0.8rem; }
-    @media (max-width: 1000px) {
-        .hb-hero { padding: 36px 36px 26px; }
-        .hb-cover { margin-inline: 36px; }
-        .hb-layout { grid-template-columns: 150px minmax(0,1fr); gap: 28px; padding-inline: 36px; }
-        .hb-toc { padding-right: 14px; }
-        .hb-end { padding-inline: 36px; }
-    }
-    @media (max-width: 760px) {
-        main.py-4 { padding-top: 16px !important; }
-        .hb-hero { padding: 28px 24px 24px; }
-        .hb-hero h1 { font-size: clamp(2.05rem, 6vw, 2.7rem); }
-        .hb-deck { font-size: 1rem; }
-        .hb-cover { margin: 0 24px 24px; }
-        .hb-layout { display: block; padding: 0 24px 32px; }
-        .hb-toc { position: static; border: 0; border-bottom: 1px solid var(--border); padding: 0 0 24px; margin-bottom: 28px; }
-        .hb-toc ol { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; }
-        .hb-toc li + li { margin: 0; }
-        .hb-toc-extra { display: none; }
-        .hb-body section + section { margin-top: 36px; padding-top: 30px; }
-        .hb-body h3 { font-size: 1.24rem; margin-top: 28px; }
-        .hb-body pre { padding: 17px; font-size: 0.72rem; }
-        .hb-body .hb-note { padding: 16px; }
-        .hb-end { padding: 22px 24px; flex-wrap: wrap; }
-    }
-    @media (max-width: 400px) {
-        .hb-hero { padding-inline: 18px; }
-        .hb-cover { margin-inline: 18px; }
-        .hb-layout, .hb-end { padding-inline: 18px; }
-        .hb-article { font-size: 15.5px; }
-        .hb-toc ol { gap: 12px; }
-    }
-    @media print {
-        .navbar, #page-header, .site-footer, .hb-toc, .hb-end a { display: none !important; }
-        .hb-article { box-shadow: none; border: 0; margin: 0; }
-        .hb-layout { display: block; }
-        .hb-body pre, .hb-body figure { break-inside: avoid; }
-        .hb-diagram-scroll img { min-width: 0; }
-    }
-</style>
 <article class="hb-article" id="hermes-top" aria-labelledby="hermes-title">
     <header class="hb-hero">
-        <p class="hb-eyebrow">Hermes / Architecture &amp; implementation</p>
-        <h1 id="hermes-title">Building a personal AI agent<br> with Hermes</h1>
-        <p class="hb-deck">How my everyday agent is wired: the one job that ends up on this site (AI News), and the stack of daily jobs it runs for me &mdash; health, notes, jobs, email, ordering, maintenance.</p>
-        <p class="hb-meta"><span>By Barry Martin</span><span>Terraform · Tailscale · Python · Docker</span><span>About 18 min read</span></p>
+        <div>
+            <p class="eyebrow">Architecture &amp; implementation</p>
+            <h1 id="hermes-title">My <span>Hermes</span> Agent</h1>
+            <p class="hb-deck">My agent keeps track of notes, health readings, job listings and email. Here’s how I connected three machines to handle these tasks and publish <a href="{{ url_for('ai_news.index') }}">AI News</a> every evening.</p>
+            <p class="hb-meta">
+                <span>By Barry Martin</span>
+                <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 18 min read</span>
+            </p>
+            <p class="hb-stack">Terraform · Tailscale · Python · Docker</p>
+        </div>
+        <figure class="hb-cover">
+            <img src="{{ url_for('static', filename='images/hermes-infrastructure-illustration.png') }}" width="1774" height="887" fetchpriority="high" alt="A laptop and phone connect to an agent server, which connects to a publishing server.">
+            <figcaption>My devices, the agent and the server that publishes this site. <a href="#architecture">See the wiring diagram</a>.</figcaption>
+        </figure>
     </header>
-    <figure class="hb-cover">
-        <img src="{{ url_for('static', filename='images/hermes-infrastructure-illustration.png') }}" width="1774" height="887" fetchpriority="high" alt="An isometric blue-and-yellow illustration of a laptop and phone connected through a central agent server to a separate publishing server.">
-        <figcaption>A sketch of the setup: my laptop and phone, the agent, and the server that publishes this site. The diagram below is the real wiring.</figcaption>
-    </figure>
     <div class="hb-layout">
         <nav class="hb-toc" aria-label="Article contents">
-            <p class="hb-toc-title">In this build</p>
+            <p class="eyebrow">In this build</p>
             <ol>
                 <li><a href="#overview">01 · What runs where</a></li>
                 <li><a href="#deploy">02 · AI News, end to end</a></li>
@@ -134,13 +39,13 @@
         <div class="hb-body">
 
 <section id="overview" aria-labelledby="overview-heading">
-    <p class="section-kicker">01 / The system</p>
+    <p class="eyebrow">01 / The system</p>
     <h2 id="overview-heading">What runs where</h2>
     <p>I wanted an assistant that would keep going after I closed the chat. Sometimes that means logging a health reading, sending the morning note, or pulling together a note on the economy and the job market. Sometimes it means working on this site. Either way, the useful part starts once Hermes understands what I asked. It has to put the result somewhere, reach the right machine, and show me that the work actually finished. I check each of those steps on its own.</p>
-    <p>I run <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">Hermes Agent</a>, the open-source framework from Nous Research. Jobs I repeat, like a deploy or logging a reading, live in skills, so the next conversation already knows the steps. Three machines do the work. Hermes runs on EC2. My Mac handles the Apple-only pieces, Contacts and Messages, and keeps a CSV copy of my health data. Another host runs this site. Tailscale connects them on a private network.</p>
+    <p>My Hermes Agent runs on the <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">open-source Hermes framework</a> from Nous Research. Jobs I repeat, like a deploy or logging a reading, live in skills, so the next conversation already knows the steps. Three machines do the work. Hermes runs on EC2. My Mac handles the Apple-only pieces, Contacts and Messages, and keeps a CSV copy of my health data. Another host runs this site. Tailscale connects them on a private network.</p>
     <p>From my phone I use Telegram. Voice notes are transcribed with faster-whisper in the gateway, and when Hermes talks back it uses OpenAI text-to-speech, in Opus. The desktop app reaches the same agent over the tailnet, including a live WebRTC session I can interrupt while it is still speaking.</p>
     <figure>
-        <div class="hb-diagram-scroll" tabindex="0" role="region" aria-label="Scrollable system architecture diagram">
+        <div id="architecture" class="hb-diagram-scroll" tabindex="0" role="region" aria-label="Scrollable system architecture diagram">
             <img src="{{ url_for('static', filename='images/hermes-architecture.svg') }}" width="920" height="570" loading="lazy" alt="Hermes on EC2 connects to external Telegram, cloud model, and GitHub services. Inside the Tailscale network it uses SSH to reach the Mac and production host. Public readers reach production over HTTPS, while SSM administers the agent host.">
         </div>
         <figcaption>Admin traffic, outside services, and public visitors each take a different path. <a href="{{ url_for('static', filename='images/hermes-architecture.svg') }}" target="_blank" rel="noopener noreferrer">Open the full-size diagram ↗</a></figcaption>
@@ -148,13 +53,13 @@
     <p>AI News is the best tour of the whole setup, because one update touches almost every piece. Hermes writes the briefing, commits the file, goes through GitHub, connects to production, and checks the site. The page says it updates daily at 7pm. That clock belongs to the agent. Flask just serves whatever document made it to production.</p>
 </section>
 <section id="deploy" aria-labelledby="deploy-heading">
-    <p class="section-kicker">02 / The publishing pipeline</p>
-    <h2 id="deploy-heading">How AI News gets onto the site</h2>
+    <p class="eyebrow">02 / The publishing pipeline</p>
+    <h2 id="deploy-heading">How AI News gets onto the site.</h2>
     <p>AI News is where all of this has to line up. Hermes writes a briefing, Git stores it, production picks it up, and Flask serves it. A good draft can still miss the site. A healthy site can still be showing yesterday. Those are different problems, and the setup is much easier to debug once I treat them that way.</p>
     <p>What gets published is <code>client/app/hermes/ai_news.md</code>: a date, short summaries, and links. Publishing means replacing that file through the same repo I already use for the site. When you open <a href="{{ url_for('ai_news.index') }}">AI News</a>, Flask reads the file that was deployed. That request never starts an agent session or waits on a model.</p>
 
 
-    <div class="hb-flow" aria-label="Publishing sequence"><strong>One update, from source to reader</strong><span>Markdown</span> <b aria-hidden="true">→</b> <span>Git branch</span> <b aria-hidden="true">→</b> <span>Merged PR</span> <b aria-hidden="true">→</b> <span>Production checkout</span> <b aria-hidden="true">→</b> <span>Flask page</span></div>
+    <div class="hb-flow" aria-label="Publishing sequence"><strong class="eyebrow">One update, from source to reader</strong><span>Markdown</span> <b aria-hidden="true">→</b> <span>Git branch</span> <b aria-hidden="true">→</b> <span>Merged PR</span> <b aria-hidden="true">→</b> <span>Production checkout</span> <b aria-hidden="true">→</b> <span>Flask page</span></div>
     <h3>1. Put the draft in Git</h3>
     <p>I keep the briefing in Git because the diff answers the questions I actually have. Which stories changed? Did a link disappear? Did the heading get fixed while the body stayed the same? The November 2 update, PR #4, touched only <code>ai_news.md</code>. PR #7 came later and corrected the heading, which said November 3. The date is part of the article. It can be wrong even when every deploy step worked.</p>
     <p>Hermes does this from its own clone. It branches, commits, and pushes. The push and the pull request use different credentials. An SSH deploy key, scoped to this one repo, handles the push. The <code>gh</code> command, logged in as me, opens the PR and asks for a squash auto-merge. I keep those apart because they fail in different ways. A push that succeeds tells me nothing about whether <code>gh</code> can open or merge the PR.</p>
@@ -218,7 +123,7 @@ curl --fail --silent --show-error --output /dev/null \
     <p>I also want a written way to roll back. Git still has the older briefings. A rollback would be a revert PR, another deploy, and the same look at the public page. I have not built the freshness check or that rollback yet.</p>
 </section>
 <section id="infrastructure" aria-labelledby="infrastructure-heading">
-  <p class="section-label">03 / Provisioning &amp; access</p>
+  <p class="eyebrow">03 / Provisioning &amp; access</p>
   <h2 id="infrastructure-heading">A small server, with a job I can explain</h2>
   <p>The machine that holds the clone, pushes the branch, and runs <code>ssh mysite</code> is a small Ubuntu 24.04 instance in <code>us-east-1</code>. It is a <code>t3.medium</code>, with 4 GB of memory and an encrypted gp3 root disk. That is plenty for the agent, the gateway, the browser tools, and an Ollama client. The model weights live with a cloud provider. What this machine does is keep the sessions, read files, run the schedule, and call tools.</p>
   <p>Ollama listens on <code>127.0.0.1:11434</code>. Hermes talks to its OpenAI-compatible API at <code>/v1</code>, and Ollama forwards each request to whichever cloud model I have selected. The socket is on the box. The prompt, and whatever context went with it, still leaves the instance.</p>
@@ -240,13 +145,12 @@ terraform apply        # ~5-10 min of user-data install on first boot</code></pr
 </section>
 
 <section id="personal-automation" aria-labelledby="automation-heading">
-  <p class="section-label">04 / Day to day</p>
+  <p class="eyebrow">04 / Day to day</p>
   <h2 id="automation-heading">The ordinary jobs</h2>
   <p>The SSH path to my Mac is also how the everyday work runs. I log health readings, send my wife a note in the morning, and collect a short briefing on the economy and the job market. Shipping the site is the visible one. These smaller jobs are why I leave the agent running. They are easy to get half-right, and a half-finished one is worse than skipping it.</p>
 
   <h3>Logging a reading</h3>
   <p>Most mornings I just say the numbers. Weight, glucose, what I ate. Hermes pulls them out of the sentence and writes them to SQLite, so I don't have to open a form. Readings go in <code>daily_readings</code>: date, time, weight, glucose, blood pressure, pulse, and notes. Meals have their own table, with the food and the nutrition numbers. A glucose entry has to be one of fasting, before a meal, after a meal, bedtime, or random.</p>
-  <p>The tables keep a row in the right shape. They can't tell whether Hermes heard me correctly. That part is in the procedure: don't invent a number I didn't say, check serving sizes against the nutrition source, and ask me when the amount is something only I would know. Weight is stored in kilograms, so if I say it in pounds, the conversion has to be on purpose.</p>
   <p>The tables keep a row in the right shape. They can't tell whether Hermes heard me correctly. That part is in the procedure: don't invent a number I didn't say, check serving sizes against the nutrition source, and ask me when the amount is something only I would know. Weight is stored in kilograms, so if I say it in pounds, the conversion has to be on purpose.</p>
   <p>After the insert, a small Python script copies the whole database to <code>~/Documents/HealthData/</code> on my Mac. SQLite stays the source of truth. The CSVs are there so I can open them and use them somewhere else. I rewrite the whole export each time, because I go back and fix old rows. Change or delete a row, and the next export matches. Appending a single new line would leave the old version sitting in the file.</p>
   <pre><code>/usr/bin/python3 /home/ubuntu/health_data/health_sync.py
@@ -264,7 +168,7 @@ terraform apply        # ~5-10 min of user-data install on first boot</code></pr
 
 
 <section id="stack" aria-labelledby="stack-heading">
-  <p class="section-kicker">05 / The everyday stack</p>
+  <p class="eyebrow">05 / The everyday stack</p>
   <h2 id="stack-heading">What the agent runs, all day</h2>
   <p>Health logging and the morning note are section 04. Around them runs a stack of standing jobs, each one living in its own skill, cron, or database. This section is the inventory and the honest status of each piece. One of them is a dessert order, and that one took a security audit.</p>
   <div class="hb-table-scroll" tabindex="0" role="region" aria-label="Scrollable everyday stack table">
@@ -313,14 +217,14 @@ dd-cli order status --order-uuid ...  # store_confirmed, then completed</code></
 </section>
 
 <section id="vault" aria-labelledby="vault-heading">
-    <p class="section-kicker">06 / Shared notes</p>
+    <p class="eyebrow">06 / Shared notes</p>
     <h2 id="vault-heading">The shared vault</h2>
     <p>I keep my Obsidian vault in a GitHub repository so Hermes and I can work with the same Markdown files. Hermes can write notes about my health data, research, and other things I want to keep, then commit and push them to the repo. The Obsidian Git plugin automatically pulls those changes into my local vault, where I can read and edit them.</p>
     <p>It works the other way too. The plugin's auto-commit and auto-push send my own Markdown changes back to GitHub. Hermes can then pull those files into its checkout and use them for the next task. I get a shared notebook with a version history, without copying notes back and forth through chat.</p>
 </section>
 
 <section id="operations" aria-labelledby="operations-heading">
-    <p class="section-kicker">07 / Checking the work</p>
+    <p class="eyebrow">07 / Checking the work</p>
     <h2 id="operations-heading">Before I call it done</h2>
     <p>A briefing has to land in Git, and then on another machine. A reading has to land in SQLite, and then on the Mac. I look at those one at a time.</p>
     <div class="hb-table-scroll" tabindex="0" role="region" aria-label="Scrollable outcome checks table">
@@ -346,6 +250,6 @@ dd-cli order status --order-uuid ...  # store_confirmed, then completed</code></
 
         </div>
     </div>
-    <footer class="hb-end"><p>Built with <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">Hermes Agent</a> by Nous Research.<br>Infrastructure and integration by Barry Martin.</p><a href="#hermes-top">Back to top ↑</a></footer>
+    <footer class="hb-end"><p>Built with <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">Hermes</a> by Nous Research.<br>Infrastructure and integration by Barry Martin.</p><a href="#hermes-top">Back to top ↑</a></footer>
 </article>
 {% endblock %}
