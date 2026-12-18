@@ -2,6 +2,11 @@
 {% block title %}AI News | The Python Geek{% endblock %}
 
 {% block introduction %}
+{% if not load_error %}
+<img class="news-cover" src="{{ url_for('static', filename='images/ai-news.webp') }}"
+     width="1672" height="941" fetchpriority="high"
+     alt="A pixel-art satellite dish above a city skyline at dusk.">
+{% endif %}
 <header class="briefing-schedule">
     <span class="eyebrow"><i class="fa-solid fa-satellite-dish" aria-hidden="true"></i> Daily briefing</span>
     <span>Written by <a href="{{ url_for('hermes.blog') }}">My Hermes Agent</a> and updated daily at 7pm</span>

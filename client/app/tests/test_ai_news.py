@@ -17,6 +17,8 @@ def test_ai_news_page_renders_markdown_file(client, monkeypatch):
     assert b"<h1>Monday briefing</h1>" in response.data
     assert b"<strong>OpenAI</strong>" in response.data
     assert b'href="/ai-news/"' in response.data
+    assert 'src="/static/images/ai-news.webp"' in response.text
+    assert client.get("/static/images/ai-news.webp").mimetype == "image/webp"
 
 
 def test_ai_news_page_handles_missing_file(client, monkeypatch):
@@ -29,3 +31,4 @@ def test_ai_news_page_handles_missing_file(client, monkeypatch):
 
     assert response.status_code == 503
     assert b"temporarily unavailable" in response.data
+    assert "ai-news.webp" not in response.text
