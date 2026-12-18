@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}My Hermes Agent | The Python Geek{% endblock %}
 {% block styles %}
+<meta name="description" content="How Barry Martin runs a personal Hermes agent across an EC2 instance, a Mac, and a web server to handle daily tasks and publish AI News.">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/article.css') }}">
 {% endblock %}
 
@@ -8,31 +9,32 @@
 <article class="hb-article" id="hermes-top" aria-labelledby="hermes-title">
     <header class="hb-hero">
         <div>
-            <p class="eyebrow">Architecture &amp; implementation</p>
+            <p class="eyebrow"><i class="fa-solid fa-robot" aria-hidden="true"></i> Personal automation</p>
             <h1 id="hermes-title">My <span>Hermes</span> Agent</h1>
-            <p class="hb-deck">My agent keeps track of notes, health readings, job listings and email. Here’s how I connected three machines to handle these tasks and publish <a href="{{ url_for('ai_news.index') }}">AI News</a> every evening.</p>
+            <p class="hb-deck">Every evening, Hermes turns the newsletters in my inbox into this site’s <a href="{{ url_for('ai_news.index') }}">AI News</a> briefing. Here’s how I connected my Mac and two servers to put it to work.</p>
             <p class="hb-meta">
                 <span>By Barry Martin</span>
                 <span><i class="fa-regular fa-clock" aria-hidden="true"></i> 18 min read</span>
+                <a href="#architecture"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> System diagram</a>
             </p>
             <p class="hb-stack">Terraform · Tailscale · Python · Docker</p>
         </div>
-        <figure class="hb-cover">
-            <img src="{{ url_for('static', filename='images/hermes-infrastructure-illustration.png') }}" width="1774" height="887" fetchpriority="high" alt="A laptop and phone connect to an agent server, which connects to a publishing server.">
-            <figcaption>My devices, the agent and the server that publishes this site. <a href="#architecture">See the wiring diagram</a>.</figcaption>
-        </figure>
+        <div class="hb-cover">
+            <img src="{{ url_for('static', filename='images/hermes.webp') }}" width="1672" height="941"
+                 fetchpriority="high" alt="A pixel-art robot delivers a glowing envelope to a laptop beside a window overlooking the city at dusk.">
+        </div>
     </header>
     <div class="hb-layout">
         <nav class="hb-toc" aria-label="Article contents">
-            <p class="eyebrow">In this build</p>
+            <p class="eyebrow">In this post</p>
             <ol>
                 <li><a href="#overview">01 · What runs where</a></li>
                 <li><a href="#deploy">02 · AI News, end to end</a></li>
                 <li><a href="#infrastructure">03 · Provisioning &amp; access</a></li>
-                <li><a href="#personal-automation">04 · The ordinary jobs</a></li>
-                <li><a href="#stack">05 · The everyday stack</a></li>
-                <li><a href="#vault">06 · The shared vault</a></li>
-                <li><a href="#operations">07 · Before I call it done</a></li>
+                <li><a href="#personal-automation">04 · My morning routine</a></li>
+                <li><a href="#stack">05 · What else runs</a></li>
+                <li><a href="#vault">06 · Sharing notes</a></li>
+                <li><a href="#operations">07 · Checking the work</a></li>
             </ol>
             <p class="hb-toc-extra"><a href="{{ url_for('ai_news.index') }}">Read AI News ↗</a><br><a href="https://github.com/bvmcode/my-hermes-agent" target="_blank" rel="noopener noreferrer">Infrastructure repo ↗</a></p>
         </nav>
@@ -41,22 +43,24 @@
 <section id="overview" aria-labelledby="overview-heading">
     <p class="eyebrow">01 / The system</p>
     <h2 id="overview-heading">What runs where</h2>
-    <p>I wanted an assistant that would keep going after I closed the chat. Sometimes that means logging a health reading, sending the morning note, or pulling together a note on the economy and the job market. Sometimes it means working on this site. Either way, the useful part starts once Hermes understands what I asked. It has to put the result somewhere, reach the right machine, and show me that the work actually finished. I check each of those steps on its own.</p>
-    <p>My Hermes Agent runs on the <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">open-source Hermes framework</a> from Nous Research. Jobs I repeat, like a deploy or logging a reading, live in skills, so the next conversation already knows the steps. Three machines do the work. Hermes runs on EC2. My Mac handles the Apple-only pieces, Contacts and Messages, and keeps a CSV copy of my health data. Another host runs this site. Tailscale connects them on a private network.</p>
-    <p>From my phone I use Telegram. Voice notes are transcribed with faster-whisper in the gateway, and when Hermes talks back it uses OpenAI text-to-speech, in Opus. The desktop app reaches the same agent over the tailnet, including a live WebRTC session I can interrupt while it is still speaking.</p>
-    <figure>
-        <div id="architecture" class="hb-diagram-scroll" tabindex="0" role="region" aria-label="Scrollable system architecture diagram">
+    <p>Most mornings I log my health readings by talking into my phone. I send Hermes a voice note on Telegram, and the numbers end up in a CSV file on my Mac. There’s a Linux server in the middle of that exchange.</p>
+    <p>I run <a href="https://github.com/NousResearch/hermes-agent" target="_blank" rel="noopener noreferrer">Hermes Agent</a>, the open-source project from Nous Research, on an EC2 instance. That’s where the gateway transcribes my voice note with faster-whisper. Hermes follows a set of instructions I’ve saved as a skill, writes the reading to SQLite, and sends a fresh copy of the data to my Mac.</p>
+    <p>The Mac also handles Contacts and Messages. A third machine hosts this site. I use Tailscale to connect all three on a private network, so the same agent can update my records in the morning and publish the news in the evening.</p>
+    <p>When I’m at my desk, I can talk to Hermes through the desktop app over WebRTC and interrupt it mid-sentence. For voice replies on Telegram, the gateway uses OpenAI text-to-speech and sends back Opus audio.</p>
+    <figure id="architecture">
+        <picture class="hb-diagram">
+            <source media="(max-width: 740px), (min-width: 901px) and (max-width: 1080px)"
+                    srcset="{{ url_for('static', filename='images/hermes-architecture-compact.svg') }}" width="360" height="470">
             <img src="{{ url_for('static', filename='images/hermes-architecture.svg') }}" width="920" height="570" loading="lazy" alt="Hermes on EC2 connects to external Telegram, cloud model, and GitHub services. Inside the Tailscale network it uses SSH to reach the Mac and production host. Public readers reach production over HTTPS, while SSM administers the agent host.">
-        </div>
-        <figcaption>Admin traffic, outside services, and public visitors each take a different path. <a href="{{ url_for('static', filename='images/hermes-architecture.svg') }}" target="_blank" rel="noopener noreferrer">Open the full-size diagram ↗</a></figcaption>
+        </picture>
+        <figcaption><a href="{{ url_for('static', filename='images/hermes-architecture.svg') }}" target="_blank" rel="noopener noreferrer">Open the full-size diagram ↗</a></figcaption>
     </figure>
-    <p>AI News is the best tour of the whole setup, because one update touches almost every piece. Hermes writes the briefing, commits the file, goes through GitHub, connects to production, and checks the site. The page says it updates daily at 7pm. That clock belongs to the agent. Flask just serves whatever document made it to production.</p>
 </section>
 <section id="deploy" aria-labelledby="deploy-heading">
     <p class="eyebrow">02 / The publishing pipeline</p>
-    <h2 id="deploy-heading">How AI News gets onto the site.</h2>
-    <p>AI News is where all of this has to line up. Hermes writes a briefing, Git stores it, production picks it up, and Flask serves it. A good draft can still miss the site. A healthy site can still be showing yesterday. Those are different problems, and the setup is much easier to debug once I treat them that way.</p>
-    <p>What gets published is <code>client/app/hermes/ai_news.md</code>: a date, short summaries, and links. Publishing means replacing that file through the same repo I already use for the site. When you open <a href="{{ url_for('ai_news.index') }}">AI News</a>, Flask reads the file that was deployed. That request never starts an agent session or waits on a model.</p>
+    <h2 id="deploy-heading">How AI News gets onto the site</h2>
+    <p>If you open <a href="{{ url_for('ai_news.index') }}">AI News</a> at 7 p.m. and see yesterday’s headlines, the website might be working perfectly. The schedule lives on the machine running Hermes. Flask serves the last briefing that made it to the web server.</p>
+    <p>Each briefing is a single Markdown file, <code>client/app/hermes/ai_news.md</code>. Hermes writes the date, summaries, and links, then publishes the file through the same Git repository I use for the rest of the site. By the time you load the page, the model has already done its part.</p>
 
 
     <div class="hb-flow" aria-label="Publishing sequence"><strong class="eyebrow">One update, from source to reader</strong><span>Markdown</span> <b aria-hidden="true">→</b> <span>Git branch</span> <b aria-hidden="true">→</b> <span>Merged PR</span> <b aria-hidden="true">→</b> <span>Production checkout</span> <b aria-hidden="true">→</b> <span>Flask page</span></div>
@@ -124,7 +128,7 @@ curl --fail --silent --show-error --output /dev/null \
 </section>
 <section id="infrastructure" aria-labelledby="infrastructure-heading">
   <p class="eyebrow">03 / Provisioning &amp; access</p>
-  <h2 id="infrastructure-heading">A small server, with a job I can explain</h2>
+  <h2 id="infrastructure-heading">Running Hermes on EC2</h2>
   <p>The machine that holds the clone, pushes the branch, and runs <code>ssh mysite</code> is a small Ubuntu 24.04 instance in <code>us-east-1</code>. It is a <code>t3.medium</code>, with 4 GB of memory and an encrypted gp3 root disk. That is plenty for the agent, the gateway, the browser tools, and an Ollama client. The model weights live with a cloud provider. What this machine does is keep the sessions, read files, run the schedule, and call tools.</p>
   <p>Ollama listens on <code>127.0.0.1:11434</code>. Hermes talks to its OpenAI-compatible API at <code>/v1</code>, and Ollama forwards each request to whichever cloud model I have selected. The socket is on the box. The prompt, and whatever context went with it, still leaves the instance.</p>
   <p>I like that split. I can swap the model without moving the health database, rewriting the deploy, or rebuilding how messages get sent. Telegram and the desktop app are just two ways into the same agent. The Mac and the production server do the things this instance cannot do on its own.</p>
@@ -146,8 +150,8 @@ terraform apply        # ~5-10 min of user-data install on first boot</code></pr
 
 <section id="personal-automation" aria-labelledby="automation-heading">
   <p class="eyebrow">04 / Day to day</p>
-  <h2 id="automation-heading">The ordinary jobs</h2>
-  <p>The SSH path to my Mac is also how the everyday work runs. I log health readings, send my wife a note in the morning, and collect a short briefing on the economy and the job market. Shipping the site is the visible one. These smaller jobs are why I leave the agent running. They are easy to get half-right, and a half-finished one is worse than skipping it.</p>
+  <h2 id="automation-heading">My morning routine</h2>
+  <p>By the time I get my morning briefing on Telegram, Hermes has usually sent my wife a note and synced my health data to the Mac. Those are the little jobs that make it worth leaving the agent running.</p>
 
   <h3>Logging a reading</h3>
   <p>Most mornings I just say the numbers. Weight, glucose, what I ate. Hermes pulls them out of the sentence and writes them to SQLite, so I don't have to open a form. Readings go in <code>daily_readings</code>: date, time, weight, glucose, blood pressure, pulse, and notes. Meals have their own table, with the food and the nutrition numbers. A glucose entry has to be one of fasting, before a meal, after a meal, bedtime, or random.</p>
@@ -168,12 +172,12 @@ terraform apply        # ~5-10 min of user-data install on first boot</code></pr
 
 
 <section id="stack" aria-labelledby="stack-heading">
-  <p class="eyebrow">05 / The everyday stack</p>
-  <h2 id="stack-heading">What the agent runs, all day</h2>
-  <p>Health logging and the morning note are section 04. Around them runs a stack of standing jobs, each one living in its own skill, cron, or database. This section is the inventory and the honest status of each piece. One of them is a dessert order, and that one took a security audit.</p>
+  <p class="eyebrow">05 / Tools and schedules</p>
+  <h2 id="stack-heading">What else does Hermes do?</h2>
+  <p>Some jobs run on a schedule. Others, like ordering dinner, wait for me to give the go-ahead. I keep a list of what’s running, what still needs my help, and what I haven’t built yet.</p>
   <div class="hb-table-scroll" tabindex="0" role="region" aria-label="Scrollable everyday stack table">
     <table>
-      <caption>The standing stack, and where each piece actually stands</caption>
+      <caption>My Hermes workflows</caption>
       <thead><tr><th scope="col">Job</th><th scope="col">What it does</th><th scope="col">Where it stands</th></tr></thead>
       <tbody>
         <tr><td>Health tracking</td><td>Diabetes program: readings, meals, medications in SQLite; dashboards with charts; CSV mirror to the Mac</td><td>Live since November; the agent logs from dictation and mirrors after every insert</td></tr>
@@ -199,7 +203,7 @@ terraform apply        # ~5-10 min of user-data install on first boot</code></pr
 
   <h3>Email and calendar</h3>
   <p>Email runs on the Microsoft Graph API, through the same Outlook account I use. Setup was a device-code sign-in, so no password ever crossed the agent box. Every evening at 7pm the newsletter harvest reads the inbox, keeps the links, posts the digest to this site, and deletes what it collected &mdash; read-and-delete, so the inbox stays for people. The same integration pulls the receipts that prove real work happened: a job application is not submitted until the confirmation email is on file.</p>
-  <p>Calendar rides the same account. The graph tools are wired and callable; what I lack is a workflow that earns its place, so I have not shipped one. The honest entry in the table above is deliberately less shiny than the email row.</p>
+  <p>Hermes can read and write calendar events through that same account. I haven’t settled on a calendar task I want it to run regularly.</p>
 
   <h3>Ordering dinner through DoorDash</h3>
   <p>The newest piece is also the most constrained. DoorDash publishes an official CLI for invited agents, <code>dd-cli</code>, and I got into that beta. Before it ever held a credential I ran a static audit: the shipped binary is a PyInstaller bundle, the auditor unpacked and decoded all 827 modules, and the verdict was clean &mdash; the only network hosts are DoorDash's own, credential storage is the OS keyring, and there is no auto-update. The box runs it headless: a short-lived access token I exported once lives in the agent's env file with mode 0600.</p>
@@ -245,7 +249,7 @@ dd-cli order status --order-uuid ...  # store_confirmed, then completed</code></
     <p>Commit attribution was the same kind of snag. Git was happy with the commit. GitHub held the pull request until the commits used my GitHub noreply identity. Once that was fixed, the merge went through, and the history still showed who wrote it. I want snags like that to stay visible. They point at the exact step that needs a change.</p>
     <h3>What I want to build next</h3>
     <p>First is a real release check for AI News. Compare the edition and the merge commit with the checkout on the host and with the public page. A 200 is a weak way to decide the job is finished. Next to that, I want a short note on how to revert and redeploy. I also want those morning schedules to stay on local time through daylight saving, and a way to restore the agent's data without building a new EC2 instance.</p>
-    <p>After that, charts from the health history, once there is enough of it to show a trend. The base is already there. I have rows I can query, steps I can read, and machines the agent can reach. Anything I add should stay small enough to explain the same way.</p>
+    <p>I’d also like to put the health charts to better use as I collect more readings. It only takes a few seconds to dictate the numbers each morning. What I’m curious about is how they change over a few months.</p>
 </section>
 
         </div>

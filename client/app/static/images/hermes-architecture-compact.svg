@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="470" viewBox="0 0 360 470" role="img" aria-labelledby="title desc">
+  <title id="title">My Hermes Agent</title>
+  <desc id="desc">Hermes runs on EC2 and calls external services. It reaches the Mac and the web server over SSH on a private Tailscale network. Readers reach the site over HTTPS.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0 0L6 3L0 6Z" fill="#72deff"/>
+    </marker>
+    <style>
+      text { font: 12px system-ui, sans-serif; fill: #d4d2e9; text-anchor: middle; }
+      .label { font: bold 11px monospace; letter-spacing: 1px; fill: #c9b2ff; }
+      .title { font-weight: 700; font-size: 13px; fill: #f6f5ff; }
+      .edge { stroke: #72deff; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+      .node { fill: #1c1b32; stroke: #5e537e; }
+    </style>
+  </defs>
+  <rect width="360" height="470" rx="10" fill="#10101e"/>
+  <text x="180" y="25" class="label">EXTERNAL SERVICES</text>
+  <g class="node">
+    <rect x="12" y="39" width="98" height="40" rx="7"/>
+    <rect x="118" y="39" width="124" height="40" rx="7"/>
+    <rect x="250" y="39" width="98" height="40" rx="7"/>
+  </g>
+  <text x="61" y="64" class="title">Telegram</text>
+  <text x="180" y="64" class="title">Cloud model</text>
+  <text x="299" y="64" class="title">GitHub</text>
+  <rect x="10" y="116" width="340" height="257" rx="10" fill="#19162b" stroke="#8268b6" stroke-dasharray="5 4"/>
+  <text x="180" y="354" class="label">PRIVATE TAILSCALE NETWORK</text>
+  <path d="M99 140V100H61V79" class="edge"/>
+  <path d="M180 140V79" class="edge"/>
+  <path d="M261 140V100H285V79" class="edge"/>
+  <path d="M321 264V79" class="edge"/>
+  <text x="291" y="132">git pull</text>
+  <rect x="60" y="140" width="240" height="81" rx="9" fill="#36245a" stroke="#b69cff" stroke-width="1.5"/>
+  <text x="180" y="164" class="title">Hermes on EC2</text>
+  <text x="180" y="185">Gateway · scheduler · tools</text>
+  <text x="180" y="204">Ollama · SQLite · Git</text>
+  <path d="M99 221V264" class="edge"/>
+  <path d="M261 221V264" class="edge"/>
+  <text x="75" y="247">SSH</text>
+  <text x="237" y="247">SSH</text>
+  <rect x="24" y="264" width="148" height="66" rx="8" class="node"/>
+  <rect x="188" y="264" width="148" height="66" rx="8" class="node"/>
+  <text x="98" y="285" class="title">My Mac</text>
+  <text x="98" y="303">Contacts · Messages</text>
+  <text x="98" y="319">Health CSVs</text>
+  <text x="262" y="285" class="title">Web server</text>
+  <text x="262" y="303">Docker · nginx</text>
+  <text x="262" y="319">Flask</text>
+  <path d="M307 411V330" class="edge"/>
+  <text x="267" y="397">HTTPS</text>
+  <rect x="188" y="411" width="148" height="39" rx="8" fill="#142c40" stroke="#72deff"/>
+  <text x="262" y="435" class="title">Public readers</text>
+  <text x="98" y="424">Admin access to EC2</text>
+  <text x="98" y="442">uses AWS SSM.</text>
+</svg>
