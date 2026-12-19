@@ -1,3 +1,6 @@
+from hashlib import sha256
+
+
 def test_home_view(client):
     response = client.get("/")
     assert response.status_code == 200
@@ -14,14 +17,19 @@ def test_home_view(client):
 def test_home_studio_animation(client):
     html = client.get("/").text
     video = html.split('<video id="studio"', 1)[1].split(">", 1)[0]
-    assert 'poster="/static/images/studio.webp"' in video
-    assert 'src="/static/images/studio.mp4"' in video
+    poster = client.get("/static/images/studio.webp")
+    assert poster.mimetype == "image/webp"
+    poster_url = f"/static/images/studio.webp?v={sha256(poster.data).hexdigest()[:8]}"
+    assert f'as="image" href="{poster_url}"' in html
+    assert f'poster="{poster_url}"' in video
+    assert f'<img class="studio" src="{poster_url}"' in html
+    version = sha256(client.get("/static/images/studio.mp4").data).hexdigest()[:8]
+    assert f'src="/static/images/studio.mp4?v={version}"' in video
     assert 'preload="none"' in video
     assert all(attr in video.split() for attr in ("muted", "loop", "playsinline"))
     assert "autoplay" not in video
     assert 'aria-controls="studio" aria-label="Play studio animation" hidden' in html
     assert 'src="/static/js/studio.js"' in html
-    assert client.get("/static/images/studio.webp").mimetype == "image/webp"
     assert client.get("/static/js/studio.js").status_code == 200
 
 

@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% set studio_poster = url_for('static', filename='images/studio.webp', v='b77a6049') %}
 {% block title %}Barry Martin | The Python Geek{% endblock %}
 {% block body_class %}page-home{% endblock %}
 {% block styles %}
 <meta name="description" content="Barry Martin, lead data engineer in South Jersey. Explore AgentScoop, My Hermes Agent, the daily AI news briefing, and my resume.">
-<link rel="preload" as="image" href="{{ url_for('static', filename='images/studio.webp') }}" fetchpriority="high">
+<link rel="preload" as="image" href="{{ studio_poster }}" fetchpriority="high">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
 {% endblock %}
 
@@ -33,10 +34,9 @@
         </div>
     </div>
     <video id="studio" class="studio" muted loop playsinline preload="none" aria-hidden="true"
-           poster="{{ url_for('static', filename='images/studio.webp') }}"
-           src="{{ url_for('static', filename='images/studio.mp4') }}" width="1672" height="940">
-        <img class="studio" src="{{ url_for('static', filename='images/studio.webp') }}" alt=""
-             width="1672" height="941">
+           poster="{{ studio_poster }}"
+           src="{{ url_for('static', filename='images/studio.mp4', v='f42d9347') }}" width="1672" height="940">
+        <img class="studio" src="{{ studio_poster }}" alt="" width="1672" height="940">
     </video>
     <button class="studio-toggle" type="button" aria-controls="studio" aria-label="Play studio animation" hidden>
         <i class="fa-solid fa-play" aria-hidden="true"></i>
