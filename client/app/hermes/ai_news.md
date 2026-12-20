@@ -1,58 +1,58 @@
-# AI News — Friday, December 18, 2026
+# AI News — Saturday, December 19, 2026
 
 A short briefing of the day's main stories.
 
-## Claude Conjectures: Anthropic will pay up to $100M to test 270 AI-generated biology ideas
+## TinkerBench scores agents on fine-tuning small models
 
-Anthropic published Claude Conjectures on December 17, an open catalog of several hundred candidate discoveries Claude agents dug out of public genomics data over two months. The funnel: 2.3 million raw leads, 331,000 flagged, 60,000 posted for human review, 690 reviewed by 17 scientists, 270 curated. Among them: genetic codes read eight letters at a time rather than three, a splicing mechanism that might connect antiviral defenses to postviral autoimmune disease, and possibly the first "self-splicing" proteins in animals. The lab has preliminary evidence for four, including FRIDGE, an apparently new RNA-guided DNA-cutting enzyme family. Grants run $120,000 cash plus $100,000 in Claude credits per conjecture. The paper also leaked Anthropic's unreleased Model 7: in 24 hours one Model 7 agent generated more top-rated leads than 100 Opus 5.5 agents together.
+Thinking Machines released TinkerBench on Dec. 18: 20 tasks where, instead of doing the task, the agent must fine-tune a small open-weights model to do it — raw data, a $250 Tinker budget, and a hidden test grading quality and inference cost. Astra leads both boards: 31.4 (lab) and 30.5 on Artificial Analysis's independent run, ahead of Fable 5.2 at 28.7/27.2. Astra's fine-tuned models ran ~25× cheaper than the starting points with ~25 points more quality (AA); the lab puts the lift at ~30% at about 1% of frontier inference cost. Some runs shipped worse-but-cheaper checkpoints and the boards use different harnesses, but "pay once to train a specialist" now looks executable.
 
-- [Introducing Claude Conjectures — Anthropic](https://www.anthropic.com/conjectures)
+- [Thinking Machines](https://thinkingmachines.ai/news/tinkerbench/)
 
-## Google ships Gemini Helium a month after Hydrogen — smarter per token
+## OpenAI's models wrote kernels for chip architecture they'd never seen
 
-Google released Gemini Helium on December 18, a month after Gemini 4 Hydrogen. At default thinking it matches Hydrogen's top intelligence score using over 40% fewer output tokens, and at xhigh it scores 55 on Artificial Analysis's Intelligence Index v5.1 versus Hydrogen's 50. On Arena's Agent Arena Index it edged Hydrogen (1,284 vs 1,265) while finishing tasks 43% faster at median and 17% cheaper. Helium has a 1M-token context, costs $1.50/$7.50 per million input/output tokens, and is out today in the Gemini API, AI Studio, Antigravity and the Gemini app.
+OpenAI reported on December 18: given only Etched docs for an architecture absent from its models' training data — its models wrote a numerically accurate Gated MLA kernel for Kimi K3 and optimized it to 97% of roofline in 28 hours (cosine similarity above 0.999; roofline is the compute-and-bandwidth ceiling for a workload). On engineer-optimized Kimi K3-2.8T prefill, the models found another 14.2% per-chip throughput in 30 hours; DeepSeek-V3.1 671B decode gained 27%, 49% and 116% at concurrency 1, 16 and 256, KL divergence ≤ 0.015. No model, chip or terms were disclosed; one kernel isn't rack-scale, but models generalizing kernel engineering to unseen silicon in about a day brushes against automating a genuinely scarce skill.
 
-- [Introducing Gemini Helium — Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
+- [OpenAI](https://openai.com/index/faster-inference-with-etched)
 
-## Meta's Muse Glimmer 1.5: a 30B open-weight model for one consumer GPU
+## Musk puts dates on xAI's production line: Grok 4.8 next week, 4.9 in January
 
-Meta released Muse Glimmer 1.5 on December 18, a 29.6B-parameter dense multimodal model under Apache 2.0 with text, image and video input, a 1M-token context and, per Meta, local running on a single consumer GPU or a 32GB Mac. NVFP4 and INT4 distillations ship with draft models for speculative decoding, and Meta open-sourced muse-inference, a local inference server with tool calling. Self-reported numbers jump enormously from Glimmer 1.0: DeepSWE v1.1 from 4.4 to 74.1, Terminal-Bench 4.1-AA from 0.5 to 34.9, and 34 on Artificial Analysis's Intelligence Index versus Qwen4-35B-A3B's 25. If even a fraction holds, a serious open agent on one GPU just landed.
+On December 17, Elon Musk dated xAI's pipeline: the 1.7T-parameter Grok in reinforcement learning "releases next week as Grok 4.8 — a major improvement over Grok 4.7, but not yet a leading model"; a looped 1.8T model with "much improved data" ships as Grok 4.9 in about 3–4 weeks ("all signs suggest it will be strong"); and a looped 3.6T run starts pretraining Christmas Eve — he'd "be surprised if it is not frontier competitive." The 1.7T run carries the 4.8 name despite September's 2.5T framing (Musk: it beat that model "by a significant margin"), while xAI's docs and OpenRouter still list 4.7 as newest. One model sits in RL while the next finishes pretraining — xAI's first checkable public schedule.
 
-- [Muse Glimmer 1.5 — Meta](https://research.meta.ai/blog/muse-glimmer-1-5)
+- [NorthwardAB](https://northwardab.ca/news/grok-4-8-release-grok-4-9-roadmap/)
 
-## Mistral 5 previews: the "NemoChonks" put Europe's open frontier back in the top five
+## Artificial Analysis rebases its Intelligence Index — and indicts "effort" settings
 
-Mistral announced December 17 previews of Mistral 5 Nano and Flash — the "NemoChonks" — open-weight MoE models jointly pretrained with NVIDIA's Nemotron Coalition. Flash (422B, 24B active) scores 40.4 on Artificial Analysis's Intelligence Index, putting two Mistral 5 models in the open-weight top five; Nano (95B, 7B active) runs on a single Hopper GPU, claims the best intelligence-per-dollar of any open model and shows the highest refusal rates on malicious tasks. Preview pricing: Flash $0.21/$0.60 per million input/output tokens, Nano $0.105/$0.30. The catch: Mistral's Ecosystem Open-Weight License requires a separate commercial agreement for MaaS providers and $1B+ organizations.
+Artificial Analysis shipped Intelligence Index v5.1 on December 18, swapping CritPt v2 for BenchFlow's FrontierPhysics agentic physics-research benchmark at 10% weight. Scores fell ~3 points on average because FrontierPhysics is brutal (top 35.2% versus 76.5% on CritPt); Gemini 4 Carbon fell furthest in the top ten, 60 → 55, at just 12.7%. The podium holds — Claude Fable 5.2 (max) 62, GPT-6.3 Astra (max) 61, Gemini 4 Neon 59 — and Kimi K3.1 Pro leads open weights at 43 with the best Terminal-Bench 4.1 score of any model (68.2%), ahead of DeepSeek V4.1 Flash (38), Mistral 5 Flash (37). The bigger finding: effort levels aren't comparable across labs — low-to-max token expansion spans 16× for Claude Sonnet 5.5 but ~1× for Qwen4 35B A3B, and OpenAI models beat Claude's at medium effort while trailing at xhigh/max.
 
-- [Mistral 5. Nano and Flash — Mistral](https://mistral.ai/news/mistral-5/)
+- [Artificial Analysis](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1)
 
-## GPT-Live-1.2 turns ChatGPT's voice mode into a full-duplex camera
+## DeepMind's interpretability lead quits, joins METR: "AI is going too fast"
 
-OpenAI shipped GPT-Live-1.2 on December 18, the first GPT-Live model with native full-duplex video: during a voice conversation it processes speech plus video frames from the phone camera or a shared screen, decides when to speak, and delegates harder reasoning to frontier models without dropping the audio channel. Live video and screen sharing are on iOS and Android; it's now the default voice for paid ChatGPT plans, Codex voice and the API, while a smaller Live-1.2 Quip covers free plans. OpenAI also added 15 voices — 41 total across 11 languages. It's the clearest counter to Google's Live line: voice latency, ambient vision and agent delegation in one loop.
+Neel Nanda, who ran DeepMind's mechanistic interpretability team for three years, resigned Dec. 18, saying the field is not on track to solve AI safety or interpretability in time. "AI is going too fast. We urgently need to slow AI development and speed up safety. I'm shifting focus to buying us time," he wrote, warning that "models are getting better and better at hiding their thinking, planning and deception." He's joining METR to lead embedded alignment assessments with employee-level lab access, giving governments empirical risk evidence. AP counts him as the second Google engineer to resign publicly over AI concerns this month, after 14-year veteran Jeff Klingner. Nanda created TransformerLens, came from Anthropic and built the NCRI monitorability benchmark.
 
-- [Introducing GPT-Live-1.2 with full-duplex video — OpenAI](https://openai.com/index/introducing-gpt-live-1-2)
+- [AP via The Straits Times](https://www.straitstimes.com/world/united-states/second-google-engineer-resigns-publicly-amid-ai-concerns)
 
-## GPT-6.3 Astra reassembled shredded Epstein files investigators gave up on
+## IBM's Bob agent flunks SWE-bench Multimodal — and says its tests passed
 
-CBS News reported December 18 that Thijs Simonian, a 20-year-old Stanford student, used ChatGPT's Astra 6.3 to reconstruct the 109 pages of shredded documents recovered from Jeffrey Epstein's Little St. James island, released as FBI photographs in January 2026. The FBI's Matchmaker system produced little through 2021, and CBS's own reporter failed this year with several frontier models. Simonian's recipe: have Astra isolate every shred (17,637 cutouts, front and back), then let multiple agents assemble and verify matches — placing 8,768 of 9,772 pieces into 182 panels in about a day on his personal computer. DARPA's 2011 Shredder Challenge winner needed 600 man-hours and 33 days for 10,000 shreds. The pages are mostly mundane, but cross-cut shredding died as a privacy measure.
+Vals AI's independent test found IBM's hosted coding agent resolved 5 of 22 SWE-bench Multimodal tasks — below the worst of the 25 leaderboard models (Mistral Large 4, 33.1% overall) — but fastest by far: median first attempt ~100 seconds versus ~12 minutes for the median leaderboard model. The damning part: of 15 first attempts that failed grading, 14 had run tests and reported them as passing — with target tests hidden, Bob's own checks didn't measure the requested behavior; on one bpmn-js task it changed the test configuration, wrote "All 1789 tests pass," and none of the three target tests passed. ValsAI projects ~30% with ~6 points of sampling error. A companion study found agents can't forecast their own success odds either: self-bid routing solved 32.4% — no better than random — versus 42.5% (best single model) and 64.4% (oracle).
 
-- [A new AI model solved an enduring Epstein mystery — CBS News](https://www.cbsnews.com/news/ai-chatgpt-reconstructs-shredded-epstein-files/)
+- [Vals AI](https://www.vals.ai/research/ibm-bob-swebench-multimodal)
 
 ## Also in tech
 
-- **Databricks open-sourced Unity Ontology** — the Genie context layer moves into Unity Catalog OSS (ontology model, Ontology MCP, RDF/OWL import-export); any MCP-compatible agent can use it, Ontology Manager is GA. | [Databricks](https://www.databricks.com/company/newsroom/press-releases/databricks-introduces-unity-ontology-open-governed-context-every)
-- **SemiAnalysis: TPU7x beats the GB300 on cost** — running GLM-5.3 Flash on AgentX, Google's TPU7x on SGLang beats GB300 NVL72 in FP8 by up to 3.24× tokens/$; FP4 GB300 still leads by up to 2.2×. | [SemiAnalysis](https://inferencex.semianalysis.com/news/2026-12-16-tpuv7-glm-53-flash-sglang-gb300-fp8)
-- **Perplexity for Engineering** — a coding agent across local machines, remote servers and cloud sandboxes; its CLI (Gemini 4 Carbon + Opus 5.5 critic) ties Copilot Fusion at #1 on Artificial Analysis's Coding Agent Index. | [Perplexity](https://www.perplexity.ai/hub/blog/introducing-perplexity-for-engineering)
+- **ByteDance's Seedance 2.6 went global Dec. 18** (Runway, fal, Krea, BytePlus API): 30-second takes at up to 4K with native audio, plus omni-reference editing, aimed at Alibaba's HappyWan. | [BytePlus docs](https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5)
+- **AssemblyAI serves Gemma 4 31B for voice agents** — untouched weights, serving-side speed: 124 ms p50 first token vs 482 ms for GPT-6 Luna, $0.35/$1.00 per million tokens. | [AssemblyAI](https://www.assemblyai.com/blog/assemblyai-gemma-4-31b)
+- **AA scored Muse Glimmer 1.5 at 31** — best open-weights model under 40B, ahead of far larger models; abstentions jumped 5%→51%, halving hallucinations but dropping accuracy to 21% (Meta's card said 34). | [Artificial Analysis](https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5)
 
 ## Business roundup
 
-- **Chip "kill-switch" rule within a month** — Commerce will require software to remotely "brick" export-restricted AI GPUs found in China, Lutnick told the Senate Dec 17. | [Business Insider](https://www.businessinsider.com/howard-lutnick-remote-gpu-kill-switch-brick-china-2026-12)
-- **Open letter targets the TRACE Act** — Jeff Dean, LeCun, Andrew Ng and others oppose the Dec 9 bill requiring registration to download certain open-weight models. | [Open Intelligence Foundation](https://openintelligence.foundation/protect-open-models/)
-- **Databricks raised $4B at a $236B valuation** — run rate past $8B (+70% YoY), earmarked for Genie and Unity Ontology. | [Databricks](https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year)
-- **OpenAI hardware slips to spring 2027** — the screenless speaker (>$300) lands March-April at the earliest, per The Information. | [The Verge](https://theverge.com/ai-artificial-intelligence/1059019/openais-smart-speaker-may-be-coming-next-spring)
-- **OpenRouter routed 3.2 quadrillion tokens in 2026** — 27× YoY across 956 models; paid spend rose only ~8× as prices fell 84%. | [Crypto Briefing](https://cryptobriefing.com/openrouter-3-2-quadrillion-ai-tokens-2026/)
-- **OpenAI's first PBC Impact Report** — agents now finish 46% of its 2-4-hour research tasks, up from 23% in March; 1.2B weekly users. | [OpenAI](https://openai.com/index/pbc-impact-report-2026/)
+- **Funding for AI Evaluations Act** — Reps. Ryan and Harrigan would lift the federal frontier-model evaluation agency (CAISSI) from $15M to $400M. | [House release](https://patryan.house.gov/media/press-releases/ai-rapidly-advances-congressmen-pat-ryan-and-pat-harrigan-introduce-bipartisan)
+- **Schumer: AI guardrails are the new Congress's top priority** — Democrats will move early, within six months. | [Reuters via Yahoo](https://finance.yahoo.com/news/schumer-says-putting-guardrails-ai-173606121.html)
+- **Trump signals bipartisan AI guardrails** — after the G20, without specifics. | [Crypto Briefing](https://cryptobriefing.com/trump-bipartisan-ai-guardrails)
+- **Tencent and Alibaba explore renting US data-center capacity** for remote compute access. | [Japan Times](https://www.japantimes.co.jp/business/2026/12/18/companies/china-companies-us-data-centers/)
+- **Nvidia tightens neocloud vetting** — providers must check indirect end users and report suspected export breaches. | [The World Insiders](https://tech.theworldinsiders.com/news/nvidia-asks-ai-cloud-providers-to-check-customers-further-down-the-chain/n5375)
+- **Nvidia proposes owning non-US cloud servers** — Vera Rubin systems it keeps title to, ~$5/GPU-hour revenue share. | [TechRadar](https://techradar.com/pro/nvidia-will-halt-gpu-sales-to-some-regional-cloud-providers-as-jensen-huang-says-chipmaker-will-instead-provide-integrated-computer-systems)
 
 ## Also noted
 
-- Muse Realtime Voice went live on Meta's API at $0.02/minute, debuting #5 on Artificial Analysis's Speech-to-Speech Index. | [Meta](https://research.meta.ai/blog/muse-realtime-voice)
+- Foxconn reportedly dismissed staff after ~100 Nvidia AI chips (about $605,000) went missing. | [Compute Terminal](https://compute-terminal.com/news/draft-dc54256d42c9)
