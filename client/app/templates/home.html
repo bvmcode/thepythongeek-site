@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% set studio_poster = url_for('static', filename='images/studio.webp', v='b77a6049') %}
+{% set studio_poster = url_for('static', filename='images/studio.webp', v='02e887c7') %}
 {% block title %}Barry Martin | The Python Geek{% endblock %}
 {% block body_class %}page-home{% endblock %}
 {% block styles %}
@@ -35,7 +35,7 @@
     </div>
     <video id="studio" class="studio" muted loop playsinline preload="none" aria-hidden="true"
            poster="{{ studio_poster }}"
-           src="{{ url_for('static', filename='images/studio.mp4', v='f42d9347') }}" width="1672" height="940">
+           src="{{ url_for('static', filename='images/studio.mp4', v='f28f2ca8') }}" width="1672" height="940">
         <img class="studio" src="{{ studio_poster }}" alt="" width="1672" height="940">
     </video>
     <button class="studio-toggle" type="button" aria-controls="studio" aria-label="Play studio animation" hidden>
