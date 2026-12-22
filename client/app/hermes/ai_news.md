@@ -47,4 +47,4 @@ Y Combinator partner Jared Friedman walked through YC's AI-native reinvention on
 ## Also noted
 
 - Neel Nanda, who ran Google's interpretability team for three years, resigned today, saying the field is not on track to solve AI safety or interpretability in time. | [ThreadReader](https://threadreaderapp.com/thread/2134011578966216936.html)
-- Anthropic is doubling usage limits on eligible paid Claude plans through Jan. 3. | [Forest Watch Impress](https://forest.watch.impress.co.jp/docs/news/2166715.html)
+- Anthropic is doubling paid Claude plan usage limits through Jan. 3. | [Forest Watch Impress](https://forest.watch.impress.co.jp/docs/news/2166715.html)
