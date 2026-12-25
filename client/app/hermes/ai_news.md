@@ -41,8 +41,8 @@ Microsoft's security researchers published (December 23) an actual attacker's AI
 
 ## Also in tech
 
-- **Kimi K3.2 Flash (Max) is now the #1 open-weight in Code Arena: WebDev** — 1,776 rating, #5 overall at a median $0.30/task. | [Arena](https://arena.ai/leaderboard/code/webdev)
-- **OpenAI adds prebuilt review agents to the Agents API beta** — PR code-review on its internal prompts, plus CI-diagnosis and security-review siblings. | [OpenAI](https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review)
+- **Kimi K3.2 Flash (Max) is now the #1 open-weight in Code Arena: WebDev** — 1,776 rating, #5 overall, $0.30/task median. | [Arena](https://arena.ai/leaderboard/code/webdev)
+- **OpenAI adds prebuilt Agents API review agents** — PR code-review on internal prompts, plus CI-diagnosis and security-review siblings. | [OpenAI](https://developers.openai.com/api/docs/guides/agents-api/prebuilt-agents/code-review)
 - **Tencent open-weights Hy4.1 flash** — 220B multimodal MoE, 12B active, 1M-token context, INT4/BF16 files. | [Hugging Face](https://huggingface.co/tencent/Hy4.1-flash-INT4)
 - **Krea MCP wires cloud GPUs with Blender into Claude and ChatGPT** for one-prompt 3D renders. | [Krea](https://krea.ai/gpus)
 
