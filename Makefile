@@ -10,3 +10,8 @@ dev-up:
 
 dev-down:
 	docker compose -f docker-compose-dev.yml down
+
+push:
+	git add -A
+	git commit -m "update"
+	git push --set-upstream origin $$(git branch --show-current)
