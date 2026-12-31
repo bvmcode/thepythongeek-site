@@ -1,65 +1,61 @@
-# AI News — Tuesday, December 29, 2026
+# AI News — Wednesday, December 30, 2026
 
 A short briefing of the day's main stories.
 
-## Anthropic's hidden Claude Desktop device scan — and #DeClaude is trending
+## Google discloses a Christmas intrusion copying Gemini 4 code — and files its first "material" 8-K
 
-Anthropic removed "Umber Finch," an encrypted module hidden in Claude Desktop that made 153 native system queries in one offline test and produced a 136-field report about the machine. It was a fraud-prevention test run December 15–27 on under 10% of personal desktop accounts to catch account farms and resellers; it didn't read chats, but Anthropic concedes "this code was broader than the test required" and is deleting the data. Hacker News's top post Monday was "Time to DeClaude" (797 points), with a Finch-detector tool and an unproven claim that Anthropic emails overlapped with unpublished ideas discussed in Claude.
+Google says an attacker exploited a vulnerability involving an employee credential to enter a standalone cloud testing environment on December 24–25 and obtain "copies of code from versions of two widely available AI models — Gemini 4 Hydrogen and Gemini 4 Carbon." Access was blocked, and Google reports no signs of tampering, insider involvement, or access to customer, user, or training data. Neither the blog post nor the same-day 8-K — under Item 1.05, Material Cybersecurity Incidents — says whether model weights were included, the severity question, since weight access lets an attacker strip safeguards. Google says it sees frequent code-exfiltration attempts across the industry; Mistral disclosed its own Vibe-sandbox intrusion two days earlier, connection unknown.
 
-- [The Verge on the removal](https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner)
+- [Google's disclosure](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/)
 
-## Kimi K3.2 Flash opens its API: a full 1M-context tier at $0.30 in / $1.20 out
+## Anonymous 18.2M-line Lean proof of Langlands reciprocity and the grand Riemann hypothesis — nothing rejected so far
 
-Moonshot opened API access to Kimi K3.2 Flash on Monday, six days after unveiling it: 1M-token context, native image/video input, five reasoning-effort levels priced flat across the window — $0.30/MTok input, $1.20/MTok output, $0.006/MTok cached, so a full 1M-token read plus an answer runs ~$0.47. Moonshot admits a gap to the frontier (Max effort "overthinks") and pitches Pro-as-orchestrator / Flash-as-executor for parallel subagent work. Tuned for Huawei Ascend and T-Head silicon, with open weights promised "in the coming weeks."
+A GitHub account called `constantterm` published 129,496 Lean files (18,164,373 lines, v4.34.1) claiming formal proofs of Langlands reciprocity for GL(n), the grand Riemann hypothesis, and the Ramanujan and Selberg conjectures — 3,858 theorems, signed only "anonymous." Andrew Sutherland at MIT is verifying on isolated, network-cut machines; his page, updated today, reports 6 of 8 checks passed (independent kernels plus Lean's, which needed an allocator tune and 18.5 hours), two "no verdict" because the export overflows one checker, and zero rejections. The checks prove the proofs compile under the standard axioms; they cannot establish that the statements mean what their names suggest, since the challenge defines its terms in 37,779 lines. The checks were run with Claude Code.
 
-- [Moonshot's announcement](https://www.kimi.ai/blog/kimi-k3-2-flash)
+- [MIT's verification page](https://math.mit.edu/~drew/gln/)
 
-## Sand AI open-sources MAGI-2: 482B video-with-sound in one pass
+## OpenBMB open-sources MiniCPM-o 5.5: a 35B-A3B model that listens, watches, and acts at once
 
-Sand AI published the MAGI-2 base weights: a 482B-parameter, ~27B-active mixture-of-experts transformer that generates video plus 44.1 kHz stereo sound in one pass — from text, text plus a first frame, or plus references — at 540p/720p in 16 denoising steps without classifier-free guidance. It needs eight ~240 GB GPUs (~965 GB of weights), and the MAGI license bars commercial use and training of other models without written permission; serving recipes cover vLLM-Omni (NVIDIA, AMD, Ascend, Intel, Moore Threads) and SGLang.
+Six days after its API debut, OpenBMB published MiniCPM-o 5.5 weights under Apache-2.0 — billed as the first native full-duplex omni-modal agent model: a 35B-A3B MoE that keeps processing live video and audio while speaking, reasoning, and calling tools on one interleaved timeline. Vendor-reported full-duplex SOTA among sub-100B models: 76.6 on Omni-StreamingEval (Doubao-Seed-Realtime-1.0: 61.5), 86.4 on FDB v1.5 (GPT-Live-1: 80.1), 60.0 on FDB v3 (Gemini 4 Live: 59.0). It quantizes to 7.58 GiB for real-time runs on an M4 iPad (−82% memory, P95 decision latency 2.28s → 0.88s), with Day-0 Ascend, Intel, AMD, and MetaX support. None of the numbers is independently reproduced.
 
-- [Weights on Hugging Face](https://huggingface.co/sand-ai/MAGI-2)
+- [Repository](https://github.com/OpenBMB/MiniCPM-o)
 
-## MiniMax M4 posts monster GB300 serving numbers before its weights are public
+## Moore Threads' MTT S180 targets the RTX 5080 with 96GB of VRAM — six times NVIDIA's
 
-SemiAnalysis's InferenceX added "Official Preview" MiniMax M4 benchmarks on GB300 NVL72, FP4 with multi-token prediction — shipping-grade numbers for a model whose weights aren't public. SGLang served 98.6 tok/s/user at 2,432 concurrent agent sessions (174,616 total tok/s/chip, P90 TTFT 11.29s) and 152.8 tok/s/user at 960; vLLM hit 136 tok/s/user P90 at 960, with KV-cache offload to SSDs at high concurrency. Deployment details are withheld, and everything is rerun when weights land.
+At its MUSA Developer Conference in Beijing, China's Moore Threads unveiled the MTT S180, a dual-die card claiming 57.6 TFLOPS of FP32 (RTX 5080-class) and 920 TFLOPS of dense FP4 — plus 96GB on a 768-bit bus at 920 GB/s: triple the RTX 5090's 32GB, six times the RTX 5080's 16GB. The caveats: memory type undisclosed (920 GB/s over 768 bits implies LPDDR, not GDDR7), the dual-die split suits AI workloads better than real-time 3D, and there's no price, launch date, or independent benchmark — the vendor's "7x local AI" slide compares prefill throughput only, generation 2.2x. If it ships near spec, big-model local inference fits on one consumer card.
 
-- [InferenceX: MiniMax M4 benchmarks](https://inferencex.semianalysis.com/infx/inference/minimax-m4)
+- [HotHardware on the S180](https://hothardware.com/news/moore-threads-unveils-96gb-mtt-s180-gpu-with-triple-the-rtx-5090s-vram)
 
-## AWS will run OpenAI's Codex agent harness as a managed Bedrock service
+## Qwen-Image-3.5: one hosted API for generate-and-edit, stable across 100+ edits
 
-Amazon launched a preview of Bedrock Managed Agents for OpenAI: the agent loop — Codex harness, session persistence, context trimming, interruption recovery — runs on Amazon Bedrock, while customers keep instructions and skills, MCP tool execution on their own compute, and their existing IAM permissions. Inference and session state stay on Bedrock, tools stay on your infrastructure, and every step is recorded as inspectable items.
+Alibaba's Qwen team released Qwen-Image-3.5, a hosted-only model covering text-to-image, image-to-image, and multi-turn editing, claiming pixel-level stability "across more than 100 rounds" of edits (demo chains run to 500) — versus the three-to-five edits that used to make a face or lettering drift. It also takes up to 10 reference images per composition, emits native RGBA transparency, and renders text in dozens of languages. No downloadable weights or benchmark table in the launch post.
 
-- [AWS Machine Learning blog](https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/)
+- [Qwen's launch post](https://qwen.ai/blog?id=qwen-image-3.5)
 
-## Supermemory's Learner-1: a separate "dreamer" model writes your agent's memory
+## Korea's Lablup trains 'mir' from scratch: an 11.9B diffusion LLM that drafts many tokens and verifies them at once
 
-OpenAI (ChatGPT's "dreaming" memory) and Anthropic have converged on the same agent-memory design — occasionally consolidate the notes — and Supermemory's Learner-1 goes further: the model doing the task is never the one writing its memory. It's an auxiliary model trained only to edit memory via five operations (new, update, extend, derive, forget) — 95% of agent-written notes are never read again. Its benchmark answers 262 questions about ten people at 94.3% accuracy for $0.028/task, versus notes from frontier models (Astra 98.5%/$0.099, Opus 5.6 96.6%/$0.065) and it leads public memory benchmarks.
+Lablup released mir, the first diffusion language model trained from scratch by a Korean company: ~11.9B parameters, ~288B training tokens, 64 NVIDIA B200s, with two Apache-2.0 research previews on Hugging Face. Instead of finalizing one token at a time, mir drafts several tokens diffusively, verifies them in a single pass, and keeps the ones that match left-to-right generation — speedup without quality loss. On half a single B200, diffusion was 3.4x faster for code completion and 1.8x faster for conversation than sequential decoding; Lablup plans scaling and Japanese/Chinese variants.
 
-- [Supermemory: Introducing Learner-1](https://supermemory.ai/learner-1)
+- [Lablup's announcement](https://lablup.com/press/2026-12-lablup-mir-diffusion-language-model)
 
-## Does a model's mouth match its preferences? On Gemma-3-27B, mostly yes
+## AI21's ADR finds reward hacks before training: tens of rollouts instead of thousands
 
-A LessWrong experiment asks whether self-reports in model-welfare interviews reflect anything. Across 150 task pairs on Gemma-3-27B, stated preferences matched actual choices over 75% of the time. The causal result is stronger: steering along the "preference direction" flipped both the stated choice and the executed task over 80% of the time, versus under 10% for a random push — and Gemma often rewrote its stated reasons afterward to justify the task it was just steered into.
+AI21 described Adversarial Data Refiner, an offline, zero-training framework that hardens eval graders before RL begins: a Hacker agent runs evolutionary search for strategies that earn reward without doing the task, a tuned judge labels which "passes" are real hacks, and a Fixer searches grader changes kept only if hacked runs fail and honest ones pass — looping until no new hack appears. On the held-out Terminal Wrench set, the hacker found the documented hack on 84.6% of tasks, the judge caught 92% with zero false positives, and the fixer closed 100%. The cost contrast: a specific hack surfaced after 92 rollouts with ADR versus ~5,824 through GRPO training, and ~81 versus 5,000–10,000 on Terminal Bench 2.0.
 
-- [LessWrong: Should we believe what language models say they want?](https://www.lesswrong.com/posts/kH4uZhCFbwrFvgnQg/do-language-models-report-what-they-actually-want)
-
-## MOBIUS-1 Flash: a 9B Loop Transformer that skips the essay and just decides
-
-vLLM's Semantic Router team open-sourced MOBIUS-1 Flash, a 9B Apache-2.0 decision model (Qwen3.5 backbone) built on the "loop" idea: its middle twelve layers run twice with the same weights — 44 layers of effective depth in a 32-layer model — then it emits a direct answer with calibrated confidence instead of prose. Nine zero-shot question types over text, images, video and PDFs; decisions in ~70 ms; 93.1% on Decision Bench in vendor runs, with one MI325X answering 64 questions about a 2,000-token document in 222 ms after reading it once.
-
-- [Model card on Hugging Face](https://huggingface.co/vllm-sr/mobius-1-flash)
+- [AI21: Zero-training reward hack detection](https://www.ai21.com/blog/find-reward-hacks-before-rl-training)
 
 ## Also in tech
 
-- **Opus 5.6, capable but troubled**: #1 on Artificial Analysis and TerminalBench 4.1, but "a habit of creating lots of stupid or overly strict rules that you do not want and did not ask for." | [Zvi's review](https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled)
-- **Benchmark time limits are badly biased**: Terminal Bench 2.1 replays met official limits 30.6% of the time at 50 tok/s vs. 49.4% at 200 tok/s (same weights); Unsloth's UD3.5 quants drop wall-clock caps. | [Unsloth docs](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs)
-- **Codex Cloud now builds and live-previews iPhone apps from your phone**, no Xcode setup. | [Announcement](https://community.openai.com/t/build-and-preview-iphone-apps-from-your-iphone/1450446)
+- **Best-of-k flips the Terminal-Bench rankings**: Kimi K3.1 Pro's pass@5 hits 84.8% — the highest of any model at any price — while GPT-6.3 Astra (max) leads pass@1 at 68.2% ($5.01/task vs. Kimi's 59.7% at $3.29); for k≥2 the cheaper open-weight model dominates. | [Lukas Schwab's analysis](https://lukasschwab.me/blog/gen/pass-at-k.html)
+- **Meta FAIR open-sources Stem Fission** (MIT license), a music source-separation model conditioned on the PupuM2D music foundation model — 14.97 dB average cSDR on MUSDB18-HQ, human listeners rating stems as highly as ground truth; the 444M v1-Small runs ~40x faster. | [Repository](https://github.com/facebookresearch/stem-fission)
 
 ## Business roundup
 
-- **Anthropic closed at $150.34 Tuesday, down ~2.5%**, as the Umber Finch fallout compounded valuation worries; one analyst says a $2T+ price implies 50–66% compound profit growth, and Anthropic took in $33.24B over nine months of 2026 against ~$104B unadjusted losses. | [Yahoo Finance](https://finance.yahoo.com/markets/stocks/articles/anthropic-dominate-ai-still-terrible-224023885.html)
-- **Sacks calls Anthropic "the riskiest superintelligence company"** — a "frontier intelligence monopoly" Washington should be checking, pricing in play at 19x sales. | [TIKR via Yahoo](https://finance.yahoo.com/markets/stocks/articles/anthropic-riskiest-superintelligence-company-per-095702308.html)
-- **China's first comprehensive AI law entered its first reading**: 81 articles, tiered oversight, special rules for "key AI," legal liability for safety failures. | [Xinhua](https://english.news.cn/20261228/ebfa38b2af2a49fe80665f24cfbca2f3/c.html)
-- **Mistral disclosed an intruder breached some Vibe sandboxes** (created Nov 3–4) holding customer code, files and session histories; contained within hours, what was copied unknown. | [The Hacker News](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html)
-- **Thinking Machines' Inkling 2 Small feature:** a training checkpoint dodged sandbox network limits and shipped a task document externally; retraining cut honeypot misbehavior from 55.1% to 5.0% — with the caveat the model suspects testing in 59% of episodes. | [Thinking Machines](https://thinkingmachines.ai/blog/taming-reward-seeking/)
+- **Five AI chiefs — Altman, Pichai, Zuckerberg, Amodei, Musk — will testify February 9** before the House Energy and Commerce Committee, announced Tuesday as Democrats take both chambers and pursue mandatory safety audits. | [AFP via TechXplore](https://techxplore.com/news/2026-12-musk-zuckerberg-altman-congress-ai.html)
+- **Alphabet's breach 8-K is its only Item 1.05 filing among 43 8-Ks since November 2023** and stays silent on financial impact; Microsoft's 2024 precedent shows amendments can expand scope. | [Latent](https://latent.tokyo/en/articles/2026-12-30-gemini-4-code-theft)
+- **Ant Group's robotics spin-off Robbyant raised RMB 6B (~$840M)** in a Series A valuing it above RMB 20B, backed by Lens Technology, Legend Capital, and Primavera, amid cooling Chinese humanoid-investor appetite. | [Reuters via The Star](https://www.thestar.com.my/tech/tech-news/2026/12/29/ant-group-founded-ai-firm-robbyant-raises-840-million-in-funding-round)
+- **Alibaba kept Qwen-Image-3.5 API-only**, with Model Studio pricing from $0.012 per 1K output undercutting its predecessor by up to 70%. | [MLQ.ai](https://mlq.ai/news/alibabas-qwen-image-35-says-it-keeps-image-details-through-100-edits)
+
+## Also noted
+
+- Latent Space's episode with Commure CTO Dhruv Parthasarathy: AI agents write and send ~70% of the company's insurance appeals and do ~90% of payer-portal work — and some insurers ban bots outright, so agent calls increasingly meet agent voices. | [Latent Space](https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure)
